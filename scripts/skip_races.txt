@@ -1,0 +1,3 @@
+# Races on the tabs that aren't real races. One per line: tab, then the race name as written.
+# 2015 Tuesday: a lone Sammy Swindell line under "A Feature 2" with no start; he raced Wednesday.
+15tue A Feature 2

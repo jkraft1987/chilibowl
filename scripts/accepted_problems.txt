@@ -1,0 +1,31 @@
+# Problems John has reviewed and accepted. One per line, exactly as the import prints them.
+# 2022 Saturday: non-starters were removed without renumbering the starting spots.
+22sat: O Feature 1: starting spots missing [12, 14, 16, 19]
+22sat: I Feature 2: starting spots missing [12]
+
+# 2015-2020 source quirks: skipped or doubled starting spots, missing start numbers, missing lap counts.
+20mon: B Feature 2: starting spots missing [3]
+20tue: Heat 2: starting spots missing [4]
+19tue: Qualifier 1: no lap count
+19tue: Qualifier 2: no lap count
+19tue: Qualifier 3: no lap count
+19tue: Qualifier 4: no lap count
+16tue: Heat 1: starting spots missing [2]
+16fri: Heat 8: starting spots missing [2]
+16fri: C Feature 2: no start position for ['Hunter Fischer', 'Marcus Thomas']
+16sat: M Feature 1: starting spots missing [2, 14]
+16sat: L Feature 1: starting spots missing [15]
+16sat: I Feature 2: starts not 1..n [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 12, 13, 14, 14]
+16sat: H Feature 2: starting spots missing [5]
+16sat: G Feature 2: starts not 1..n [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 13, 14, 16]
+16sat: F Feature 1: starting spots missing [4, 8]
+16sat: F Feature 2: starting spots missing [10]
+16sat: E Feature 2: starting spots missing [7]
+16sat: D Feature 1: starts not 1..n [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 16, 17]
+16sat: D Feature 2: starts not 1..n [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 18, 19]
+15thu: Heat 1: starting spots missing [6]
+15thu: C Feature 1: no start position for ['Coby Hughes']
+15thu: C Feature 1: starting spots missing [3]
+15thu: C Feature 2: no start position for ['Kip Hughes']
+15thu: C Feature 2: starting spots missing [7]
+15sat: A Feature: starting spots missing [19]

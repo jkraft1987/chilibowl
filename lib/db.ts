@@ -1,0 +1,23 @@
+import 'server-only';
+import { createClient } from '@supabase/supabase-js';
+
+// Server-only: the service key never reaches the browser. Swapped for member logins in the membership phase.
+const url = process.env.SUPABASE_URL;
+const key = process.env.SUPABASE_SERVICE_KEY;
+if (!url || !key) throw new Error('Add SUPABASE_URL and SUPABASE_SERVICE_KEY to .env.local');
+
+export const db = createClient(url, key, {
+  db: { schema: 'chilibowl' },
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+
+/** Supabase returns at most 1,000 rows per request; this pages through everything. */
+export async function fetchAll<T>(build: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
+  const out: T[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await build(from, from + 999);
+    if (error) throw new Error(`Database read failed: ${JSON.stringify(error)}`);
+    out.push(...(data ?? []));
+    if (!data || data.length < 1000) return out;
+  }
+}

@@ -1,0 +1,595 @@
+chain,link,team_a,years_a,team_b,years_b,score,evidence
+1,,Pat O'Dell,2018-2025,Patrick O'Dell,2019-2026,28.0,"same driver in same car: Jake Neuman #3N, Emilio Hoover #9, Austin O'Dell #97A; car numbers passed between them: #17, #3N, #9, #97A; shared sponsors: o dell trucking, neuman farms, sunoco, brandt professional agriculture; similar names"
+2,,Keith Kunz Motorsports-Curb-Agajanian,2015-2024,Keith Kunz Motorsports,2017-2020,27.0,"same driver in same car: Tucker Klaasmeyer #27, Buddy Kofoid #67, Holley Hollan #67K; car numbers passed between them: #27, #67, #67K, #71, #71K; shared sponsors: safelite, cartwheel by target, jbl audio, jbl; one name contains the other"
+2,,Keith Kunz Motorsports-Curb-Agajanian,2015-2024,KKM - Curb-Agajanian,2025-2026,24.0,"same driver in same car: Taylor Reimer #25K, Ryan Timms #67, Emerson Axsom #68K; car numbers passed between them: #25K, #67, #67K, #68K, #71; shared sponsors: buzzballz, jbl, iwx, eibach"
+2,,Keith Kunz Motorsports,2017-2020,KKM - Curb-Agajanian,2025-2026,14.0,"same driver in same car: Cannon McIntosh #71K, Christopher Bell #71W; shared sponsors: jbl, iwx, curb records, wilwood"
+3,,Ron Mathias,2015-2016,Camfield,2017-2020,11.0,"same driver in same car: Dalton Camfield #10C; car numbers passed between them: #10C, #87C; shared sponsors: mathias farms, soy city sock, camfield"
+3,,"Dave Camfield, Sr.",2015-2026,David Camfield,2016-2025,26.5,"same driver in same car: Dalton Camfield #10C, David Camfield Jr #16C, David Camfield Sr #86C; car numbers passed between them: #10C, #16C, #86C; shared sponsors: bullet transfer, soy city sock, mathias farms, camfield; similar names"
+3,,"David Camfield, Sr.",2015-2026,David Camfield,2016-2025,19.5,"same driver in same car: Devin Camfield #17C, David Camfield Sr #86C; car numbers passed between them: #10X, #17C, #6C, #86C; shared sponsors: bullet transfer, camfield; one name contains the other; one is a driver's own name"
+3,,"Dave Camfield, Sr.",2015-2026,Camfield,2017-2020,18.0,"same driver in same car: Dalton Camfield #10C, David Camfield Jr #16C, David Camfield Sr #86C; shared sponsors: scs absorbent, mathias farms, soy city sock, camfield"
+3,,"David Camfield, Sr.",2015-2026,Camfield,2017-2020,10.5,"same driver in same car: David Camfield Sr #86C, Devin Camfield #17C; shared sponsors: scs absorbent, camfield; one is a driver's own name"
+3,,"Dave Camfield, Sr.",2015-2026,"David Camfield, Sr.",2015-2026,10.0,"same driver in same car: David Camfield Sr #86C; shared sponsors: scs absorbent, bullet transfer, camfield; similar names; one is a driver's own name"
+3,,David Camfield,2016-2025,Camfield,2017-2020,19.5,"same driver in same car: Dalton Camfield #10C, David Camfield Jr #16C, David Camfield Sr #86C; car numbers passed between them: #16C; shared sponsors: scs absorbent manufacturing, mathias farms, soy city sock, camfield"
+4,,Jim Neuman,2015-2022,James Neuman,2019,26.5,"same driver in same car: Jake Neuman #3N, Brian Shirley #3S, Tim McCreadie #9; car numbers passed between them: #3N, #3S, #9; shared sponsors: pioneer, littleton storm timber, kim s auto body, robbins nest; similar names"
+5,,John Lawson - Tucker - Boat Motorsports,2017-2018,Tucker-Boat Motorsports,2017-2020,10.7,"same driver in same car: Chad Boat #84X; car numbers passed between them: #84X; shared sponsors: billy boat exhaust, k c drywall; one name contains the other"
+5,,Tucker-Boat Motorsports,2017-2020,CB Industries,2021-2026,24.0,"same driver in same car: Chris Windom #89, Dillon Welch #81X, Giovanni Scelzi #84; car numbers passed between them: #81X, #84, #84X, #87, #89; shared sponsors: formula 3 fitness, billy boat exhaust, pristineauction, iracing"
+5,,CB Industries,2021-2026,CB Industires,2026,8.2,"shared sponsors: pristineauction, avanti windows doors; similar names"
+6,,Rusty Kunz,2017-2024,"Rusty Kunz - RMS, LLC",2020-2021,20.0,"same driver in same car: Brayton Lynch #1K, Brad Sweet #1R; car numbers passed between them: #1K, #1R; shared sponsors: oil fire whiskey, envirofab, hoosier tire; one name contains the other"
+6,,Rusty Kunz,2017-2024,RMS-Rusty Kunz Racing,2022,14.0,"same driver in same car: Brayton Lynch #1K, Brad Sweet #1R; car numbers passed between them: #1K; shared sponsors: hoosier tire; one name contains the other"
+6,,"Rusty Kunz - RMS, LLC",2020-2021,RMS-Rusty Kunz Racing,2022,24.0,"same driver in same car: David Gravel #1D, Brayton Lynch #1K, Brad Sweet #1R; car numbers passed between them: #1D, #1K, #1R, #1S; shared sponsors: response management services, guess performance, hoosier tire"
+7,,Jack Yeley,2019-2023,Glenn Styres - Jack Yeley Racing,2021-2022,23.0,"same driver in same car: Justin Peck #1G, J.J. Yeley #2G; car numbers passed between them: #0G, #1G, #2G, #4G; shared sponsors: enriam, glenn styres, avanti windows doors; one name contains the other"
+8,,Hard 8 Racing,2015-2017,Kantor Motorsports,2018-2022,17.0,"same driver in same car: Jonathan Beason #8J, Ace McCarthy #28A; car numbers passed between them: #28A, #8J, #8K; shared sponsors: fastenal, broken arrow powder coating"
+8,,Kantor Motorsports,2018-2022,Hard 8 - Beason,2023-2024,19.5,"same driver in same car: Jonathan Beason #8J, Jake Neal #8K, Colin Deming #8L; car numbers passed between them: #8K, #8L; shared sponsors: hydrostatic pipe service, hard 8"
+8,,Hard 8 - Beason,2023-2024,Beason-Hard 8,2025-2026,22.5,"same driver in same car: Colin Deming #8D, KJ Snow #8K, Jonathan Beason #8J; car numbers passed between them: #8D, #8J, #8K, #8L; shared sponsors: hydrostatic pipe service, ba lawn garden"
+9,,Hawkins,2023-2024,Josh Hawkins,2025,13.6,"same driver in same car: Josh Hanna #80H, Josh Hawkins #80S; car numbers passed between them: #80, #80A, #80D, #80H, #80S; shared sponsors: schoenfeld; one is a driver's own name"
+9,,Hawkins,2023-2024,Torque Lab Racing,2026,8.0,"same driver in same car: Josh Hanna #80H, Josh Hawkins #80S"
+9,,Josh Hawkins,2025,Torque Lab Racing,2026,22.0,"same driver in same car: Kade Taylor #80, Josh Hanna #80H, Josh Hawkins #80S; car numbers passed between them: #80, #80A, #80D, #80H, #80S; shared sponsors: southern supply house, myco plastics, tulsa plumbing remodeling, jtx forged; one is a driver's own name"
+10,,Mike & Brian Dunlap,2015-2026,Mike & Bryan Dunlap,2022,21.0,"same driver in same car: Gary Taylor #32, Casey Shuman #32W; car numbers passed between them: #32, #32W; shared sponsors: oak farm vineyards, radius, whitz, dunlap performance; similar names"
+11,,Six 8 Motorsports,2015-2018,Six8 Motorsports,2019-2026,21.0,"same driver in same car: Ronnie Gardner #68, Jake Swanson #68W; car numbers passed between them: #68, #68W; shared sponsors: light up world beverages, pac springs, extreme mufflers, esslinger engineering; similar names"
+12,,Clauson-Marshall Racing - Matt Wood Racing,2017,Clauson Marshall Racing,2018-2022,21.0,"same driver in same car: Tyler Courtney #7BC, Ricky Stenhouse Jr #17BC, Shane Golobic #17W; car numbers passed between them: #17BC, #17W, #39BC, #7BC; one name contains the other"
+12,,Clauson Marshall Racing,2018-2022,Matt Wood - Clauson Marshall Racing,2019,8.5,"car numbers passed between them: #17C, #17W; shared sponsors: nos energy drinks; one name contains the other"
+13,,Doug Helt-Walrus Racing,2020-2026,Doug Helt,2021-2025,20.0,"same driver in same car: Ray Brewer #47R, Kevin Brewer #47K; car numbers passed between them: #47K, #47R; shared sponsors: metro fire protection, brewer motorsports, radical race gear; one name contains the other"
+14,,Johnny Herrera Racing,2017-2026,JHR,2019,18.5,"same driver in same car: Roger Crockett #45, Anthony Pope #45H; car numbers passed between them: #45, #45H, #45X; shared sponsors: jb henderson, rafter wm, rocket designs"
+15,,Brian Thomas,2015-2019,Brian Thomas - Tyler Thomas Racing,2020,16.3,"same driver in same car: Chris Andrews (OH) #91A, Tyler Thomas #91T; car numbers passed between them: #91A, #91T; shared sponsors: bt machine; one name contains the other"
+15,,Tyler Thomas Motorsports,2017-2022,Brian Thomas - Tyler Thomas Racing,2020,18.0,"same driver in same car: Chris Andrews (OH) #91A, Tyler Thomas #91T; car numbers passed between them: #91A, #91T; shared sponsors: eclipse claims consulting, bt machine, excel therapy, berryhill properties; one name contains the other; one is a driver's own name"
+16,,Frewaldt,2015,Nicole Nussbaum,2016-2018,16.5,"same driver in same car: Chad Frewaldt #4F, Chuck McGillivray #101, Mitchell Frewaldt #313; car numbers passed between them: #101, #313, #4F"
+16,,Frewaldt,2015,Morgan Frewaldt,2019-2023,8.2,"same driver in same car: Chad Frewaldt #4F, Chuck McGillivray #101; shared sponsors: xtreme color; one is a driver's own name"
+16,,Nicole Nussbaum,2016-2018,Morgan Frewaldt,2019-2023,17.4,"same driver in same car: Chad Frewaldt #4F, Chuck McGillivray #101, Morgan Frewaldt #926; car numbers passed between them: #4F, #926; shared sponsors: nussbaum consulting, renner wraps; one is a driver's own name"
+16,,Morgan Frewaldt,2019-2023,Morgan Gilbert,2024-2025,15.0,"same driver in same car: Cody Jessop #4C, Chad Frewaldt #4F; car numbers passed between them: #4C, #4F; shared sponsors: genesis race shocks, radical race gear, homesmiles, xtreme color; one is a driver's own name"
+17,,Engler,2024-2025,Tim Engler,2026,17.0,"same driver in same car: Garrett Benson #7B, Thomas Meseraull #7X; car numbers passed between them: #7B, #7X; shared sponsors: t mez tv, engler machine tool, high performance lubricants"
+18,,SFHR Development,2016,SFH Racing Development,2018-2020,8.6,"shared sponsors: hartman oil, indy trading post; similar names"
+18,,Sarah Fisher-Hartman Racing,2017,SFH Racing Development,2018-2020,17.0,"same driver in same car: Kyle O'Gara #67F, Tyler Seavey #68F; car numbers passed between them: #67F, #68F; shared sponsors: full throttle arms, speedway indoor karting, 1911 grill, chs"
+19,,Morton,2015-2017,Blane Morton,2018-2026,17.0,"same driver in same car: Chance Morton #7MF, Kade Morton #8M; car numbers passed between them: #7MF, #8M; shared sponsors: whitacre glass works, coweta auto supply, eastside septic, a n trailer parts"
+19,,Blane Morton,2018-2026,Blake Morton,2026,13.5,"same driver in same car: Kade Morton #8M; car numbers passed between them: #8M; shared sponsors: kmr engines, coweta napa auto supply, quality signs banners, morton excavating; similar names"
+20,,Steve Bordner,2015-2024,4-Kings Racing,2025-2026,17.0,"same driver in same car: Matt Westfall #54, Brandon Mattox #28B; car numbers passed between them: #28B, #54; shared sponsors: accroseal, mw fabricating, bordner welding"
+20,,Steve Bordner,2015-2024,Westfall Racing-Steve Bordner,2026,9.4,"same driver in same car: Brandon Mattox #28B; shared sponsors: mw fabricating, bordner welding; one name contains the other"
+21,,PPM Racing,2015-2020,Chalk Racing Products,2018,17.0,"same driver in same car: Parker Price Miller #9P, Dillon Welch #99P; car numbers passed between them: #99P, #9P; shared sponsors: ejp, chalk stix, club sport, competition suspension"
+21,,PPM Racing,2015-2020,Kami Ronk,2016,16.3,"same driver in same car: Parker Price Miller #9P, Dillon Welch #99P; car numbers passed between them: #19P, #99P, #9P; shared sponsors: safety kleen, indy race parts"
+21,,Kami Ronk,2016,Chalk Racing Products,2018,8.0,"same driver in same car: Parker Price Miller #9P, Dillon Welch #99P"
+22,,Urbanosky,2015-2019,AC Urbanosky,2020-2023,9.8,same driver in same car: Doug McCune #9U; car numbers passed between them: #9U; shared sponsors: sun shield; similar names
+22,,Urbanosky,2015-2019,A.C. Urbanosky,2016-2019,9.8,same driver in same car: Doug McCune #9U; car numbers passed between them: #9U; shared sponsors: sun shield; similar names
+22,,A.C. Urbanosky,2016-2019,AC Urbanosky,2020-2023,15.8,"same driver in same car: Pierce Urbanosky #19U, Doug McCune #9U; car numbers passed between them: #19U; shared sponsors: sun shield; similar names"
+22,,A.C. Urbanosky,2016-2019,Vance Urbanosky,2024-2026,8.3,same driver in same car: Pierce Urbanosky #19U; shared sponsors: sun shield; similar names
+22,,AC Urbanosky,2020-2023,Vance Urbanosky,2024-2026,9.8,same driver in same car: Pierce Urbanosky #19U; car numbers passed between them: #19U; shared sponsors: sun shield; similar names
+23,,Hulsey Racing,2015-2019,Tina Hulsey,2016-2020,15.5,"same driver in same car: Ty Hulsey #21H, Harlan Hulsey #21H; car numbers passed between them: #21H; shared sponsors: iracetv, s m automotive, pepsi, airgroup"
+23,,Hulsey Racing,2015-2019,Ty Hulsey Racing,2017,13.5,"same driver in same car: Harlan Hulsey #21H; car numbers passed between them: #21H; shared sponsors: s m automotive, shock doc, pepsi, airgroup; similar names"
+23,,Tina Hulsey,2016-2020,Ty Hulsey Racing,2017,13.5,"same driver in same car: Harlan Hulsey #21H; car numbers passed between them: #21H; shared sponsors: s m automotive, pepsi, airgroup; similar names"
+24,,Factor 1 Racing,2016-2020,Jim McDougal,2017-2021,15.3,"same driver in same car: Avery Goodman #73G, Jason McDougal #73; car numbers passed between them: #73, #73G; shared sponsors: window world, factor 1"
+25,,Koontz Racing - B.Y.D.T.,2015,Koontz Racing - BYDT,2016-2017,15.0,"same driver in same car: Alex DeCamp #17D; car numbers passed between them: #17D, #17KT; shared sponsors: lineal contracting, bloomington pediatric dentistry, quality collision, klint pursley trucking; similar names"
+25,,Koontz Racing - BYDT,2016-2017,Koontz Racing,2018-2024,11.0,"same driver in same car: Michael Koontz #17K; car numbers passed between them: #17D, #17K; shared sponsors: lightning electrical distributors, lineal contracting, bloomington pediatric dentistry, quality collision"
+26,,Dodenhoff,2015-2019,Sean Dodenhoff,2017-2018,15.0,"same driver in same car: Sean Dodenhoff #9D, Rick Shuman #9E; car numbers passed between them: #9D, #9F; shared sponsors: rocket sports entertainment network, s s fabrication, dr brad dodenhoff, torco oil; one is a driver's own name"
+26,,Dodenhoff,2015-2019,Nichols - Dodenhoff,2017,9.5,"same driver in same car: Terry Nichols #1P; car numbers passed between them: #1P; shared sponsors: sean dodenhoff, dr brad dodenhoff, torco oil"
+27,,Bill Rose,2017-2023,Josh Hodge Racing,2024-2026,15.0,"same driver in same car: Josh Hodge #5J, Bill Rose #6; car numbers passed between them: #5J, #6; shared sponsors: duo water, ortiz nation, gibbsville cheese; one is a driver's own name"
+28,,Shannon McQueen,2015-2025,McQueen Racing,2016-2026,15.0,"same driver in same car: Shannon McQueen #7, Michelle Decker #7D; car numbers passed between them: #7, #7D; shared sponsors: red rock mortgage, american southwest mortgage, simpson race, dale s 81 electric; one is a driver's own name"
+28,,Shannon McQueen,2015-2025,Decker,2021-2023,10.7,"same driver in same car: Michelle Decker #7D, Michelle Decker #7; shared sponsors: dale s 81 electric, jet hot coatings; one is a driver's own name"
+29,,Iron Dome Motorsports,2019,Iron Dome-Moonshine Motorsports,2020-2021,10.3,"same driver in same car: Brody Roa #7M; car numbers passed between them: #7M; shared sponsors: precise, jambo bbq pits; one name contains the other"
+29,,Iron Dome-Moonshine Motorsports,2020-2021,RAMCO Speed Group,2022-2026,14.8,"same driver in same car: Brody Roa #7M, AJ Hopkins #7R; car numbers passed between them: #7M, #7R; shared sponsors: precise, jambo bbq pits"
+30,,Jeff Taylor,2015-2026,RAMS Racing,2018-2022,9.5,"same driver in same car: Nick Hoffman #2H; car numbers passed between them: #2H; shared sponsors: nos energy drink, k1 race gear, mpv express, rockwell security"
+30,,RAMS Racing,2018-2022,Rick Young,2019,14.5,"same driver in same car: Clinton Boyles #14S, Justin Grant #4A; car numbers passed between them: #14S, #4A; shared sponsors: bell helmets, rockwell security"
+31,,O'Keefe,2019-2020,LOK Enterprises,2020-2022,14.0,"same driver in same car: Don O'Keefe Jr #0K, Robert Carson #99K; car numbers passed between them: #0K, #99K; shared sponsors: karen howard segur, rpg, csi, west evans motorsports; both entered in 1 of the same years"
+31,,O'Keefe,2019-2020,Don O'Keefe,2025,8.9,"same driver in same car: Robert Carson #99K; shared sponsors: lok enterprises, west evans motorsports; one name contains the other"
+31,,Carson,2023-2024,Don O'Keefe,2025,8.1,"same driver in same car: Robert Carson #99K; car numbers passed between them: #99K; shared sponsors: backwoods mc, lok enterprises"
+32,,Bobby Martin,2015-2018,Michele & Ricky Johnson,2022-2023,14.0,"same driver in same car: R.J. Johnson #51, R.J. Johnson #51J; shared sponsors: martin family museum, pecon builders, bg"
+32,,Bobby Martin,2015-2018,Ricky Johnson,2019,8.0,"same driver in same car: R.J. Johnson #51; car numbers passed between them: #51; shared sponsors: martin family museum, bg"
+32,,Ricky Johnson,2019,Michele & Ricky Johnson,2022-2023,9.5,"same driver in same car: R.J. Johnson #51; shared sponsors: martin family museum, bg; one name contains the other"
+33,,Simon,2019-2023,"NIKSTE, LLC",2024-2025,13.9,"same driver in same car: Kyle Simon #23S, Kyle Simon #23K; car numbers passed between them: #23K; shared sponsors: cam machine, bordner welding"
+34,,Garris Racing,2021,Gariss Racing,2022-2024,13.5,"same driver in same car: Cade Cowles #70; car numbers passed between them: #70; shared sponsors: structurecrete, mcbri mechanical, bennett electric; similar names"
+34,,Gariss Racing,2022-2024,Garriss Racing,2024,10.0,"shared sponsors: kirkpatrick scales, md, bennett electric, merak group; similar names"
+35,,Kyle Heitmeyer,2018-2026,Kyle Heitmeier,2024-2025,13.5,"same driver in same car: Luke Hall #74; car numbers passed between them: #74; shared sponsors: gaerte, ohio logistics, iron head tires, hursch pharmacy; similar names"
+36,,Swindell - Curb,2015,Jordan Swindell Motorsports - Curb,2016,12.5,"same driver in same car: Kevin Swindell #39; car numbers passed between them: #39; shared sponsors: restas, rpm truck trailer, big game tree stands, john christner trucking; one name contains the other"
+36,,Swindell - Curb,2015,Swindell Motorsports - Mike Curb,2015-2022,10.0,"shared sponsors: restas, rpm truck trailer, big game tree stands, john christner trucking; similar names"
+36,,Swindell Motorsports - Mike Curb,2015-2022,Swindell Speedlab - Mike Curb,2020-2022,13.5,"same driver in same car: Logan Seavey #39; car numbers passed between them: #39; shared sponsors: south bay partners, premier truck group, premier truck group freightliner, w b service; similar names"
+36,,Swindell Motorsports - Mike Curb,2015-2022,Swindell Motorsports,2023,9.5,"same driver in same car: Sammy Swindell #1; car numbers passed between them: #1; shared sponsors: w b services, whitacre glass, john christner trucking, bertrand motorsports"
+36,,Swindell Motorsports - Mike Curb,2015-2022,Kevin Swindell Racing - Mike Curb,2018-2019,9.0,"shared sponsors: freightliner south bay, premier truck group freightliner, south bay partners, premier truck group; one name contains the other"
+36,,Swindell Motorsports - Mike Curb,2015-2022,"Swindell Motorsports - Bertrand Motorsports, LLC",2024-2026,8.0,"same driver in same car: Sammy Swindell #1; shared sponsors: whitacre glass, w b service, w b services, john christner trucking"
+36,,Swindell Motorsports,2023,"Swindell Motorsports - Bertrand Motorsports, LLC",2024-2026,9.5,"same driver in same car: Sammy Swindell #1; car numbers passed between them: #1; shared sponsors: eclipse claims consultants, w b services, whitacre glass, john christner trucking"
+37,,Peterson,2015-2018,Metalworx Motorsports,2016-2024,9.5,"same driver in same car: Donovan Peterson #11XS; car numbers passed between them: #11XS; shared sponsors: geocomfort, empire auto, country view motors"
+37,,Donovan Peterson Racing,2015-2026,Metalworx Motorsports,2016-2024,12.0,"same driver in same car: Jori Hughes #11H, Donovan Peterson #11X; car numbers passed between them: #11H, #11X; shared sponsors: metalworx environmental, up north electric, tcb speed north, edwin s edibles; both entered in 1 of the same years; one is a driver's own name"
+37,,Metalworx Motorsports,2016-2024,Metalwork,2017,13.5,"same driver in same car: Donovan Peterson #11XS; car numbers passed between them: #11XS; shared sponsors: energy dynamics, geocomfort, empire auto, country view motors; similar names"
+38,,Wayne S. Lesher IV,2024,Wayne Lesher IV,2025,13.5,"same driver in same car: Rodney Westhafer #24S; car numbers passed between them: #24S; shared sponsors: mechanicsburg beverage, peachey s poured walls, wsl; similar names"
+39,,Bill Boat Racing,2015,Billy Boat,2016,13.5,"same driver in same car: Colby Copeland #51X; car numbers passed between them: #51X; shared sponsors: bianchi farms, kyle larson, billy boat performance exhaust; similar names"
+40,,Bubba Hunt,2015-2019,Arthur Hunt,2017-2025,8.0,"same driver in same car: John Hunt #10J; shared sponsors: hunt brothers, momentum suspension systems, hinchman indy"
+40,,Hunt Brothers,2016-2023,Arthur Hunt,2017-2025,13.0,"same driver in same car: John Hunt #10J, Dean Drake Jr #77D; car numbers passed between them: #10J, #77D; shared sponsors: arrowhead electric"
+40,,Hunt Brothers,2016-2023,Hunt Bros. Racing,2020-2024,9.0,"same driver in same car: Lane Goodman #10J; car numbers passed between them: #10J, #23P; similar names"
+40,,Hunt Brothers,2016-2023,Little E. Dozer,2024-2026,8.2,"same driver in same car: Earl McDoulett Jr #60M; car numbers passed between them: #60M; shared sponsors: hwy 20 collision, little e dozer excavating"
+41,,Dave Mac Motorsports,2019-2026,Dave Mac - Dalby Motorsports,2022-2023,12.5,"same driver in same car: Karsyn Elledge #08K; car numbers passed between them: #8; shared sponsors: webco industries, arai, drivewfx, mobil 1; one name contains the other"
+41,,Dave Mac Motorsports,2019-2026,David McIntosh,2024,8.0,"same driver in same car: Jace McIntosh #08J; shared sponsors: wr1, fk by schure built suspension, trd, mobil 1"
+41,,Dave Mac - Dalby Motorsports,2022-2023,David McIntosh,2024,12.5,"same driver in same car: Santino Ferrucci #16; car numbers passed between them: #08K, #16, #8; shared sponsors: metabo, webco, mobil 1, walker filtration"
+42,,Bill Ecker,2015-2026,Bill Ecker-RAB,2023,12.5,"same driver in same car: Daniel Robinson #57R; car numbers passed between them: #57A; shared sponsors: fowler heating, afs fasteners, bradley farms, barn bar; one name contains the other"
+43,,Ol Easy Going Jackson,2018,Ol' Easy Going Jack,2019,12.5,"same driver in same car: Bill Jackson #74J; car numbers passed between them: #74J; shared sponsors: harvey barnsmell sons, royalton recycling, betts garage; one name contains the other"
+44,,Siner-Cyilax Racing,2015,Siner-Cyliax Motorsports,2016,12.3,"same driver in same car: Tim Siner #15; car numbers passed between them: #15; shared sponsors: siner transport, hoosier tire midwest; similar names"
+45,,Mike Dickerson,2015-2026,Michael Dickerson,2019,11.9,"same driver in same car: Justin Dickerson #21D; car numbers passed between them: #21D; shared sponsors: nalon race engines, ipc; similar names"
+46,,Rick & Jason Burick,2018,Rick & Jason Burdick,2019-2021,11.5,"car numbers passed between them: #81; shared sponsors: performance auto supply, outlaw driving school, smiley s; similar names"
+46,,Rick & Jason Burdick,2019-2021,Rick & James Burdick,2020,11.4,"same driver in same car: Colten Cottle #81; car numbers passed between them: #81; shared sponsors: performance auto supply, smiley s; similar names"
+47,,Mike Heffner,2015-2022,Michael Heffner,2016-2018,11.5,"car numbers passed between them: #27H; shared sponsors: lelands, gypsum express, penske shocks; similar names"
+48,,Ted Finkenbinder,2016-2023,Finkenbinder,2018,11.5,"car numbers passed between them: #3F; shared sponsors: tfb performance, western industrial x ray, warrior machine; similar names"
+49,,Mike Larson - Keith Kunz - Curb Agajanian,2018,Mike Larson-KKM-Curb Agajanian,2019,11.3,"same driver in same car: Kyle Larson #1; car numbers passed between them: #1; shared sponsors: iracing, k c drywall; similar names"
+50,,Big Dog Racing,2022,Scott Beierle-Big Dog Racing,2023,11.1,"same driver in same car: Clinton Boyles #11B; car numbers passed between them: #11B; shared sponsors: big dog tiki, heart river spirits; one name contains the other"
+50,,Big Dog Racing,2022,Scott Beierle,2024-2026,8.0,"same driver in same car: Clinton Boyles #11B; shared sponsors: big dog distillery, big dog tiki, heart river spirits"
+50,,Scott Beierle-Big Dog Racing,2023,Scott Beierle,2024-2026,11.1,"same driver in same car: Clinton Boyles #11B; car numbers passed between them: #11B; shared sponsors: big dog tiki, heart river spirits; one name contains the other"
+51,,Wayne Crow,2018-2025,Wayne & Cindy Crow,2019-2021,11.0,"same driver in same car: Ryan Padgett #98, Ricky McNamar #98M; car numbers passed between them: #98, #98M"
+51,,Wayne Crow,2018-2025,Cindy Crow,2019-2026,8.6,"same driver in same car: Ryan Padgett #98P; car numbers passed between them: #98P; shared sponsors: marshal s napa, sooner services electric"
+52,,Lewis,2021-2024,Lewis Trucking,2025-2026,11.0,"same driver in same car: Joe B. Miller #51B; car numbers passed between them: #49, #51B; shared sponsors: lewis trucking of jackson, ealey bulk carriers, precision plating, bandit shox"
+53,,Jackie Burke,2015,Jim Johnston & Jackie Burke,2016,11.0,"same driver in same car: Danny Burke #15B; car numbers passed between them: #15B; shared sponsors: j t s wireless, james burke; one name contains the other"
+54,,Manafort-Noffsinger,2018,FMR,2019,11.0,"same driver in same car: David Gravel #76G, Brady Bacon #76M; car numbers passed between them: #76G, #76M"
+55,,Scott Smith,2015-2020,Skip Smith,2016-2022,11.0,"same driver in same car: Don Droud Jr #44; car numbers passed between them: #2J, #44; shared sponsors: fun, fabrication unlimited, midwest ag professionals"
+56,,Phil Rossi,2020-2025,Rossi Petty Racing,2026,10.6,"same driver in same car: R.J. Johnson #1R; car numbers passed between them: #1R, #2P, #5P; shared sponsors: apache transport, avanti windows doors"
+57,,Frank Manafort,2015-2020,Frank Manafort - Brad Noffsinger,2016,10.5,"car numbers passed between them: #76M; shared sponsors: noffsinger, blackwatch farms, bmrs; one name contains the other"
+57,,Frank Manafort,2015-2020,Frank Manafort-Joe Dooling,2017,9.0,"shared sponsors: brown and noffsinger academy, fmr, black watch farms, bmrs; one name contains the other"
+58,,Rece Wommack,2025,Reece Wommack,2026,10.3,"same driver in same car: Rece Wommack #33W; car numbers passed between them: #33W; shared sponsors: wommack motorsports, gatewood engines; similar names; one is a driver's own name"
+59,,Mateka-Heffner Racing,2025,Matejka-Heffner Racing,2026,10.0,"shared sponsors: r l enterprises, tmp solutions group, dunlap performance, keizer; similar names"
+60,,Scott Rueschenberg,2024-2025,Rueschenberg,2026,10.0,same driver in same car: Corbin Rueschenberg #26; car numbers passed between them: #26; shared sponsors: mb2 industries; similar names
+61,,Tim & Teresa Miller,2017,Jim & Theresa Miller,2018-2026,10.0,same driver in same car: Chris Andrews (OK) #95; car numbers passed between them: #95; shared sponsors: r b powder coating; similar names
+62,,"Danny Frye, Jr.",2017-2026,"Danny Fry, Jr.",2021,10.0,same driver in same car: Danny Frye III #5F; car numbers passed between them: #5F; shared sponsors: danny frye motorsports; similar names
+63,,Willie Kahne - Zarounian,2016-2019,Willie Kahne - Gary Zarounian,2018,10.0,same driver in same car: Kasey Kahne #67Z; car numbers passed between them: #67Z; shared sponsors: phil durst; similar names
+63,,Willie Kahne - Zarounian,2016-2019,Willie Kahne,2024-2026,9.0,"shared sponsors: jet fitness, durst, factory kahne; one name contains the other"
+64,,Joe Wirth,2022-2024,John Wirth,2025-2026,10.0,same driver in same car: Joey Wirth #77; car numbers passed between them: #77; shared sponsors: wirth lawn solutions; similar names
+65,,WCW Motorsports,2015,W.C. - W.H. Motorsports,2016-2017,8.3,"same driver in same car: Paul White #1PW; car numbers passed between them: #1PW; shared sponsors: diamond vogel, liquid nitro"
+65,,W.C. - W.H. Motorsports,2016-2017,WC-WH Motorsports,2018,10.0,same driver in same car: Paul White #1PW; car numbers passed between them: #1PW; shared sponsors: allgaier; similar names
+66,,John Mitchell,2019-2022,Ethan Mitchell,2024,10.0,"same driver in same car: Ethan Mitchell #19M; shared sponsors: bundy built motorsports, millbridge speedway, joie of seating; similar names; one is a driver's own name"
+66,,John Mitchell,2019-2022,Lil Bundy Motorsports,2023,9.5,"same driver in same car: Ethan Mitchell #19M; car numbers passed between them: #19M; shared sponsors: dhp, millbridge speedway, walker filtration"
+66,,Ethan Mitchell,2024,Ethan Mithcell,2025,9.8,"same driver in same car: Ethan Mitchell #19M; car numbers passed between them: #19M; shared sponsors: bundy built motorsports, joie of seating; similar names; one is a driver's own name"
+67,,Woodland Autosport,2016-2022,Woodland Auto Sports,2023,9.8,same driver in same car: Troy Rutherford #8W; car numbers passed between them: #8W; shared sponsors: woodland auto display; similar names
+68,,Malpocker,2017-2018,Ken Malpocker,2019,9.7,same driver in same car: Andy Malpocker #22A; car numbers passed between them: #22A; shared sponsors: purpose wrecker sales; similar names
+69,,Ledger Motorsports,2015-2026,Tracey Ledger,2017-2019,9.5,"same driver in same car: Cody Ledger #35L; car numbers passed between them: #35L; shared sponsors: driveway, performance roofing, associated fire protection, axis seed"
+70,,Mike Melton,2015-2024,"Glen Stubblefield, Jr.",2023,9.5,"same driver in same car: Colby Stubblefield #M1; car numbers passed between them: #M1; shared sponsors: m1 fabrications, abilene powder coating, pro tech services"
+71,,Felker,2019,AJ Felker,2020-2023,9.5,"car numbers passed between them: #37, #37X; shared sponsors: aj felker; similar names"
+72,,Sala Racing,2015-2017,Mike Sala,2018-2026,9.5,"same driver in same car: Matt Streeter #19S; car numbers passed between them: #19W; shared sponsors: paul oil, kaeding performance, t t trucking"
+73,,Kruseman Enterprises,2015-2020,Kruseman Ent.,2018,9.5,"shared sponsors: mavtv, bmrs, fk rod ends; similar names"
+74,,Jimmy Harris,2016-2026,Randy Turley,2025,9.5,"same driver in same car: Noah Harris #20H; car numbers passed between them: #20H; shared sponsors: oklahoma chiller, speed stix, r turley roofing"
+75,,Martin Racing,2020-2023,Waelti Racing,2024-2026,9.5,"same driver in same car: Brandon Waelti #3W; car numbers passed between them: #3W; shared sponsors: fowler heating ac, spankins motorsports, club lamark"
+76,,J.D. Black,2015-2025,Scott Robinson,2016-2021,9.5,"same driver in same car: JD Black #7JR; car numbers passed between them: #7JR; shared sponsors: s s electrical, mc electric, sage fruit, s s electric"
+76,,J.D. Black,2015-2025,Black,2023-2024,9.5,"same driver in same car: JD Black #7JR; car numbers passed between them: #7JR; shared sponsors: sys kool, mc electric, s s electric"
+76,,J.D. Black,2015-2025,J.D. Black - Hagar Proctor Racing,2017,9.1,"same driver in same car: JD Black #7JR; shared sponsors: mc electric, s s electric; one name contains the other"
+76,,Scott Robinson,2016-2021,Robinson-Black,2020,9.5,"same driver in same car: JD Black #7JR; car numbers passed between them: #7JR; shared sponsors: wil pav, mc electric, s s electric"
+76,,Scott Robinson,2016-2021,Scotty Larue,2022,9.5,"same driver in same car: JD Black #7JR; car numbers passed between them: #7JR; shared sponsors: bass point resorts, mc electric, s s electric"
+76,,Scott Robinson,2016-2021,Black,2023-2024,8.0,"same driver in same car: JD Black #7JR; shared sponsors: bass point resorts, mc electric, s s electric"
+76,,Scotty Larue,2022,Black,2023-2024,9.5,"same driver in same car: JD Black #7JR; car numbers passed between them: #7JR; shared sponsors: bass point resorts, mc electric, s s electric"
+77,,Blake Dacus,2015,Kenny Bayer,2016-2023,9.5,"same driver in same car: Kevin Bayer #91K; car numbers passed between them: #91K; shared sponsors: keystone solutions, glazier trucking, broken arrow powder coating"
+77,,Kenny Bayer,2016-2023,Bayer,2017-2020,9.5,"same driver in same car: Kevin Bayer #91K; car numbers passed between them: #91K; shared sponsors: dacus heating air, j b machining, fabrication solutions"
+77,,Kenny Bayer,2016-2023,Kevin Bayer,2024-2026,8.0,"shared sponsors: jb machine, dacus heat air, fabrication solutions; similar names; one is a driver's own name"
+78,,Accel Compression,2018,Becker,2019-2022,9.5,"same driver in same car: Brett Becker #2BX; car numbers passed between them: #2BX; shared sponsors: permian specialty blasting, basin compression, mica tool"
+79,,Young,2016-2020,Ron Cox,2021-2026,9.5,"same driver in same car: Riley Kreisel #56A; car numbers passed between them: #56A; shared sponsors: truman lake marine, 3 wide life, advantec dyno services"
+80,,JFM - Martens,2021,Brutton - JFM,2022-2023,9.5,"same driver in same car: Tyler Edwards #73B; car numbers passed between them: #73B; shared sponsors: sun valley ag transport, naturipe berry growers, woodworks unlimited"
+81,,Vince & Mary Rosa,2024,Vince Rosa,2025-2026,9.5,"same driver in same car: Bradley Fezard #938; car numbers passed between them: #938; shared sponsors: brandon s ranch, ralston corner caf, v h fresh"
+82,,"EFH, Co.",2017-2018,Hahn,2019-2024,8.1,"same driver in same car: Blake Hahn #52; car numbers passed between them: #52; shared sponsors: csr garage, griffith truck equipment"
+82,,Hahn,2019-2024,Emmett Hahn,2025-2026,9.5,"same driver in same car: Blake Hahn #52; car numbers passed between them: #52; shared sponsors: rocket donkey, csr garage, velocita, glenn styres"
+83,,Tiny Gains,2015,Darrell Gains,2016-2017,9.5,"same driver in same car: Dakota Gaines #D6; car numbers passed between them: #D6; shared sponsors: tiny s truck repair, brewer trucking, fsr radiator"
+84,,Kevin Swindell-Mike Curb-Bertrand Motorsports,2023,Kevin & Jordan Swindell-Mike Curb-Bertrand Motorsports,2024-2026,9.5,same driver in same car: Logan Seavey #39; car numbers passed between them: #39; shared sponsors: swindell speedlab; similar names
+84,,Kevin & Jordan Swindell-Mike Curb-Bertrand Motorsports,2024-2026,Kevin & Jordan Swindell-Harvey Motorsports-Mike Curb,2026,8.5,"shared sponsors: mountain mechanical contractors, swindell speedlab; similar names"
+84,,Kevin & Jordan Swindell-Glenn Styres Racing-Mike Curb,2026,Kevin & Jordan Swindell-Harvey Motorsports-Mike Curb,2026,8.0,"shared sponsors: swindell speedlab, factory kahne; similar names"
+85,,Mike & Karen Deal,2015-2026,Mike Deal,2016-2024,9.5,"same driver in same car: Andrew Deal #15D; car numbers passed between them: #15D; shared sponsors: dfr discount tire, mint turbines, burk oil"
+86,,Smith,2016-2018,Bryan Smith,2019-2021,9.5,"same driver in same car: Wesley Smith #44X; car numbers passed between them: #44X; shared sponsors: all metal recycling, midwest sheet metal, vehicles unlimited"
+86,,Smith,2016-2018,Rick Horn,2019-2026,8.0,"same driver in same car: Wesley Smith #44X; shared sponsors: all metal recycling, midwest sheet metal, vehicles unlimited"
+87,,Danny Felker,2015-2017,Miranda Felker,2023,8.0,"same driver in same car: Andrew Felker #11A; shared sponsors: schluckebier farms, pannell chipping, james hodge auto group, mel mark pipe supply"
+87,,Danny Felker,2015-2017,Miranda Arnold,2019-2022,8.0,"same driver in same car: Andrew Felker #11A; shared sponsors: auto xpress, schluckebier farms, pannell chipping, james hodge auto group"
+87,,Danny Felker,2015-2017,Cooper & Hudson Felker,2024-2026,8.0,"same driver in same car: Andrew Felker #11A; shared sponsors: schluckebier farms, pannell chipping, james hodge auto group, mel mark pipe supply"
+87,,Danny Felker,2015-2017,Felker - Shields Racing,2020-2021,8.0,"same driver in same car: Andrew Felker #11A; shared sponsors: schluckebier farms, pannell chipping, james hodge auto group, mel mark pipe supply"
+87,,Miranda Arnold,2019-2022,Miranda Felker,2023,9.5,"same driver in same car: Andrew Felker #11A; car numbers passed between them: #11A; shared sponsors: smith equipment, schluckebier farms, pannell chipping, james hodge auto group"
+87,,Miranda Arnold,2019-2022,Felker - Shields Racing,2020-2021,9.5,"same driver in same car: Andrew Felker #11A; car numbers passed between them: #11A; shared sponsors: howard law, schluckebier farms, pannell chipping, james hodge auto group"
+87,,Miranda Arnold,2019-2022,Cooper & Hudson Felker,2024-2026,8.0,"same driver in same car: Andrew Felker #11A; shared sponsors: smith equipment, schluckebier farms, pannell chipping, james hodge auto group"
+87,,Felker - Shields Racing,2020-2021,Miranda Felker,2023,8.0,"same driver in same car: Andrew Felker #11A; shared sponsors: schluckebier farms, pannell chipping, james hodge auto group, mel mark pipe supply"
+87,,Felker - Shields Racing,2020-2021,Cooper & Hudson Felker,2024-2026,8.0,"same driver in same car: Andrew Felker #11A; shared sponsors: schluckebier farms, pannell chipping, james hodge auto group, mel mark pipe supply"
+87,,Miranda Felker,2023,Cooper & Hudson Felker,2024-2026,9.5,"same driver in same car: Andrew Felker #11A; car numbers passed between them: #11A; shared sponsors: smith equipment, schluckebier farms, pannell chipping, james hodge auto group"
+88,,Andy Sewell,2015-2019,AJS Racing,2020-2025,9.5,"same driver in same car: Alex Sewell #8; car numbers passed between them: #8; shared sponsors: bt powder coating, sewell mechanical, action auto collision"
+89,,Hafertepe,2015-2022,Hill-Hafertepe Racing,2023-2024,9.5,"same driver in same car: Sam Hafertepe Jr #15H; car numbers passed between them: #15H; shared sponsors: heidbreder foundation, truenorth bet, all american forklift, cigarport ca"
+90,,Pittman Motorsports,2015-2022,Pittman-Zarounian Motorsports,2017,9.5,"same driver in same car: Daryn Pittman #21; car numbers passed between them: #21; shared sponsors: m h c kenworth, bob hurley ford, american bank of oklahoma"
+91,,Factory Boss Racing,2018-2020,Boss Factory Racing,2019,9.5,"same driver in same car: Austin Brown #17A; car numbers passed between them: #17A; shared sponsors: budweiser, engler, mesilla valley transportation"
+92,,Briscoe Racing,2016-2018,CBR,2017,9.5,"same driver in same car: Chase Briscoe #5CB; car numbers passed between them: #5CB; shared sponsors: big tine, cunningham motorsports, tex a con cut stone"
+93,,Mounce Motorsports,2015-2018,Jay Mounce,2016-2020,9.5,"same driver in same car: Korey Weyant #99W; car numbers passed between them: #99W; shared sponsors: retter engine development, team dirt dog, james mission, felker engines"
+94,,Ray Williams,2017-2026,Tex-Mex Racing,2023,9.5,"same driver in same car: Steven Shebester #22X; car numbers passed between them: #22X; shared sponsors: verhey farms, ej s towing, city vending, rod end supply"
+94,,Jeff Martinez,2019-2026,Tex-Mex Racing,2023,8.0,"same driver in same car: Steven Shebester #22X; shared sponsors: verhey farms, ej s towing, city vending, rod end supply"
+95,,Johnny Brown - John Ivy,2021,Johnny Brown - Luke Ivy,2022,8.4,"shared sponsors: cool hand motorsports, brown ac; similar names"
+95,,Johnny Brown - Luke Ivy,2022,Johnny Brown,2024-2026,9.4,"same driver in same car: Johnny Brown Jr #251; shared sponsors: cool hand motorsports, brown ac; one name contains the other"
+96,,Spike Chassis,2020-2024,Spike Chassis - Curb Agajanian,2022,9.2,"same driver in same car: Donny Schatz #15; shared sponsors: curb, sage fruit; one name contains the other"
+97,,Delty Winfrey,2017-2022,Factory Delty,2021-2024,9.2,"same driver in same car: Chad Winfrey #321; car numbers passed between them: #321; shared sponsors: precision collision, factor 1, schure built suspension"
+98,,Rosenboom,2015-2019,Jody Rosenboom,2017-2026,9.0,"same driver in same car: Ryan Bickett #17B, Jody Rosenboom #14X; car numbers passed between them: #14X, #17B; shared sponsors: heitritter graphix, poncy farms, rosy s raceland, schure built suspension; both entered in 2 of the same years; one is a driver's own name"
+99,,Shane Hmiel,2015,"Five Six, Inc.",2016,9.0,"car numbers passed between them: #56, #56J; shared sponsors: shane s spark, five six, great clips"
+100,,Indy Trading Post - R.W. Motorsports - Curb Agajanian,2015,R.W. Motorsports - Curb Agajanian,2015,9.0,"shared sponsors: steele performance parts, curb records, driven oil; one name contains the other"
+101,,Stephen Fairfield,2024-2025,It's Gravy,2026,9.0,"car numbers passed between them: #92, #P92; shared sponsors: clb trucking, golden eagle, modern paving scrap demolition, ko motorsports"
+102,,Beilman Motorsports,2019-2026,Kyle Beilman,2024,9.0,"same driver in same car: Kyle Beilman #31; car numbers passed between them: #31, #31B; shared sponsors: dave, smart machine tool, bp fab, zmax; one is a driver's own name"
+103,,Dustin Morgan,2021-2022,M&M Motorsports-Dustin Morgan,2023-2024,8.9,same driver in same car: Kyle Bellm #93; car numbers passed between them: #93; shared sponsors: grand bandit; one name contains the other
+104,,D&E Supply,2020-2023,D&E Racing,2021,8.7,same driver in same car: Sean McClelland #22; car numbers passed between them: #22; shared sponsors: dyno services of oklahoma; one name contains the other
+105,,Bryan Clauson - Corty Tucker - Curb Agajanian,2015,Bryan Clauson Racing,2016,8.7,same driver in same car: Spencer Bayston #39B; car numbers passed between them: #39B; shared sponsors: priority aviation; one name contains the other
+106,,Robert Jordan,2022-2023,Bob Jordan,2024-2025,8.6,"same driver in same car: Frank Beck III #27J; car numbers passed between them: #27J; shared sponsors: coastal fitness corrections, bob jordan motorsports"
+107,,James Fischer,2016-2020,James & Brenda Fischer,2019,8.6,"same driver in same car: Hunter Fischer #24F; car numbers passed between them: #24F; shared sponsors: flying tee golf, b c custom woodworks"
+108,,J.C. Wilson,2016,Storm Chaser 54,2017-2021,8.6,"same driver in same car: Brett Wilson #53; car numbers passed between them: #53; shared sponsors: garnett storage, moto wear international"
+109,,Schafer,2024,G&S Motorsports,2025-2026,8.6,"same driver in same car: Cam Schafer #97S; car numbers passed between them: #97S; shared sponsors: g s motorsports, foot ankle clinics"
+110,,P1 Motorsports,2019-2024,P1 Performance,2025-2026,8.6,"same driver in same car: Paul White #P1; car numbers passed between them: #P1; shared sponsors: stallion trailer manufacturing, wcr construction"
+111,,Shelly Lawrence,2016,Eric Lawrence,2017-2018,8.6,"same driver in same car: Zane Lawrence #76Z; car numbers passed between them: #76Z; shared sponsors: lawrence towing, pediatric eye specialist"
+112,,Destiny Motorsports - 2B Racing,2016,Destiny Motorsports,2017-2018,8.5,"shared sponsors: mondak portables, champion oil; similar names"
+113,,Travis Jenkins,2018-2021,Travis Jenkins - Kevin Gariss,2022,8.5,same driver in same car: Mike Goodman #11G; car numbers passed between them: #11G; shared sponsors: premier machine; one name contains the other
+114,,Dan Harris-Wayne Iltis,2015-2016,Wayne Iltis,2017-2026,8.4,same driver in same car: Kyle Jones #2K; car numbers passed between them: #2K; shared sponsors: driven oil; one name contains the other
+115,,Works Innovation,2016-2017,Burns,2018-2022,8.4,"same driver in same car: A.J. Burns #27B; car numbers passed between them: #27B; shared sponsors: valir health, works innovation"
+116,,BJ Gatewood,2025,Reece Womack,2026,8.3,"same driver in same car: Ayden Gatewood #37; car numbers passed between them: #37; shared sponsors: outdoor store boutique, gatewood engines"
+117,,Brian Walker,2015-2018,RFMS - Walker-Fike,2016,8.2,"same driver in same car: Gage Walker #7XX; car numbers passed between them: #7XX; shared sponsors: walker sons, impact"
+118,,Team OneEight,2016,Team Eights,2018-2019,8.2,same driver in same car: Tony Bruce Jr #18; shared sponsors: wheeler metals; similar names
+118,,Team OneEight,2016,Chad Wheeler,2017-2020,8.0,"same driver in same car: Tony Bruce Jr #18; car numbers passed between them: #18; shared sponsors: lincoln electric, wheeler metals"
+119,,Chuck Cline,2016-2022,Charles Cline,2020,8.1,"same driver in same car: Taylor Peterson #3T; car numbers passed between them: #3T; shared sponsors: wester industrial x ray, warrior machine shop"
+120,,Brandon & Brad Gray,2016,Gray Racing,2017-2024,8.1,"same driver in same car: Dave Darland #11AG; car numbers passed between them: #11AG; shared sponsors: h s i security, gray auto"
+121,,Marcham,2017-2020,Matchem R&D,2021-2026,8.1,"same driver in same car: Trey Marcham #32T; car numbers passed between them: #32T; shared sponsors: tops up here bud tuhb quality threads, select coatings"
+122,,Bourke Motorsports,2018-2026,Patrick Bourke,2019-2020,8.0,"same driver in same car: Jake Bubak #27B; shared sponsors: 360 civil, ultra shield, k c drywall"
+123,,Motorsports Marketing,2016-2019,Team Ripper,2020-2026,8.0,"same driver in same car: Justin Allgaier #1A, Justin Allgaier #7A"
+124,,Black Gold Motorsports,2015,Blackgold Motorsports,2016,8.0,car numbers passed between them: #4C; shared sponsors: c d o consulting; similar names
+125,,Douglas Bock,2015,Doug Bock,2016,8.0,car numbers passed between them: #26; shared sponsors: golobic construction; similar names
+maybe,,Jon & Jessica Sawyer,2015-2019,Jon Sawyer,2016-2018,7.9,"same driver in same car: Kory Schudy #28; car numbers passed between them: #28; shared sponsors: sprint lawn care, vehicles unlimited"
+maybe,,Johnny Brown - Luke Ivy,2022,Brown-Ivy,2023,7.9,"same driver in same car: Johnny Brown Jr #251; car numbers passed between them: #251; shared sponsors: cool hand motorsports, brown ac"
+maybe,,Nicole Nussbaum,2016-2018,McGillivray,2019-2020,7.9,"same driver in same car: Chuck McGillivray #101; car numbers passed between them: #101; shared sponsors: nussbaum consulting, renner wraps"
+maybe,,Brown-Ivy,2023,Johnny Brown,2024-2026,7.9,"same driver in same car: Johnny Brown Jr #251; car numbers passed between them: #251; shared sponsors: cool hand motorsports, brown ac"
+maybe,,John Mitchell,2019-2022,Ethan Mithcell,2025,7.9,"same driver in same car: Ethan Mitchell #19M; shared sponsors: bundy built motorsports, joie of seating, walker filtration"
+maybe,,Rick & Jason Burick,2018,Rick & James Burdick,2020,7.9,"shared sponsors: performance auto supply, smiley s; similar names"
+maybe,,Dooling Marketing - Rusty Kunz - Curb Records,2015,Rusty Kunz - Joe Dooling,2016,7.9,"same driver in same car: Bryan Clauson #63; car numbers passed between them: #63; shared sponsors: b h contractors, priority aviation"
+maybe,,Simmons-Gariss,2023-2024,Kevin Gariss,2025-2026,7.8,"same driver in same car: Kolton Gariss #7K; car numbers passed between them: #7K; shared sponsors: merik group, premier machine"
+maybe,,Dave Betts,2016-2019,David Betts,2022-2024,7.8,same driver in same car: Troy Betts #22B; shared sponsors: betts garage; similar names
+maybe,,Rickey Stapelton,2016,Ricky Stapleton,2016,7.8,"shared sponsors: precise, jambo bbq pits; similar names"
+maybe,,Griffiths Motorsports Australia,2021,Mike Griffiths,2022,7.7,"same driver in same car: Bryan Stanfill #75A; car numbers passed between them: #75A; shared sponsors: methanol moonshine, west evans motorsports"
+maybe,,Dave Betts,2016-2019,Betts,2020-2021,7.7,"same driver in same car: Troy Betts #22B; car numbers passed between them: #22B; shared sponsors: b g auto glass, betts garage"
+maybe,,Manic Racing,2015-2019,David Budres - Manic Racing,2017-2018,7.6,"same driver in same car: Travis Berryhill #31; car numbers passed between them: #31; shared sponsors: copper fire tees, hinchman indy"
+maybe,,Betts,2020-2021,David Betts,2022-2024,7.6,"same driver in same car: Troy Betts #22B; car numbers passed between them: #22B; shared sponsors: b g auto body, betts garage"
+maybe,,Scott Robinson,2016-2021,J.D. Black - Hagar Proctor Racing,2017,7.6,"same driver in same car: JD Black #7JR; car numbers passed between them: #7JR; shared sponsors: mc electric, s s electric"
+maybe,,Petty Performance Racing,2024-2025,Rossi Petty Racing,2026,7.6,"same driver in same car: J.J. Yeley #3J; car numbers passed between them: #3J; shared sponsors: apache transport, avanti windows doors"
+maybe,,Harris Racing,2015,Jimmy Harris,2016-2026,7.5,"car numbers passed between them: #20X; shared sponsors: cam guard, jimfab machine, r turley roofing"
+maybe,,"NIKSTE, LLC",2024-2025,Kyle Simon,2026,7.5,"same driver in same car: Kyle Simon #23S; car numbers passed between them: #23S; shared sponsors: cam machine, heitmeyer concrete, bordner welding; one is a driver's own name"
+maybe,,James Fisher,2015,James Fischer,2016-2020,7.5,same driver in same car: Hunter Fischer #24F; car numbers passed between them: #24F; similar names
+maybe,,Zane Hendricks Racing,2017,Hendricks,2018-2020,7.5,"same driver in same car: Zane Hendricks #27Z; car numbers passed between them: #27Z; shared sponsors: shorty s machine shop, vacuworx, momentum suspension; one is a driver's own name"
+maybe,,"Kyle Larson Racing, Inc.",2021-2026,Silva Motorsports,2025,7.5,"same driver in same car: Kyle Larson #1K; car numbers passed between them: #1K; shared sponsors: jvi group, hendrickcars, floracing, durst; one is a driver's own name"
+maybe,,John Lawson,2015-2016,Tucker-Boat Motorsports,2017-2020,7.5,"car numbers passed between them: #15X; shared sponsors: keen parts, kenny s components, k c drywall"
+maybe,,Schudy Racing,2015-2019,Pat Schudy,2020,7.5,"car numbers passed between them: #7S; shared sponsors: rice equipment, running w cattle, vehicles unlimited"
+maybe,,Sarna,2022-2024,C.J. Sarna,2025,7.5,"same driver in same car: C.J. Sarna #20C; car numbers passed between them: #20C; shared sponsors: cactus jacks, west evans, zmax; one is a driver's own name"
+maybe,,Dustin Morgan - MMBT Motorsports,2025,MMBT Motorsports,2026,7.5,"car numbers passed between them: #93; shared sponsors: grand bandit racers, aspen electric, ark wrecking"
+maybe,,Kevin Reed,2021-2025,Reed Racing,2022-2024,7.5,"same driver in same car: Kevin Reed #36; car numbers passed between them: #36; shared sponsors: catwalk cattle, dragonfly aviation, reed construction, risley trash service; one is a driver's own name"
+maybe,,Don O'Keefe,2025,Robert Carson,2026,7.5,"same driver in same car: Robert Carson #99K; car numbers passed between them: #99K; shared sponsors: backwoods mc, lok enterprises, west evans motorsports; one is a driver's own name"
+maybe,,Bob Chandler,2023-2025,Chandler Grand Prix,2026,7.5,"car numbers passed between them: #00; shared sponsors: skegness raceway, sonny s grocery, tom harris motorsports, melmark pipe supply"
+maybe,,Scott Robbins,2022-2026,Tyler & Scott Robbins,2023-2025,7.5,"shared sponsors: erlinger crane service, purpose wrecker; one name contains the other"
+maybe,,Kevin Swindell Racing - Mike Curb,2018-2019,Swindell Speedlab - Mike Curb,2020-2022,7.5,"car numbers passed between them: #39; shared sponsors: premier truck group freightliner, south bay partners, premier truck group, w b service"
+maybe,,Brad Hawkins,2015-2022,Hawkins,2023-2024,7.5,"car numbers passed between them: #80; shared sponsors: josh hawkins auto, brad s transmission, schoenfeld"
+maybe,,Ralph Potter - RPS Racing,2015,Ralph Potter-Kruseman,2016-2017,7.4,car numbers passed between them: #6K; shared sponsors: kwik change; similar names
+maybe,,Johnny Brown - John Ivy,2021,Johnny Brown,2024-2026,7.4,"shared sponsors: cool hand motorsports, brown ac; one name contains the other"
+maybe,,Mike Larson-KKM-Curb Agajanian,2019,"Kyle Larson Openwheel, LLC-Mike Larson",2020,7.3,"same driver in same car: Kyle Larson #1; car numbers passed between them: #1; shared sponsors: iracing, k c drywall"
+maybe,,Team Zero,2021-2024,Team Zero Moto,2026,7.3,same driver in same car: Johnny Murdock #0; shared sponsors: zero moto; one name contains the other
+maybe,,Frank Manafort,2015-2020,FMR,2019,7.3,"same driver in same car: David Gravel #76G; car numbers passed between them: #76G, #76M; shared sponsors: black watch farms"
+maybe,,John Lawson,2015-2016,John Lawson - Tucker - Boat Motorsports,2017-2018,7.3,"shared sponsors: lawson rock oil, k c drywall; one name contains the other"
+maybe,,Nicole Nussbaum,2016-2018,Christopher Helget,2024,7.1,"same driver in same car: Shayle Bade #3; shared sponsors: helget construction, onyx wraps"
+maybe,,Swindell Motorsports - Mike Curb,2015-2022,Kevin Swindell-Mike Curb-Bertrand Motorsports,2023,7.0,same driver in same car: Logan Seavey #39; shared sponsors: bertrand motorsports; one name contains the other
+maybe,,Dustin Morgan,2021-2022,Dustin Morgan - MMBT Motorsports,2025,7.0,same driver in same car: Kyle Bellm #93; shared sponsors: ark wrecking; one name contains the other
+maybe,,Alex Bright - Joe Hemler,2017,Alex Bright Racing,2018,7.0,same driver in same car: Alex Bright #77; car numbers passed between them: #77; shared sponsors: degree engineering; one name contains the other; one is a driver's own name
+maybe,,Ran-No-Gass,2020,Ran-No-Gas,2022,7.0,same driver in same car: Noah Gass #20G; shared sponsors: arrowhead electric; one name contains the other
+maybe,,Caleb Padget,2024,Caleb Padgett,2025,7.0,car numbers passed between them: #4H; shared sponsors: precision spray foam; one name contains the other
+maybe,,Rick Burdick,2015-2016,Jason & Rick Burdick,2023-2026,6.9,"shared sponsors: outlaw driving school, smiley s; one name contains the other"
+maybe,,Matt Wood Racing,2015-2026,Matt Wood - Clauson Marshall Racing,2019,6.9,car numbers passed between them: #17W; shared sponsors: elk grove ford; one name contains the other
+maybe,,Dooling Marketing - Rusty Kunz - Curb Records,2015,Rusty Kunz,2017-2024,6.9,"shared sponsors: sweet manufacturing, hoosier tire; one name contains the other"
+maybe,,Swindell Motorsports - Mike Curb,2015-2022,Kevin & Jordan Swindell-Mike Curb-Bertrand Motorsports,2024-2026,6.9,same driver in same car: Logan Seavey #39; shared sponsors: j davidson scrap metal; one name contains the other
+maybe,,Hills Racing,2023-2025,Mason Hannagan,2026,6.8,"same driver in same car: Mason Hannagan #71H; car numbers passed between them: #71H; shared sponsors: townline variety, fk rod ends, bmrs; one is a driver's own name"
+maybe,,Dylan Ramey,2017,Kevin Ramey,2018,6.8,"car numbers passed between them: #22M, #7M; shared sponsors: precise, jambo bbq pits"
+maybe,,L.O.K. Enterprises,2015-2018,O'Keefe,2019-2020,6.7,"same driver in same car: Don O'Keefe Jr #0K; car numbers passed between them: #0K, #10K; shared sponsors: competition suspension"
+maybe,,Jeff Taylor,2015-2026,Jeff Taylor-RAMS Racing,2020,6.7,"shared sponsors: rams, rockwell security; one name contains the other"
+maybe,,James Neuman,2019,Lewis Trucking,2025-2026,6.7,"same driver in same car: Joe B. Miller #51B; shared sponsors: precision plating, ealey bulk carriers"
+maybe,,Tommy Gray,2015,Factor 1 Racing,2016-2020,6.7,"same driver in same car: Jason McDougal #73; car numbers passed between them: #73; shared sponsors: competition suspension, hoosier tire"
+maybe,,James Neuman,2019,Lewis,2021-2024,6.7,"same driver in same car: Joe B. Miller #51B; shared sponsors: precision plating, ealey bulk carriers"
+maybe,,John Kilmer,2025,Brylee Kilmer,2026,6.6,"same driver in same car: Brylee Kilmer #6B; car numbers passed between them: #6B; shared sponsors: smokin okie diesel, kessler transmission; one is a driver's own name"
+maybe,,Michael Koontz,2025,Robert Cummings,2026,6.6,"car numbers passed between them: #17K; shared sponsors: terry cummings engines, mikels signs"
+maybe,,GR Motorsports,2022-2026,Garland Risner,2023,6.6,"car numbers passed between them: #22G; shared sponsors: paradigm wealth services, creative wraps"
+maybe,,Walker Motorsports,2020-2026,Joe Walker,2024-2025,6.6,"same driver in same car: Joe Walker #51X; car numbers passed between them: #51X; shared sponsors: dayco painting, walker motorsports; one is a driver's own name"
+maybe,,Ledger Motorsports,2015-2026,Cody Ledger Racing,2022-2023,6.6,"same driver in same car: Cody Ledger #35L; car numbers passed between them: #35L; shared sponsors: electrical systems, tony leonardo plumbing; one is a driver's own name"
+maybe,,O'Keefe,2019-2020,Carson,2023-2024,6.6,"same driver in same car: Robert Carson #99K; shared sponsors: rpg, lok enterprises"
+maybe,,Garris Racing,2021,Gariss-Jenkins,2023-2026,6.6,"same driver in same car: Cade Cowles #70; shared sponsors: mcbri mechanical, bennett electric"
+maybe,,4-Kings Racing,2025-2026,Westfall Racing-Steve Bordner,2026,6.5,"same driver in same car: Brandon Mattox #28B; car numbers passed between them: #28B; shared sponsors: whitman roofing, mattox heating cooling, mw fabricating, bordner welding; both entered in 1 of the same years"
+maybe,,Michael Thomas,2022,Mike Thomas,2022,6.5,shared sponsors: wbr; similar names
+maybe,,Clauson-Marshall Racing with Matt Wood Racing,2017,Clauson Marshall Racing,2018-2022,6.5,same driver in same car: Donny Schatz #15; car numbers passed between them: #15; one name contains the other
+maybe,,RMS,2019-2026,RMS-Rusty Kunz Racing,2022,6.5,"same driver in same car: Spencer Bayston #1S; car numbers passed between them: #1S; shared sponsors: response management services, guess performance, hoosier tire; both entered in 1 of the same years"
+maybe,,Kruseman Enterprises,2015-2020,Kruseman Driving School,2016-2026,6.5,"same driver in same car: Gavin Harlien #11K; car numbers passed between them: #11K, #12K, #16K; shared sponsors: cory kruseman driving school, auto meter, racer, arp; both entered in 2 of the same years"
+maybe,,Zero Motorsports,2015-2017,Neverlift Motorsports,2018-2021,6.5,"same driver in same car: David Prickett #22Q; shared sponsors: crysalli, western performance"
+maybe,,Matt Wood Racing,2015-2026,Clauson-Marshall Racing - Matt Wood Racing,2017,6.5,same driver in same car: Shane Golobic #17W; car numbers passed between them: #17W; one name contains the other
+maybe,,Jarred Sewell,2017,Jared Sewell,2018,6.5,shared sponsors: jjs mechanical; similar names
+maybe,,Dave Mac Motorsports,2019-2026,Ran-No-Gass,2020,6.5,"same driver in same car: Noah Gass #20G; car numbers passed between them: #20G; shared sponsors: food safety group, big g transport, arrowhead electric; both entered in 1 of the same years"
+maybe,,Wally Pankratz,2015-2023,Wally,2016,6.5,"same driver in same car: Randi Pankratz #8R; car numbers passed between them: #8R; shared sponsors: hasa, sta rite, grazies, trench shoring; both entered in 1 of the same years"
+maybe,,Kantor Motorsports,2018-2022,Beason-Hard 8,2025-2026,6.5,"same driver in same car: Jonathan Beason #8J; shared sponsors: hydrostatic pipe service, ferguson superstore"
+maybe,,Amy Harvey,2024,Brian & Amy Harvey,2025,6.5,same driver in same car: Brian Harvey #29K; car numbers passed between them: #29K; one name contains the other
+maybe,,Same Day Auto Repair,2015,Same Day Motorsports,2016-2018,6.5,same driver in same car: Danny Smith (OK) #5; car numbers passed between them: #5; one name contains the other
+maybe,,Glenn Styres - Kyle Cummins,2022-2026,Styres-Cummins,2023,6.5,"same driver in same car: Glenn Styres #0G; car numbers passed between them: #0G; shared sponsors: elite, race source, enriam, glenn styres; both entered in 1 of the same years"
+maybe,,Wayne Simmons,2017-2024,Simmons-Gariss,2023-2024,6.5,"same driver in same car: Kolton Gariss #7K; car numbers passed between them: #7K; shared sponsors: twister fabrication, merik group, air group logistics, premier machine; both entered in 1 of the same years"
+maybe,,JFM,2015-2026,JFM - Martens,2021,6.5,"same driver in same car: Tyler Edwards #73B; car numbers passed between them: #73B; shared sponsors: naturipe, pacific coast maintenance service, naturipe berry growers, sun valley ag transport; both entered in 1 of the same years"
+maybe,,Harlan Hulsey,2015-2016,Hulsey Racing,2015-2019,6.5,"same driver in same car: Ty Hulsey #21T; car numbers passed between them: #21T; shared sponsors: iracetv, s m automotive, pepsi, airgroup; both entered in 1 of the same years"
+maybe,,Klatt Enterprises,2015-2026,Charlie Leffler - Klatt Enterprises,2021,6.5,"same driver in same car: Damion Gardner #71G; car numbers passed between them: #71G; shared sponsors: penske, wilwood, bmrs; both entered in 1 of the same years"
+maybe,,KJR,2021-2022,Kyler Johnson Racing,2023-2024,6.4,"same driver in same car: Kyler Johnson #45K; car numbers passed between them: #45K; shared sponsors: double diamond farms, ble farms; one is a driver's own name"
+maybe,,Bratti,2015-2023,Batti,2024,6.4,shared sponsors: bratti plumbing; similar names
+maybe,,Garris Racing,2021,Garriss Racing,2024,6.3,shared sponsors: bennett electric; similar names
+maybe,,Jimmy Harris,2016-2026,Noah Harris,2024,6.3,"same driver in same car: Noah Harris #20H; car numbers passed between them: #20H; shared sponsors: speed stix shocks, r turley roofing; one is a driver's own name"
+maybe,,Philip Shapel,2016-2017,Phil Shapel,2020-2025,6.3,shared sponsors: always plumbing; similar names
+maybe,,Reece Womack,2026,Reece Wommack,2026,6.3,shared sponsors: gatewood engines; similar names
+maybe,,Noah Harris,2024,Randy Turley,2025,6.3,"same driver in same car: Noah Harris #20H; car numbers passed between them: #20H; shared sponsors: church hills cigar lounge, r turley roofing; one is a driver's own name"
+maybe,,Wayne Simmons,2017-2024,Kevin Gariss,2025-2026,6.3,"same driver in same car: Kolton Gariss #7K; shared sponsors: merik group, premier machine"
+maybe,,Studley Motorsports,2015-2026,J-Main,2020,6.2,"same driver in same car: Kevin Studley #57K; shared sponsors: racer s storage, competition suspension"
+maybe,,Johnston-Franklin,2017,Dean Franklin,2018-2026,6.2,"car numbers passed between them: #42; shared sponsors: jts, cook enterprises"
+maybe,,Glenn Styres - Jack Yeley Racing,2021-2022,Glenn Styres - Kyle Cummins,2022-2026,6.2,"same driver in same car: Kyle Cummins #3G; car numbers passed between them: #0G, #3G; shared sponsors: enriam, glenn styres; both entered in 1 of the same years"
+maybe,,J.D. Black - Hagar Proctor Racing,2017,Black,2023-2024,6.1,"same driver in same car: JD Black #7JR; shared sponsors: mc electric, s s electric"
+maybe,,J.D. Black,2015-2025,Scotty Larue,2022,6.1,"same driver in same car: JD Black #7JR; shared sponsors: mc electric, s s electric"
+maybe,,Robinson-Black,2020,Black,2023-2024,6.1,"same driver in same car: JD Black #7JR; shared sponsors: mc electric, s s electric"
+maybe,,J.D. Black - Hagar Proctor Racing,2017,Robinson-Black,2020,6.1,"same driver in same car: JD Black #7JR; shared sponsors: mc electric, s s electric"
+maybe,,Jet Motorsports,2015-2026,Jessica Fenton,2021,6.1,"same driver in same car: Cameron Hagin #14F; car numbers passed between them: #14E, #14F; shared sponsors: southside mowers, car fleet; both entered in 1 of the same years"
+maybe,,J.D. Black - Hagar Proctor Racing,2017,Scotty Larue,2022,6.1,"same driver in same car: JD Black #7JR; shared sponsors: mc electric, s s electric"
+maybe,,Robinson-Black,2020,Scotty Larue,2022,6.1,"same driver in same car: JD Black #7JR; shared sponsors: mc electric, s s electric"
+maybe,,J.D. Black,2015-2025,Robinson-Black,2020,6.1,"same driver in same car: JD Black #7JR; shared sponsors: mc electric, s s electric"
+maybe,,R.W. Motorsports - Curb Agajanian,2015,KKM - Curb-Agajanian,2025-2026,6.1,shared sponsors: curb records; similar names
+maybe,,Brad Hawkins,2015-2022,Torque Lab Racing,2026,6.0,"shared sponsors: josh hawkins automotive, brad s transmissions, fsr radiator, schoenfeld headers"
+maybe,,Kevin Swindell Racing - Mike Curb,2018-2019,"Swindell Motorsports - Bertrand Motorsports, LLC",2024-2026,6.0,"shared sponsors: w b service, bertrand motorsports, john christner trucking"
+maybe,,Serbus,2023,Trevor Serbus,2025-2026,6.0,"same driver in same car: Trevor Serbus #10X; shared sponsors: bode collision glass, westphal trucking, gary serbus repair; one is a driver's own name"
+maybe,,Keith Kunz Motorsports-Curb-Agajanian,2015-2024,Brian Thomas - Tyler Thomas Racing,2020,6.0,"shared sponsors: speedway engine development, advanced, mobil 1"
+maybe,,Nichols - Dodenhoff,2017,Neverlift Motorsports,2018-2021,6.0,"shared sponsors: mt rose, maxco, western performance"
+maybe,,Kruseman Driving School,2016-2026,Krusment Enterprises,2019,6.0,"shared sponsors: arp, k n filters, kwik change, fk rod ends"
+maybe,,A.J. Felker Racing,2015-2018,Cooper & Hudson Felker,2024-2026,6.0,"shared sponsors: pannell chipping, melmark pipe supply, james hodge auto group"
+maybe,,John Lawson - Tucker - Boat Motorsports,2017-2018,CB Industries,2021-2026,6.0,"shared sponsors: pristine auction, billy boat exhaust, k c drywall"
+maybe,,Kevin Ramey,2018,Iron Dome-Moonshine Motorsports,2020-2021,6.0,"shared sponsors: mow time, precise, jambo bbq pits"
+maybe,,Brad & Brandon Gray,2016,Brandon & Brad Gray,2016,6.0,shared sponsors: gray auto; similar names
+maybe,,Burke,2015-2022,James Burke,2016,6.0,"same driver in same car: James Burke #31; car numbers passed between them: #31; shared sponsors: james burke, j t s wireless; one is a driver's own name"
+maybe,,Koontz Racing - B.Y.D.T.,2015,Koontz Racing,2018-2024,6.0,"shared sponsors: lineal contracting, bloomington pediatric dentistry, quality collision"
+maybe,,Mounce Motorsports,2015-2018,Erik Sollenberger,2016,6.0,"shared sponsors: other dawg, chadd farms, roger bess trucking"
+maybe,,Swindell Speedlab - Mike Curb,2020-2022,"Swindell Motorsports - Bertrand Motorsports, LLC",2024-2026,6.0,"shared sponsors: w b service, w b services, john christner trucking, bertrand motorsports"
+maybe,,Rick Burdick,2015-2016,Rick & Jason Burdick,2019-2021,6.0,"shared sponsors: john stewart construction, outlaw driving school, smiley s"
+maybe,,McKinnie - Yeley Motorsports,2015-2016,MTY Motorsports,2018,6.0,"shared sponsors: 1st state crane, accell construction, ohsweken speedway"
+maybe,,Russell & Diana Adair,2015,Diana & Russell Adair,2016,6.0,same driver in same car: Hannah Adair #23A; car numbers passed between them: #23A; shared sponsors: joe dooling
+maybe,,Wease,2017,Amanda Wease,2018-2019,6.0,"shared sponsors: wease masonry, d e drywall, aussie s pub, mpv express"
+maybe,,Scott & Tyler Robbins,2018-2021,STS Motorsports,2022,6.0,"shared sponsors: carpenters union, brian thompson roofing, mclanahan towing"
+maybe,,Nancy Robison,2016,Nelson,2017-2018,6.0,same driver in same car: Tyler Nelson #88T; car numbers passed between them: #88T; shared sponsors: garmin
+maybe,,Steve Scott,2015-2021,Steve & Cindy Scott,2022,6.0,same driver in same car: Travis Scott #2S; car numbers passed between them: #2S; shared sponsors: travis scott sand gravel
+maybe,,Stephanie Meents,2015-2020,Decker,2021-2023,6.0,"shared sponsors: carter custom finishes, jet hot coatings, 1st capital mortgage, roof bolt express"
+maybe,,Motorsports Marketing,2016-2019,Factory Boss Racing,2018-2020,6.0,same driver in same car: Justin Allgaier #7A; car numbers passed between them: #7A; shared sponsors: jri shocks
+maybe,,Rick & Jason Burdick,2019-2021,Jason & Rick Burdick,2023-2026,6.0,"shared sponsors: henderson properties, cottle flooring, performance auto supply, outlaw driving school"
+maybe,,Roark,2022,Branigan Roark Racing,2024-2026,6.0,"same driver in same car: Branigan Roark #44R; shared sponsors: pizza glen, como vibes, klassen construction, coy s automotive; one is a driver's own name"
+maybe,,Keith Kunz Motorsports-Curb-Agajanian,2015-2024,Silva Motorsports,2025,6.0,"shared sponsors: hendrickcars, floracing, nos energy drink"
+maybe,,Eric Wise,2025,Ninety-Four Racing,2026,6.0,same driver in same car: Hayden Wise #94; car numbers passed between them: #94; shared sponsors: precision performance concrete
+maybe,,Mitchell,2015-2018,Mitchell-Miller,2019,6.0,same driver in same car: Matt Mitchell #37M; car numbers passed between them: #37M; shared sponsors: pit boss
+maybe,,Stout,2017,Blane Morton,2018-2026,6.0,"shared sponsors: coweta auto supply, eastside septic, morton excavating"
+maybe,,Nichols - Dodenhoff,2017,Shenanigans - Neverlift Motorsports,2018,6.0,"shared sponsors: mt rose, maxco, western performance"
+maybe,,Swindell Speedlab - Mike Curb,2020-2022,Swindell Motorsports,2023,6.0,"shared sponsors: w b services, john christner trucking, bertrand motorsports"
+maybe,,Koontz Racing,2018-2024,Michael Koontz,2025,6.0,"car numbers passed between them: #17D, #17K, #17L, #17M"
+maybe,,Roney Racing,2015-2017,Richard Roney,2018,6.0,same driver in same car: Tony Roney #1T; car numbers passed between them: #1T; shared sponsors: home service oil
+maybe,,Rick & Jason Burick,2018,Jason & Rick Burdick,2023-2026,6.0,"shared sponsors: performance auto supply, outlaw driving school, smiley s"
+maybe,,Ron Vander Weerd,2015,VanderWeerd Racing,2019,6.0,same driver in same car: Richard VanderWeerd #10V; similar names
+maybe,,Luke McGee,2016-2018,McGee Racing,2020,6.0,"shared sponsors: mcgee cams, mcgee manufacturing, rod end supply"
+maybe,,Harlan Hulsey,2015-2016,Ty Hulsey Racing,2017,6.0,"shared sponsors: s m automotive, pepsi, airgroup"
+maybe,,Tracey Ledger,2017-2019,Cody Ledger Racing,2022-2023,6.0,"same driver in same car: Cody Ledger #35L; shared sponsors: lyles tire wheel, powers automotive, action signs; one is a driver's own name"
+maybe,,Robbins Racing,2015-2017,Scott & Tyler Robbins,2018-2021,6.0,"shared sponsors: d k properties, carpenters union, mclanahan towing, purpose wrecker"
+maybe,,Kluever,2022-2023,Todd Kluever,2026,6.0,"same driver in same car: Todd Kluever #55K; shared sponsors: badger music equipment, nora s tavern, club lamark; one is a driver's own name"
+maybe,,Hafertepe,2015-2022,Hills Racing,2023-2025,6.0,"shared sponsors: truenorth bet, cigarport ca, ackland insurance, townline variety"
+maybe,,Billy Boat,2016,Tucker-Boat Motorsports,2017-2020,5.9,same driver in same car: Colby Copeland #51X; car numbers passed between them: #51X; shared sponsors: kyle larson
+maybe,,Lil Bundy Motorsports,2023,Ethan Mitchell,2024,5.9,"same driver in same car: Ethan Mitchell #19M; car numbers passed between them: #19M; shared sponsors: millbridge speedway, diaedge cnc tooling; one is a driver's own name"
+maybe,,RAMS Racing,2018-2022,RMS,2019-2026,5.9,shared sponsors: nos energy drink; similar names
+maybe,,LOK Enterprises,2020-2022,Carson,2023-2024,5.9,same driver in same car: Robert Carson #99K; car numbers passed between them: #99K; shared sponsors: rpg
+maybe,,Rick Burdick,2015-2016,Rick & Jason Burick,2018,5.9,"same driver in same car: Jerry Hammock #81; shared sponsors: outlaw driving school, smiley s"
+maybe,,Walter Knepper,2015,Nick & Steve Knepper,2016,5.9,same driver in same car: Nick Knepper #55; car numbers passed between them: #55; shared sponsors: k k garage
+maybe,,Wilke-Pak Motorsports,2015-2019,Hard Promises,2020-2025,5.9,"shared sponsors: speedway motors, schoenfeld headers, schoenfeld"
+maybe,,Ralph Potter-Kruseman,2016-2017,Ralph Potter-RMS,2019,5.9,shared sponsors: kwik change; similar names
+maybe,,A.J. Felker Racing,2015-2018,AJ Felker,2020-2023,5.9,shared sponsors: felker engines; similar names
+maybe,,Western Industrial X-Ray,2015,Chuck Cline,2016-2022,5.9,same driver in same car: Tim Barber #3T; car numbers passed between them: #3T; shared sponsors: t f b performance
+maybe,,Ralph Potter - RPS Racing,2015,Ralph Potter-RMS,2019,5.9,shared sponsors: kwik change; similar names
+maybe,,Gray Racing,2017-2024,Brandon Gray,2021-2026,5.9,"car numbers passed between them: #81G; shared sponsors: fadley farms, gray auto"
+maybe,,Richard Harvey,2016-2017,Shores,2018,5.9,same driver in same car: Austin Shores #59; car numbers passed between them: #59; shared sponsors: mr pickup
+maybe,,Glenn Bratti,2021-2023,Batti,2024,5.9,same driver in same car: Glenn James Bratti #24T; car numbers passed between them: #24T; shared sponsors: bratti plumbing
+maybe,,Manic Racing,2015-2019,Budres-Cataldi,2018,5.9,same driver in same car: David Budres #23M; car numbers passed between them: #23M; shared sponsors: copper fire tees
+maybe,,Carlile - Ellison Racing,2022,TwoC Racing,2023,5.9,same driver in same car: Wayne Johnson #77X; car numbers passed between them: #77X; shared sponsors: statewide service center
+maybe,,Matt Wood Racing,2015-2026,Matt Ward Racing,2017,5.9,same driver in same car: Dustin Golobic #17G; car numbers passed between them: #17G; shared sponsors: elk grove ford
+maybe,,Carlile - Ellison Racing,2022,Jim Ellison Racing,2023-2024,5.9,same driver in same car: Whit Gastineau #2E; car numbers passed between them: #2E; shared sponsors: statewide service center
+maybe,,Gray Racing,2017-2024,Second Law Motorsports,2025,5.9,same driver in same car: Kevin Newton #16T; car numbers passed between them: #16T; shared sponsors: honest abe roofing
+maybe,,Morris Motorsports,2015-2022,Dalby Motorsports,2021,5.9,same driver in same car: Robert Dalby #4D; car numbers passed between them: #4D; shared sponsors: rd spring stamping
+maybe,,Mike Eaton,2015-2019,Eaton,2016-2018,5.8,same driver in same car: Dex Eaton #59E; car numbers passed between them: #59E; shared sponsors: eaton industrial coatings
+maybe,,Prock Motorsports,2015,Jim Prock,2016,5.8,same driver in same car: Austin Prock #41P; car numbers passed between them: #41P; shared sponsors: tony stewart
+maybe,,Bill McCreery,2015,McCreery Motorsports,2016-2020,5.8,same driver in same car: Daniel Robinson #57D; car numbers passed between them: #57D; shared sponsors: mccreery motorsports
+maybe,,M&M Motorsports-Dustin Morgan,2023-2024,Dustin Morgan - MMBT Motorsports,2025,5.8,same driver in same car: Kyle Bellm #93; car numbers passed between them: #93; shared sponsors: aspen electric
+maybe,,Dalby Motorsports,2021,Dave Mac - Dalby Motorsports,2022-2023,5.8,same driver in same car: Robert Dalby #4D; car numbers passed between them: #4D; shared sponsors: walker performance filtration
+maybe,,Chris Dyson,2020-2022,CD Racing,2021,5.8,same driver in same car: Anthony Macri #99; car numbers passed between them: #99; shared sponsors: thetford
+maybe,,Bratti,2015-2023,Larry Bratti - TJX Motorsports,2021,5.8,same driver in same car: Larry Bratti #130; car numbers passed between them: #130; shared sponsors: lb2 plumbing
+maybe,,Larry Gardner,2015-2016,Raymond Gardner,2017,5.8,"car numbers passed between them: #38; shared sponsors: speedcraft prototypes, hinchman indy"
+maybe,,Three 5 Racing,2015,Scott Hampton,2016,5.8,"car numbers passed between them: #35X; shared sponsors: sun electric, butlerbuilt"
+maybe,,Bob Chandler,2023-2025,Mark Zorn,2026,5.8,same driver in same car: Trey Zorn #3Z; car numbers passed between them: #3Z; shared sponsors: precision collision
+maybe,,Mike Larson - Keith Kunz - Curb Agajanian,2018,"Kyle Larson Openwheel, LLC-Mike Larson",2020,5.8,"same driver in same car: Kyle Larson #1; shared sponsors: iracing, k c drywall"
+maybe,,Mike Beason,2019,Beason Holdings,2020-2022,5.8,same driver in same car: Colin Deming #8B; car numbers passed between them: #8B; shared sponsors: ba lawn garden
+maybe,,Iron Dome Motorsports,2019,RAMCO Speed Group,2022-2026,5.8,"same driver in same car: Brody Roa #7M; shared sponsors: precise, jambo bbq pits"
+maybe,,Chad Wheeler,2017-2020,Team Eights,2018-2019,5.7,same driver in same car: Tony Bruce Jr #18; car numbers passed between them: #18; shared sponsors: wheeler metals
+maybe,,Travis Jenkins - Kevin Gariss,2022,Gariss-Jenkins,2023-2026,5.7,"car numbers passed between them: #11G; shared sponsors: air group logistics, premier machine"
+maybe,,Scott & Tyler Robbins,2018-2021,Scott Robbins,2022-2026,5.7,same driver in same car: Sean Robbins #53R; car numbers passed between them: #53R; shared sponsors: purpose wrecker
+maybe,,Kelly Nichols,2015-2026,Nichols - Dodenhoff,2017,5.7,same driver in same car: Terry Nichols #1P; car numbers passed between them: #1P; shared sponsors: western performance
+maybe,,One8 Motorsports,2015,Team OneEight,2016,5.7,same driver in same car: Tony Bruce Jr #18; car numbers passed between them: #18; shared sponsors: wheeler metals
+maybe,,Bill Murphy,2023-2024,Murphy Racing,2025-2026,5.7,same driver in same car: Brian Schwabauer #9B; car numbers passed between them: #9B; shared sponsors: indy metal finishing
+maybe,,Graunstadt Enterprises,2022-2024,Graunstadt-Streeter Racing,2025-2026,5.6,same driver in same car: Caden Sarale #14T; car numbers passed between them: #14T; shared sponsors: t t trucking
+maybe,,Paul Edwards,2015-2020,Edwards,2018,5.6,same driver in same car: Blake Edwards #17E; car numbers passed between them: #17E; shared sponsors: action auto collision
+maybe,,Jerry Petty,2025,Rossi Petty Racing,2026,5.6,"car numbers passed between them: #3P; shared sponsors: apache transport, avanti windows doors"
+maybe,,Kruseman Ent.,2018,Krusment Enterprises,2019,5.6,shared sponsors: fk rod ends; similar names
+maybe,,Dave Mac Motorsports,2019-2026,Ran-No-Gas,2022,5.5,same driver in same car: Noah Gass #20G; car numbers passed between them: #20G; shared sponsors: arrowhead electric
+maybe,,Keith Kunz Motorsports,2017-2020,Mike Larson - Keith Kunz - Curb Agajanian,2018,5.5,shared sponsors: dc solar; one name contains the other
+maybe,,Brad & Brandon Gray,2016,Petry Excavating,2017-2020,5.5,same driver in same car: Chase Jones #22; car numbers passed between them: #22; shared sponsors: gray auto
+maybe,,Kelly Gorham-Kevin Brown,2017-2019,Kelly Gorham,2020,5.5,shared sponsors: advantage auto works; one name contains the other
+maybe,,Morgan Racing,2016-2018,M&M Motorsports,2017,5.5,same driver in same car: Dustin Morgan #93; car numbers passed between them: #93; shared sponsors: ark wrecking
+maybe,,Swindell Speedlab - Mike Curb,2020-2022,Kevin Swindell-Mike Curb-Bertrand Motorsports,2023,5.5,same driver in same car: Logan Seavey #39; car numbers passed between them: #39; shared sponsors: bertrand motorsports
+maybe,,Marcham,2017-2020,Bob Marcham,2018-2019,5.5,same driver in same car: Trey Marcham #32T; car numbers passed between them: #32T; shared sponsors: select coatings
+maybe,,Tom Casson,2015-2026,Moughan,2018,5.4,"same driver in same car: Joey Moughan #29M; car numbers passed between them: #29M; shared sponsors: ciltrak, modern paving scrap; both entered in 1 of the same years"
+maybe,,Mike Larson - Keith Kunz Motorsports,2016-2017,Keith Kunz Motorsports,2017-2020,5.4,shared sponsors: parker store; one name contains the other
+maybe,,Martin Family Racing,2018-2019,Martin Racing,2020-2023,5.4,same driver in same car: Brandon Waelti #3W; car numbers passed between them: #3W; shared sponsors: club lamark
+maybe,,Ted Bright,2015-2017,Joseph Hemler - Ted Bright,2016,5.4,shared sponsors: presidential hvac; one name contains the other
+maybe,,Keith Kunz Motorsports,2017-2020,CB Industries,2021-2026,5.4,"shared sponsors: trd, toyota, mobil 1"
+maybe,,Jessica Fenton-Jet Motorsports,2018,Jessica Fenton,2021,5.3,shared sponsors: southside mowers; one name contains the other
+maybe,,Kevin Ramey,2018,Iron Dome Motorsports,2019,5.3,"car numbers passed between them: #7M; shared sponsors: precise, jambo bbq pits"
+maybe,,Emery Sewell,2015,Sewell,2016-2017,5.3,same driver in same car: Evan Sewell #31E; car numbers passed between them: #31E; shared sponsors: d e supply
+maybe,,McKinnie - Yeley Motorsports,2015-2016,McKinnie - Triple J Motorsports,2017,5.3,same driver in same car: J.J. Yeley #1ST; car numbers passed between them: #1ST; shared sponsors: ohsweken speedway
+maybe,,Ran-No-Gas,2022,Noah Gass Racing,2023-2024,5.3,"same driver in same car: Noah Gass #20G; car numbers passed between them: #20G; shared sponsors: arrowhead electric, high performance lubricants; one is a driver's own name"
+maybe,,Driven Midwest,2025,Holley Hollan,2026,5.3,"car numbers passed between them: #14; shared sponsors: harley hollan companies, engler machine tool"
+maybe,,Shapel,2018-2020,Phil Shapel,2020-2025,5.3,"same driver in same car: Shaun Shapel #84S; car numbers passed between them: #84S; shared sponsors: sre, always plumbing; both entered in 1 of the same years"
+maybe,,Deskins,2016-2019,SDR Racing,2020,5.3,same driver in same car: Shon Deskins #20S; car numbers passed between them: #20S; shared sponsors: mesilla valley transportation
+maybe,,Ken Dalby,2016-2017,Dave Mac - Dalby Motorsports,2022-2023,5.2,"same driver in same car: Robert Dalby #4D; shared sponsors: west evans motorsports, walker filtration"
+maybe,,Studley Motorsports,2015-2026,O'Keefe,2019-2020,5.1,"shared sponsors: csi, west evans motorsports, competition suspension"
+maybe,,Mike Heffner,2015-2022,Chris Dyson,2020-2022,5.1,"same driver in same car: Larry Wight #99; car numbers passed between them: #99; shared sponsors: gypsum express, thetford; both entered in 1 of the same years"
+maybe,,Frank Manafort-Joe Dooling,2017,Manafort-Noffsinger,2018,5.1,same driver in same car: Brady Bacon #76M; car numbers passed between them: #76M; shared sponsors: bmrs
+maybe,,Frank Manafort - Brad Noffsinger,2016,Frank Manafort-Joe Dooling,2017,5.1,same driver in same car: Brady Bacon #76M; car numbers passed between them: #76M; shared sponsors: bmrs
+maybe,,WC-WH Motorsports,2018,P1 Motorsports,2019-2024,5.1,"shared sponsors: china spring service, red"
+maybe,,Blackgold Motorsports,2016,Blaine Long,2017-2020,5.1,"shared sponsors: angus proving services, checkered flag trucking"
+maybe,,Chuck Cline,2016-2022,Finkenbinder,2018,5.1,"same driver in same car: Tim Barber #3T; car numbers passed between them: #3T; shared sponsors: western industrial x ray, warrior machine; both entered in 1 of the same years"
+maybe,,Ed Lee-Hagar Proctor Racing,2017,Hagar-Proctor Racing,2018-2022,5.0,shared sponsors: dhr suspension; one name contains the other
+maybe,,Evans,2016-2020,Jerry Evans,2020-2026,5.0,"same driver in same car: Scott Evans #118; shared sponsors: fixyourgenerator, estes family, texas aeroplastics, dfw urethane; both entered in 1 of the same years"
+maybe,,Hard 8 Racing,2015-2017,Hard 8 - Beason,2023-2024,5.0,same driver in same car: Jonathan Beason #8J; one name contains the other
+maybe,,Peterson,2015-2018,Metalwork,2017,5.0,"same driver in same car: Donovan Peterson #11XS; shared sponsors: geocomfort, empire auto, country view motors; both entered in 1 of the same years"
+maybe,,Western Industrial X-Ray,2015,Ted Finkenbinder-Western Industrial X-Ray,2019,5.0,same driver in same car: Geoff Ensign #3F; one name contains the other
+maybe,,Kiwi Motorsports,2019,Dean Alexander,2020,5.0,"car numbers passed between them: #5G; shared sponsors: drivewfx, walker filtration"
+maybe,,Travis Jenkins - Kevin Gariss,2022,Kevin Gariss,2025-2026,5.0,shared sponsors: premier machine; one name contains the other
+maybe,,Keith Kunz Motorsports-Curb-Agajanian,2015-2024,Mike Larson - Keith Kunz - Curb Agajanian,2018,5.0,shared sponsors: iracing; one name contains the other
+maybe,,Hard 8 Racing,2015-2017,Beason-Hard 8,2025-2026,5.0,same driver in same car: Jonathan Beason #8J; one name contains the other
+maybe,,Kruseman Enterprises,2015-2020,Mike & Bryan Dunlap,2022,5.0,"shared sponsors: kenny s components, bmrs, fk rod ends"
+maybe,,MSW Motorsports,2021,Mounce-Stout Motorsports,2022-2026,5.0,"shared sponsors: car fleet, rockwell security, schure built suspension"
+maybe,,Ron Mathias,2015-2016,David Camfield,2016-2025,5.0,"same driver in same car: Dalton Camfield #10C; shared sponsors: mathias farms, soy city sock, camfield; both entered in 1 of the same years"
+maybe,,Kevin Swindell Racing - Mike Curb,2018-2019,Kevin Swindell-Mike Curb-Bertrand Motorsports,2023,5.0,shared sponsors: bertrand motorsports; one name contains the other
+maybe,,Ed Lee-Hagar Proctor Racing,2017,Ed Lee,2018-2025,5.0,shared sponsors: dhr suspension; one name contains the other
+maybe,,"Dave Camfield, Sr.",2015-2026,Ron Mathias,2015-2016,5.0,"same driver in same car: Dalton Camfield #10C; shared sponsors: soy city sock, mathias farms, camfield; both entered in 1 of the same years"
+maybe,,Kelly Nichols,2015-2026,NP Motorsports,2020-2022,5.0,"same driver in same car: Terry Nichols #1P; shared sponsors: seviers automotive, seviers auto parts, masters design construction, monster seal; both entered in 1 of the same years"
+maybe,,Brad & Brandon Gray,2016,Brandon Gray,2021-2026,5.0,shared sponsors: gray auto; one name contains the other
+maybe,,Mike Melton,2015-2024,Ricky Bobby Racing,2026,4.9,"shared sponsors: melton motorsports, m1 fabrications"
+maybe,,Tyler Sturgeon Racing,2022,Art Laski,2023,4.9,"shared sponsors: autolite, vanilla cycles"
+maybe,,Morris Motorsports,2015-2022,Donita Morris,2019-2023,4.9,"same driver in same car: Chris Tarrant #72X; car numbers passed between them: #71J, #72X; shared sponsors: bulletproof, high performance lubricants, smiley s; both entered in 2 of the same years"
+maybe,,Styres,2015-2018,Phil Rossi,2020-2025,4.9,"shared sponsors: apache scapes, jack yeley"
+maybe,,Michael Heffner,2016-2018,Heffner Racing Enterprises,2021,4.9,"shared sponsors: selinsgrove speedway, lelands"
+maybe,,ABR Motorsports - Wilke,2020,Andee Beierle,2021,4.9,"shared sponsors: northern coatings, arienco"
+maybe,,Mike Melton,2015-2024,Huddleston-Melton Motorsports,2025,4.9,"shared sponsors: m1 fabrication, abilene powder coating"
+maybe,,Lee Martin,2015-2026,Martin Racing,2020-2023,4.8,"shared sponsors: martin farms, randy patterson welding"
+maybe,,DSR Motorsports,2015-2016,Bryan Cataldi,2017,4.8,"shared sponsors: ruud manufacturing, manic"
+maybe,,Glenn Styres Racing,2016-2018,Kevin & Jordan Swindell-Glenn Styres Racing-Mike Curb,2026,4.8,shared sponsors: ohsweken speedway; one name contains the other
+maybe,,Woodland Autosport,2016-2022,John LeVecque,2024-2026,4.8,"shared sponsors: trsty media, woodland auto display"
+maybe,,Glenn Styres Racing,2016-2018,Glenn Styres - Kyle Cummins,2022-2026,4.8,shared sponsors: ohsweken speedway; one name contains the other
+maybe,,Lee Martin,2015-2026,Blurton Racing,2024,4.8,"shared sponsors: summit automotive group, randy patterson welding"
+maybe,,Bernie Stuebgen,2015-2017,Bernie Stuebgen-Kevin Swindell-Mike Curb,2016,4.7,shared sponsors: indy race parts; one name contains the other
+maybe,,Siner-Cyliax Motorsports,2016,Marcham,2017-2020,4.7,"shared sponsors: spike, esslinger"
+maybe,,Kruseman Driving School,2016-2026,Dyson,2018-2019,4.7,"shared sponsors: racer, norcold"
+maybe,,McCarthy,2019-2020,Tanner Thorson,2023-2026,4.7,"same driver in same car: Ace McCarthy #28; shared sponsors: bill knight ford, two eight drilling; one is a driver's own name"
+maybe,,Wilke-Pak Motorsports,2015-2019,ABR Motorsports - Wilke,2020,4.6,"car numbers passed between them: #11; shared sponsors: fk rod ends, hoosier tire"
+maybe,,Carson,2023-2024,Robert Carson,2026,4.6,"same driver in same car: Robert Carson #99K; shared sponsors: backwoods mc, lok enterprises; one is a driver's own name"
+maybe,,Andee Beierle,2021,Scott Beierle,2024-2026,4.6,"shared sponsors: arienco, heart river spirits"
+maybe,,SFHR Development,2016,Sarah Fisher-Hartman Racing,2017,4.6,"shared sponsors: hartman oil, indy trading post"
+maybe,,Streeter Racing,2020,Matt Streeter Racing,2022-2024,4.6,"shared sponsors: s s automotive, t t trucking"
+maybe,,Hartman Oil - R.W. Motorsports - Curb Agajanian,2015,SFH Racing Development,2018-2020,4.6,"shared sponsors: russell oil, indy trading post"
+maybe,,Dave Alexander,2022,Denis Sassano,2024,4.6,"shared sponsors: mwr, horizon carpentry"
+maybe,,Dyson,2018-2019,Chris Dyson,2020-2022,4.6,"shared sponsors: norcold, thetford"
+maybe,,Brian Thomas - Tyler Thomas Racing,2020,Shophouse Racing,2022,4.6,"shared sponsors: eclipse claims consulting, berryhill properties"
+maybe,,Hard 8 Racing,2015-2017,Petry Motorsports,2018-2021,4.6,"shared sponsors: bolted spine designs, bolted spine design"
+maybe,,Hartman Oil - R.W. Motorsports - Curb Agajanian,2015,Sarah Fisher-Hartman Racing,2017,4.6,"shared sponsors: russell oil, indy trading post"
+maybe,,Tucker-Boat Motorsports,2017-2020,Shophouse Racing,2022,4.6,"shared sponsors: keen parts, berryhill properties"
+maybe,,Dave Mac - Dalby Motorsports,2022-2023,Rusty Carlile,2025,4.6,"shared sponsors: w e, rpm"
+maybe,,Kruseman Driving School,2016-2026,Kruseman Ent.,2018,4.6,"car numbers passed between them: #12K; shared sponsors: fk rod ends, bmrs"
+maybe,,Zero Motorsports,2015-2017,Shenanigans - Neverlift Motorsports,2018,4.5,"shared sponsors: crysalli, western performance"
+maybe,,Mike Beason,2019,Hard 8 - Beason,2023-2024,4.5,"shared sponsors: ba lawn garden, hard 8"
+maybe,,Jay Mounce,2016-2020,Bob Chandler,2023-2025,4.5,"shared sponsors: sonny s grocery, schure build suspension"
+maybe,,Mike Sala,2018-2026,Graunstadt Enterprises,2022-2024,4.5,"shared sponsors: matt streeter, t t trucking"
+maybe,,O'Neal,2015-2020,Nick O'Neal,2018,4.5,same driver in same car: Nick O'Neal #19N; car numbers passed between them: #19N; one name contains the other; one is a driver's own name
+maybe,,"Kyle Larson Openwheel, LLC-Mike Larson",2020,"Kyle Larson Racing, Inc.",2021-2026,4.5,same driver in same car: Kyle Larson #1; car numbers passed between them: #1; one name contains the other; one is a driver's own name
+maybe,,Bobby Martin,2015-2018,Proflyer Enterprises,2015,4.5,"car numbers passed between them: #51F; shared sponsors: weiler farms, pecon builders, bg; both entered in 1 of the same years"
+maybe,,Stephenson,2015-2019,AJS Racing,2020-2025,4.5,"shared sponsors: sewell mechanical, action auto collision"
+maybe,,J.R. Ewing,2022,Terry John,2022-2023,4.5,"same driver in same car: J.R. Ewing #2C; car numbers passed between them: #2C; shared sponsors: john farms motorsports, bodies by ewing, spicer aircraft, slimecat rods; both entered in 1 of the same years; one is a driver's own name"
+maybe,,Proflyer Enterprises,2015,Michele & Ricky Johnson,2022-2023,4.5,"shared sponsors: pecon builders, bg"
+maybe,,Mike Larson - Keith Kunz Motorsports,2016-2017,Mike Larson - Keith Kunz - Curb Agajanian,2018,4.5,car numbers passed between them: #1; one name contains the other
+maybe,,J.H.G. Racing,2015,JHG Racing,2026,4.5,same driver in same car: P.J. Gargiulo #5G; shared sponsors: church s auto parts
+maybe,,Burke,2015-2022,Jim Johnston & Jackie Burke,2016,4.5,"shared sponsors: james burke, j t s wireless"
+maybe,,Beason Holdings,2020-2022,Beason-Hard 8,2025-2026,4.5,"shared sponsors: hydrostatic pipe service, ba lawn garden"
+maybe,,Morgan Gilbert,2024-2025,Chad Frewaldt,2025-2026,4.5,"same driver in same car: Chad Frewaldt #4F; car numbers passed between them: #4F; shared sponsors: mel hambelton ford, team tayden, xtreme color; both entered in 1 of the same years; one is a driver's own name"
+maybe,,Rusty Kunz - Dooling Marketing - Curb Records,2015,Rusty Kunz,2017-2024,4.5,shared sponsors: hoosier tire; one name contains the other
+maybe,,John Givens,2015-2026,Heydenreich,2019-2020,4.5,same driver in same car: John Heydenreich #22; shared sponsors: restart communications
+maybe,,Runyon-RMS,2019,"Rusty Kunz - RMS, LLC",2020-2021,4.5,"shared sponsors: evirofab, guess performance parts"
+maybe,,Petry Excavating,2017-2020,Petry Motorsports,2018-2021,4.5,"car numbers passed between them: #15A; shared sponsors: petry excavating, gray auto, bolted spine design, mobil 1; both entered in 1 of the same years"
+maybe,,Harvey,2022-2023,Brian & Amy Harvey,2025,4.5,same driver in same car: Brian Harvey #29K; shared sponsors: stinger chassis
+maybe,,Ted Finkenbinder,2016-2023,Ted Finkenbinder-Western Industrial X-Ray,2019,4.5,car numbers passed between them: #3F; one name contains the other
+maybe,,Beason Holdings,2020-2022,Hard 8 - Beason,2023-2024,4.5,"shared sponsors: hydrostatic pipe service, ba lawn garden"
+maybe,,Jerome Rodela,2017,Tom Malloy,2020-2024,4.5,"shared sponsors: rodela fabrication, trench shoring"
+maybe,,Mike Sala,2018-2026,Matt Streeter Racing,2022-2024,4.5,"shared sponsors: matt streeter, t t trucking"
+maybe,,Kevin Carl,2024-2025,Jacob Harris,2025,4.5,"same driver in same car: Jacob Harris #26J; car numbers passed between them: #26J; shared sponsors: triangle g hay cattle, patv powersports, b b golf cart; both entered in 1 of the same years; one is a driver's own name"
+maybe,,Wirth,2020,Joe Wirth,2022-2024,4.5,same driver in same car: Joey Wirth #77W; shared sponsors: wirth agency insurance
+maybe,,Tyler Thomas Motorsports,2017-2022,Shophouse Racing,2022,4.5,"same driver in same car: Tanner Berryhill #17; car numbers passed between them: #17; shared sponsors: eclipse claims consulting, berryhill properties, realty connect; both entered in 1 of the same years; one is a driver's own name"
+maybe,,Troy Cline,2015-2026,Nick Drake,2026,4.5,"same driver in same car: Nick Drake #55D; car numbers passed between them: #55D; shared sponsors: dc machine, gcr fab, bellwood auto body; both entered in 1 of the same years; one is a driver's own name"
+maybe,,Harvey,2022-2023,Amy Harvey,2024,4.5,same driver in same car: Brian Harvey #29K; shared sponsors: rick s solutions
+maybe,,Robbins Racing,2015-2017,STS Motorsports,2022,4.5,"shared sponsors: carpenters union, mclanahan towing"
+maybe,,Dave Mac Motorsports,2019-2026,Noah Gass Racing,2023-2024,4.4,"same driver in same car: Noah Gass #20G; shared sponsors: big g transport, arrowhead electric; one is a driver's own name"
+maybe,,Ran-No-Gass,2020,Noah Gass Racing,2023-2024,4.4,"same driver in same car: Noah Gass #20G; shared sponsors: big g transport, arrowhead electric; one is a driver's own name"
+maybe,,Robert Dalby Racing,2021,Ava Dunkel - JFM,2025,4.4,"shared sponsors: br motorsports, inland rigging"
+maybe,,Simon,2019-2023,Kyle Simon,2026,4.4,"same driver in same car: Kyle Simon #23S; shared sponsors: cam machine, bordner welding; one is a driver's own name"
+maybe,,Johnny Brown - John Ivy,2021,Brown-Ivy,2023,4.4,"shared sponsors: cool hand motorsports, brown ac"
+maybe,,"EFH, Co.",2017-2018,Emmett Hahn,2025-2026,4.4,same driver in same car: Blake Hahn #52; shared sponsors: csr garage
+maybe,,Robbins Racing,2015-2017,Tyler & Scott Robbins,2023-2025,4.4,"shared sponsors: carpenters union, purpose wrecker"
+maybe,,Jon Sawyer,2016-2018,Rick Horn,2019-2026,4.4,"shared sponsors: sprint lawn care, vehicles unlimited"
+maybe,,Sooner 1 Racing,2015,Works Innovation,2016-2017,4.4,"shared sponsors: works innovation, arai"
+maybe,,Bill Boat Racing,2015,Tucker-Boat Motorsports,2017-2020,4.4,same driver in same car: Colby Copeland #51X; shared sponsors: kyle larson
+maybe,,Scott & Tyler Robbins,2018-2021,Tyler & Scott Robbins,2023-2025,4.4,"shared sponsors: carpenters union, purpose wrecker"
+maybe,,Frank Manafort-Joe Dooling,2017,FMR,2019,4.3,same driver in same car: Brady Bacon #76M; shared sponsors: black watch farms
+maybe,,Jeff Taylor,2015-2026,Burns,2018-2022,4.3,"shared sponsors: kbr, k1 race gear"
+maybe,,White,2016-2019,Tex-Mex Racing,2023,4.3,"shared sponsors: ej s towing, city vending"
+maybe,,Lee Martin,2015-2026,Zach Blurton,2025,4.3,"car numbers passed between them: #2Z; shared sponsors: martin, randy patterson welding; one is a driver's own name"
+maybe,,Dooling Machine Products,2019,"Rusty Kunz - RMS, LLC",2020-2021,4.3,"shared sponsors: envirofab, guess performance parts"
+maybe,,Matt Wood Racing,2015-2026,Pittman-Zarounian Motorsports,2017,4.3,same driver in same car: Daryn Pittman #21; shared sponsors: american bank of oklahoma
+maybe,,Rece Wommack,2025,Reece Womack,2026,4.3,shared sponsors: gatewood engines; similar names; one is a driver's own name
+maybe,,Kelly Gorham,2020,Blake Harris,2026,4.3,"shared sponsors: 2nd opinion auto center, kh suspension"
+maybe,,Sewell,2016-2017,Dave Mac Motorsports,2019-2026,4.3,"shared sponsors: hitch it, car fleet"
+maybe,,Brian Thomas,2015-2019,AJS Racing,2020-2025,4.3,"shared sponsors: bt machine, action auto collision"
+maybe,,Phil Rossi,2020-2025,CB Industires,2026,4.3,"shared sponsors: petty performance, avanti windows doors"
+maybe,,Kluever,2022-2023,Waelti Racing,2024-2026,4.3,"shared sponsors: fowler heating ac, club lamark"
+maybe,,Jerry Petty,2025,CB Industires,2026,4.3,"shared sponsors: petty performance, avanti windows doors"
+maybe,,Ralph Potter-RMS,2019,"Rusty Kunz - RMS, LLC",2020-2021,4.3,"shared sponsors: envirofab, guess performance parts"
+maybe,,Glenn Styres - Jack Yeley Racing,2021-2022,Styres-Cummins,2023,4.2,"shared sponsors: enriam, glenn styres"
+maybe,,RAMS Racing,2018-2022,RAMS Racing - Alexa Holibaugsh,2022,4.2,"car numbers passed between them: #14S, #4A; shared sponsors: veteran s community project, rockwell security; both entered in 1 of the same years"
+maybe,,Amy Reisdorf,2015-2017,Bill Ecker-RAB,2023,4.2,"shared sponsors: bradley farms, club lamark"
+maybe,,Keith Kunz Motorsports-Curb-Agajanian,2015-2024,Kevin & Jordan Swindell-Glenn Styres Racing-Mike Curb,2026,4.2,"shared sponsors: victory fuel, swindell speedlab"
+maybe,,Rosenboom,2015-2019,Morgan Gilbert,2024-2025,4.2,same driver in same car: Ryan Bickett #17B; shared sponsors: ryno trucking
+maybe,,Clauson-Marshall Racing with Matt Wood Racing,2017,Spike Chassis,2020-2024,4.2,same driver in same car: Donny Schatz #15; shared sponsors: curb
+maybe,,Kenny Brown,2015,Factory Boss Racing,2018-2020,4.2,same driver in same car: Austin Brown #7B; shared sponsors: budweiser
+maybe,,One8 Motorsports,2015,Chad Wheeler,2017-2020,4.2,same driver in same car: Tony Bruce Jr #18; shared sponsors: wheeler metals
+maybe,,Travis Jenkins - Kevin Gariss,2022,Simmons-Gariss,2023-2024,4.2,"shared sponsors: air group logistics, premier machine"
+maybe,,Clauson-Marshall Racing with Matt Wood Racing,2017,Spike Chassis - Curb Agajanian,2022,4.2,same driver in same car: Donny Schatz #15; shared sponsors: curb
+maybe,,Greg Moore,2017-2018,CB Industries,2021-2026,4.2,"shared sponsors: western flyer express, drivewfx"
+maybe,,Frewaldt,2015,Morgan Gilbert,2024-2025,4.2,same driver in same car: Chad Frewaldt #4F; shared sponsors: xtreme color
+maybe,,Greg Moore,2017-2018,Kiwi Motorsports,2019,4.2,"shared sponsors: western flyer express, drivewfx"
+maybe,,Jim McDougal,2017-2021,Gariss-Jenkins,2023-2026,4.2,"shared sponsors: air group, premier machine"
+maybe,,Kiwi Motorsports,2019,CB Industries,2021-2026,4.2,"shared sponsors: western flyer express, drivewfx"
+maybe,,Mike Eaton,2015-2019,M&M Motorsports,2017,4.2,"shared sponsors: eaton industrial coatings, ark wrecking"
+maybe,,Bill Ecker-RAB,2023,Waelti Racing,2024-2026,4.2,"shared sponsors: bradley farms, club lamark"
+maybe,,Jim McDougal,2017-2021,Kevin Gariss,2025-2026,4.2,"shared sponsors: air group, premier machine"
+maybe,,One8 Motorsports,2015,Team Eights,2018-2019,4.2,same driver in same car: Tony Bruce Jr #18; shared sponsors: wheeler metals
+maybe,,Amy Reisdorf,2015-2017,Waelti Racing,2024-2026,4.2,"shared sponsors: bradley farms, club lamark"
+maybe,,Pat O'Dell,2018-2025,James Neuman,2019,4.2,same driver in same car: Jake Neuman #3N; shared sponsors: brandt professional agriculture
+maybe,,Koontz Racing - BYDT,2016-2017,Blane Morton,2018-2026,4.1,"shared sponsors: klint pursley trucking, morton excavating"
+maybe,,Meyer - Rossi Motorsports,2023-2024,Rossi Petty Racing,2026,4.1,"shared sponsors: apache transport, avanti windows doors"
+maybe,,Koontz Racing - B.Y.D.T.,2015,Blane Morton,2018-2026,4.1,"shared sponsors: klint pursley trucking, morton excavating"
+maybe,,Hollan,2015-2019,Driven Midwest,2025,4.1,same driver in same car: Harley Hollan #14; shared sponsors: harley hollan companies
+maybe,,Chalk Racing Products,2018,Hard Promises,2020-2025,4.1,"shared sponsors: chalk stix, ipc"
+maybe,,Jay Mounce,2016-2020,Mounce-Stout Motorsports,2022-2026,4.1,"shared sponsors: stout motorsports, schure built suspension"
+maybe,,Meyer - Rossi Motorsports,2023-2024,Jerry Petty,2025,4.1,"shared sponsors: apache transport, avanti windows doors"
+maybe,,Michael Heffner,2016-2018,Chris Dyson,2020-2022,4.1,"shared sponsors: gypsum express, high performance lubricants"
+maybe,,Deskins,2016-2019,Deskins - JFM,2024,4.1,"shared sponsors: optics, mesilla valley transportation"
+maybe,,Koontz Racing - B.Y.D.T.,2015,Wayne Simmons,2017-2024,4.1,"shared sponsors: klint pursley trucking, morton excavating"
+maybe,,Phil Rossi,2020-2025,Meyer - Rossi Motorsports,2023-2024,4.1,"shared sponsors: apache transport, avanti windows doors"
+maybe,,Kevin Swindell Racing - Mike Curb,2018-2019,Swindell Motorsports,2023,4.1,"shared sponsors: bertrand motorsports, john christner trucking"
+maybe,,Dave Mac Motorsports,2019-2026,Timms - Alexander,2022-2023,4.1,"shared sponsors: fk by schure built suspension, drivewfx"
+maybe,,Deskins,2016-2019,Shon Deskins,2025-2026,4.1,"same driver in same car: Shon Deskins #20S; shared sponsors: optics, mesilla valley transportation; one is a driver's own name"
+maybe,,Bryan Clauson - Corty Tucker - Curb Agajanian,2015,Keith Kunz Motorsports,2017-2020,4.1,"shared sponsors: all star performance, mobil 1"
+maybe,,Stephenson,2015-2019,Travis Jenkins - Kevin Gariss,2022,4.1,"shared sponsors: dyno services of oklahoma, premier machine"
+maybe,,A.J. Felker Racing,2015-2018,Felker - Shields Racing,2020-2021,4.0,"shared sponsors: pannell chipping, james hodge auto group"
+maybe,,Roseland,2019-2024,Chris Roseland,2025-2026,4.0,same driver in same car: Chris Roseland #84R; car numbers passed between them: #84R; shared sponsors: zoom drain; one is a driver's own name
+maybe,,Mike Eaton,2015-2019,Mike Beason,2019,4.0,similar names
+maybe,,Mike McCluney,2024,Logan Mitchell,2025,4.0,same driver in same car: Logan Mitchell #96X; car numbers passed between them: #96X; shared sponsors: sidewaze designs; one is a driver's own name
+maybe,,Wayne Lesher,2015-2017,Wayne S. Lesher IV,2024,4.0,similar names
+maybe,,Travis Wilke,2022-2023,Travis White,2024,4.0,similar names
+maybe,,Richard Harvey,2016-2017,Richard Roney,2018,4.0,similar names
+maybe,,David Betts,2022-2024,Troy Betts,2025-2026,4.0,"shared sponsors: diamond state recycling, b g auto body, betts garage; one is a driver's own name"
+maybe,,Deskins - JFM,2024,Shon Deskins,2025-2026,4.0,"shared sponsors: premium coach group, optics, mesilla valley transportation; one is a driver's own name"
+maybe,,Ashley & Laura Corey,2020-2021,Corey Motorsports,2022-2026,4.0,car numbers passed between them: #40; shared sponsors: jan s metal works
+maybe,,Scott Robinson,2016-2021,Scott Robbins,2022-2026,4.0,similar names
+maybe,,Clauson-Marshall Racing - Matt Wood Racing,2017,Clauson-Marshall Racing with Matt Wood Racing,2017,4.0,similar names
+maybe,,Kantor Motorsports,2018-2022,Torque Lab Racing,2026,4.0,"shared sponsors: fsr radiator, schoenfeld headers"
+maybe,,John Mitchell,2019-2022,John LeVecque,2024-2026,4.0,"shared sponsors: z max, zmax"
+maybe,,Kenneth Irwin,2015,Kenny Irwin,2018,4.0,similar names
+maybe,,Factory Delty,2021-2024,Chad Winfrey,2025-2026,4.0,same driver in same car: Chad Winfrey #321; car numbers passed between them: #321; shared sponsors: factory 1; one is a driver's own name
+maybe,,A.J. Felker Racing,2015-2018,Miranda Felker,2023,4.0,"shared sponsors: pannell chipping, james hodge auto group"
+maybe,,Mike Eaton,2015-2019,Mike Melton,2015-2024,4.0,similar names
+maybe,,Kenny Brown,2015,Kenny Irwin,2018,4.0,similar names
+maybe,,Nancy Robinson,2015,Nancy Robison,2016,4.0,similar names
+maybe,,Bob Marcham,2018-2019,Matchem R&D,2021-2026,4.0,same driver in same car: Trey Marcham #32T; shared sponsors: select coatings
+maybe,,Kyle Beilman,2024,Tobias Midkiff,2025-2026,4.0,"shared sponsors: dave, smart machine tool, bp fab; one is a driver's own name"
+maybe,,Team Ray Pro,2015-2026,Team RayPro,2017-2018,4.0,similar names
+maybe,,Quinton Linn,2015,Quinton Lynn,2016-2017,4.0,similar names
+maybe,,Weland,2016-2022,Dustin Weland,2017-2020,4.0,same driver in same car: Dustin Weland #88W; car numbers passed between them: #88W; shared sponsors: bad company; one is a driver's own name
+maybe,,Clive Brutton,2017-2018,Clive Bruton,2019,4.0,similar names
+maybe,,A.J. Felker Racing,2015-2018,Miranda Arnold,2019-2022,4.0,"shared sponsors: pannell chipping, james hodge auto group"
+maybe,,Mitchell-Miller,2019,Matt Mitchell,2020,4.0,same driver in same car: Matt Mitchell #37M; car numbers passed between them: #37M; shared sponsors: roy miller freightliner; one is a driver's own name
+maybe,,Aaron Sanders Racing,2023,Beard Racing,2024-2026,4.0,same driver in same car: Cody Beard #7B; car numbers passed between them: #7B; shared sponsors: mh equipment; one is a driver's own name
+maybe,,D&M Racing,2015,D&E Racing,2021,4.0,similar names

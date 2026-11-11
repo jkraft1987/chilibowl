@@ -1,0 +1,11 @@
+.env
+*.xlsx
+__pycache__/
+node_modules/
+.next/
+.env.local
+next-env.d.ts
+/picks/
+*.pdf
+grades/
+tsconfig.tsbuildinfo
