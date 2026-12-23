@@ -247,3 +247,14 @@ a:hover { text-decoration: underline; }
 .chip.so-b { background: var(--pre-b); color: var(--pre-b-ink); }
 .chip.so-c { background: var(--so-gold); color: var(--so-gold-ink); }
 .chip.so-low { background: var(--main-red); color: var(--main-red-ink); }
+
+/* Shootout pool board */
+.so-pool .car { width: 72px; min-width: 72px; max-width: 72px; }
+.so-pool .sm { width: 78px; min-width: 78px; white-space: nowrap; }
+.so-pool .sq { width: 66px; min-width: 66px; white-space: nowrap; }
+.so-pool .sm.first, .so-pool .sq.first { border-left: 2px solid var(--rule); }
+.so-pool .spts { width: 58px; min-width: 58px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.so-pool .spts.noshow { font-size: 12px; font-weight: 400; color: var(--bad); }
+.so-pool th.spts { font-weight: 500; }
+.so-pool .chip { min-width: 22px; font-size: 13px; }
+.so-pool .chip.so-lcq { min-width: 30px; }

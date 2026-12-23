@@ -4,6 +4,8 @@ import { Scroller } from '@/components/Scroller';
 import { finishText } from '@/components/MainChip';
 import { ShootoutChip } from '@/components/ShootoutChip';
 import { DIVISIONS, byFurthest, divisionOrder, shootoutBoard, shootoutYears, type ShootoutDriverYear } from '@/lib/shootout';
+import { PoolView, poolYearsNav } from './PoolView';
+import { ViewTabs } from './ViewTabs';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Tulsa Shootout · Chili Bowl Cheat Sheet' };
@@ -14,17 +16,27 @@ function Run({ start, fin, status }: { start: number | null; fin: number | null;
   return <span className="run">{start ?? '–'}<span className="arrow">→</span>{finishText(fin, status)}</span>;
 }
 
-export default async function Shootout({ searchParams }: { searchParams: Promise<{ year?: string; div?: string }> }) {
+export default async function Shootout({ searchParams }: { searchParams: Promise<{ year?: string; div?: string; view?: string }> }) {
+  const sp = await searchParams;
+  if (sp.view !== 'results') {
+    const pool = await poolYearsNav();
+    if (pool.length) return <PoolView years={pool} q={sp.year} />;
+  }
+  return <ResultsView sp={sp} />;
+}
+
+async function ResultsView({ sp }: { sp: { year?: string; div?: string } }) {
   const years = await shootoutYears();
   if (!years.length) {
     return (
       <div className="page">
         <h1 className="title">Tulsa Shootout</h1>
+        <ViewTabs on="results" />
         <p className="lede">No Shootout results loaded yet.</p>
       </div>
     );
   }
-  const { year: q, div: dq } = await searchParams;
+  const { year: q, div: dq } = sp;
   const year = years.includes(Number(q)) ? Number(q) : years[0];
   const rows = await shootoutBoard(year);
   const present = [...new Set(rows.map(r => r.division_key))].sort((a, b) => divisionOrder(a) - divisionOrder(b));
@@ -33,7 +45,7 @@ export default async function Shootout({ searchParams }: { searchParams: Promise
   const list = rows.filter(r => r.division_key === div).sort(byFurthest);
   const youth = list.some(r => r.youth);
   const cb = list.filter(r => r.chili_bowl_driver).length;
-  const link = (y: number, k?: string) => `/shootout?year=${y}${k ? `&div=${k}` : ''}`;
+  const link = (y: number, k?: string) => `/shootout?view=results&year=${y}${k ? `&div=${k}` : ''}`;
   const groups: { title: string; rows: ShootoutDriverYear[] }[] = [];
   for (const r of list) {
     const t = r.best_main === 'LCQ' ? 'LCQ (missed the A Main)' : r.best_main ? `${r.best_main} Main` : 'No main';
@@ -46,7 +58,8 @@ export default async function Shootout({ searchParams }: { searchParams: Promise
       <nav className="years" aria-label="Shootout year">
         {years.map(y => <Link key={y} href={link(y, div)} className={y === year ? 'on' : undefined} aria-current={y === year ? 'page' : undefined}>{y}</Link>)}
       </nav>
-      <h1 className="title">{year} Tulsa Shootout</h1>
+      <h1 className="title">{year} Tulsa Shootout results</h1>
+      <ViewTabs on="results" />
       <nav className="views wrap" aria-label="Division">
         {present.map(k => <Link key={k} href={link(year, k)} className={k === div ? 'on' : undefined} aria-current={k === div ? 'page' : undefined}>{name(k)}</Link>)}
       </nav>
@@ -87,3 +100,4 @@ export default async function Shootout({ searchParams }: { searchParams: Promise
     </div>
   );
 }
+
