@@ -143,8 +143,10 @@ Junior Sprints are marked as a youth class: shown, never counted in a rating.
    `python scripts/import_shootout.py TulsaShootout.xlsx --dry-run --report shootout_review.txt`
    then the same without `--dry-run`. Re-running replaces each year, so fix the sheet and import again any time.
 
-The report lists Shootout names that matched a Chili Bowl driver from a different home state. If one is a different person,
-add `Name,Hometown` to `scripts/shootout_separate.csv` and re-run: he gets his own driver page.
+A Shootout name that matches a Chili Bowl driver from another state is kept as a separate driver unless they share a car
+number; the report lists each case. To link one anyway, add `Name,Hometown` to `scripts/shootout_same.csv`; to split a
+same-state match, add it to `scripts/shootout_separate.csv`. Then re-run.
+1. SQL Editor: also run `supabase/migrations/0015_shootout_known_cars.sql` (once; lets the import compare car numbers).
 A class the script doesn't recognize stops that race with a message; add its words to `division()` in the script.
 
 ### Shootout pool groups
