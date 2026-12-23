@@ -31,7 +31,7 @@ SAME = Path(__file__).with_name('shootout_same.csv')           # Name,Hometown: 
 def division(cls):
     c = cls.upper()
     nonwing = bool(re.search(r'NON[- ]?WING|WINGLESS', c))
-    if '600' in c and 'MICRO' in c:                    # 2023 names: 600cc Winged Micros = A-Class, Non Winged = Stock
+    if '600' in c and 'MICRO' in c and 'OUTLAW' not in c:   # 2023 names: 600cc Winged Micros = A-Class, Non Winged = Stock
         return ('stock_nonwing', 'Stock Non-Wing', 'non-wing', False) if nonwing else ('winged_aclass', 'Winged A-Class', 'winged', False)
     if 'JUNIOR' in c or 'JR SPRINT' in c: return 'junior_sprint', 'Junior Sprints', 'non-wing' if nonwing else 'winged', True
     if 'RESTRICTED' in c: return 'restricted_aclass', 'Restricted A-Class', 'non-wing' if nonwing else 'winged', False
