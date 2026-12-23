@@ -6,7 +6,7 @@ import { POOL_SECTIONS, shootoutPool, shootoutPoolYears, shootoutRuns, shootoutY
 import { divisionPoints } from '@/lib/shootoutPoints';
 import { ViewTabs } from './ViewTabs';
 
-const HISTORY = 5;   // the pool year, then 4 back
+const HISTORY = 4;   // years back from the pool year (the pool year itself joins once its results are in)
 const SHORT: Record<string, string> = { winged_outlaw: 'WO', nonwing_outlaw: 'NWO', winged_aclass: 'WA', stock_nonwing: 'SNW' };
 
 export const poolYearsNav = shootoutPoolYears;
@@ -53,14 +53,16 @@ function YearBlock({ section, divisions, runs, group, loaded }: { section: strin
 
 export async function PoolView({ years, q }: { years: number[]; q?: string }) {
   const year = years.includes(Number(q)) ? Number(q) : years[0];
-  const history = Array.from({ length: HISTORY }, (_, i) => year - i);
-  const picks = await shootoutPool(year - HISTORY + 1, year);
+  const results = await shootoutYears();
+  const history = [...(results.includes(year) ? [year] : []), ...Array.from({ length: HISTORY }, (_, i) => year - 1 - i)];
+  const from = Math.min(...history);
+  const picks = await shootoutPool(from, year);
   const now = picks.filter(p => p.year === year);
   const groupOf = new Map<string, number>();   // `${driver}|${section}|${year}` -> group
   for (const p of picks) groupOf.set(`${p.driver_id}|${p.section}|${p.year}`, p.group_no);
-  const runs: Runs = await shootoutRuns([...new Set(now.map(p => p.driver_id))], year - HISTORY + 1, year);
+  const runs: Runs = await shootoutRuns([...new Set(now.map(p => p.driver_id))], from, year);
   const link = (y: number) => `/shootout?year=${y}`;
-  const loaded = new Set((await shootoutYears()).filter(y => y >= year - HISTORY + 1));
+  const loaded = new Set(results);
 
   return (
     <div className="page">
@@ -73,7 +75,7 @@ export async function PoolView({ years, q }: { years: number[]; q?: string }) {
         {now.length} picks. Each year shows the furthest main he reached in that division (A, then LCQ, then B: the Shootout runs
         B Mains → LCQ → A Main) with his finish, his start, his pool points and that year&rsquo;s pool group. Quadruple Picks score in
         all four divisions: WO Winged Outlaw, NWO Non-Wing Outlaw, WA Winged A-Class, SNW Stock Non-Wing.
-        Years without results on file are empty.
+        Years without results on file are empty; this year&rsquo;s columns appear once its results are in.
       </p>
       <nav className="jump" aria-label="Sections">{POOL_SECTIONS.map(s => <a key={s.key} href={`#${s.key}`}>{s.name}</a>)}</nav>
 
