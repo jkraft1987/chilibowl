@@ -3,7 +3,10 @@
 Usage (PowerShell):
     py scripts/import_shootout_pool.py "2027 Tulsa Shootout Pool.xlsx" --dry-run
     py scripts/import_shootout_pool.py "2027 Tulsa Shootout Pool.xlsx"
-Several files at once is fine (one per year). The year comes from the file name or the sheet's title line.
+Several files at once is fine (one per year). The year comes from the file name or the sheet's title line; the site labels a
+Shootout by the year it starts (December), so give --year when the file is named for the year it ends:
+    py scripts/import_shootout_pool.py "2027 Tulsa Shootout Pool.xlsx" --year 2026
+--remove-year Y deletes a pool year loaded under the wrong label.
 
 Each section starts with a title line (Quadruple Picks, Winged Outlaws, Non-Wing Outlaws, Winged "A" Class,
 Stock Non-Wing), then a "Group 1 ... Group 6" row, then picks written like "10J/31-Jett Yantis" under each group.
@@ -65,7 +68,8 @@ def parse(path):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('workbooks', nargs='+'); ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--pg')
+    ap.add_argument('--pg'); ap.add_argument('--year', type=int, help='label for this file (one file only)')
+    ap.add_argument('--remove-year', type=int, action='append', default=[])
     a = ap.parse_args()
     url = key_ = None
     if not a.pg:
@@ -79,6 +83,9 @@ def main():
     years, aliases = {}, {}
     for path in a.workbooks:
         year, picks, problems = parse(path)
+        if a.year:
+            if len(a.workbooks) > 1: sys.exit('--year works with one file at a time')
+            year = a.year
         if not year: sys.exit(f'{path}: no year in the file name or title')
         drivers, entries, unmatched, sort = {}, [], [], {}
         for p in picks:
@@ -108,6 +115,14 @@ def main():
         print(f'  Not matched to anyone on file ({len(set(unmatched))}) - new drivers unless you map them in {NAMES.name}:')
         for u in sorted(set(unmatched)): print('   -', u)
     if a.dry_run: return
+    for y in a.remove_year:
+        if a.pg:
+            import psycopg2
+            con = psycopg2.connect(a.pg); cur = con.cursor(); cur.execute('delete from chilibowl.shootout_pool_entries where year = %s', (y,)); con.commit()
+        else:
+            urllib.request.urlopen(urllib.request.Request(f'{url}/rest/v1/shootout_pool_entries?year=eq.{y}', method='DELETE',
+                headers={'apikey': key_, 'Authorization': f'Bearer {key_}', 'Content-Profile': 'chilibowl'})).read()
+        print(f'Removed pool year {y}')
     keep = sorted(aliases)
     order = sorted(years)
     for i, y in enumerate(order):
