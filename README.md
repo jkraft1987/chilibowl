@@ -150,7 +150,7 @@ A class the script doesn't recognize stops that race with a message; add its wor
 ### Shootout pool groups
 
 The Shootout page opens on the pool groups (Quadruple Picks plus the four big divisions, six groups each), with each driver's
-last five years: furthest main (A, then LCQ, then B), finish, start, pool points and that year's group. Results are a tab.
+last four years (the pool year joins once its results are in): furthest main (A, then LCQ, then B), finish, start, pool points and that year's group. Results are a tab.
 
 1. SQL Editor: run `supabase/migrations/0014_shootout_pool.sql` (safe to run again; it also re-locks every function to the service key).
 2. Data API > Exposed tables: turn on `shootout_pool_entries` and `shootout_pool_board`. Leave the functions unexposed: the scripts use the service key.
