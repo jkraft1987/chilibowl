@@ -29,6 +29,7 @@
   /* Prelim-night mains: A green, B yellow, C rose, D dark, E darker */
   --pre-a: #1f7a4b; --pre-a-ink: #ffffff;
   --pre-b: #f0cf4f; --pre-b-ink: #3a2f05;
+  --so-gold: #c8961c; --so-gold-ink: #2b1e00;   /* Shootout C Main */
   --pre-c: #e3a0ab; --pre-c-ink: #3b1820;
   --pre-d: #7a2e3b; --pre-d-ink: #ffffff;
   --pre-e: #3a1a20; --pre-e-ink: #ffffff;
@@ -209,3 +210,40 @@ a:hover { text-decoration: underline; }
   .pinbar[hidden] { display: none; }
 }
 .board .night.noshow { font-size: 12px; }
+
+/* Chili Bowl | Shootout switch */
+.masthead { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; }
+.sitenav { display: flex; gap: 2px; }
+.sitenav a { font-family: var(--cond); font-weight: 600; font-size: 17px; padding: 3px 10px; border-radius: 4px; color: var(--ink-2); }
+.sitenav a:hover { text-decoration: none; color: var(--ink); background: var(--band); }
+.sitenav a.on { color: var(--ink); background: var(--band); }
+
+/* Shootout */
+.views.wrap { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; box-sizing: border-box; }
+.sheet .run { white-space: nowrap; text-align: center; }
+.sheet .run.first { border-left: 2px solid var(--rule); }
+.sheet .run .arrow, .sheet .run + .arrow { color: var(--ink-2); margin: 0 2px; }
+.sheet .climb { color: var(--moved); font-weight: 700; text-align: center; }
+.rookie.cb { color: var(--ink); }
+.so-board { min-width: 0; }
+.so-board th, .so-board td { box-sizing: border-box; }
+.so-board .driver { width: 210px; min-width: 210px; max-width: 210px; }
+.so-board .home { width: 170px; min-width: 170px; max-width: 170px; color: var(--ink-2); }
+.so-board .car { width: 50px; min-width: 50px; }
+.so-board .run { width: 74px; min-width: 74px; }
+.so-board .blk { width: 52px; min-width: 52px; }
+.so-board .num { width: 48px; min-width: 48px; }
+.so-board .climb { width: 44px; min-width: 44px; }
+.so-board .clip { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) {
+  .so-board .driver { width: 160px; min-width: 160px; max-width: 160px; }
+  .so-board .home { width: 130px; min-width: 130px; max-width: 130px; }
+}
+.scroller:has(.so-board) { width: fit-content; max-width: 100%; }
+
+/* Shootout tiers: A green, LCQ light green, B yellow, C gold, D and lower red */
+.chip.so-a { background: var(--main-a); color: var(--main-a-ink); }
+.chip.so-lcq { background: var(--main-b); color: var(--main-b-ink); }
+.chip.so-b { background: var(--pre-b); color: var(--pre-b-ink); }
+.chip.so-c { background: var(--so-gold); color: var(--so-gold-ink); }
+.chip.so-low { background: var(--main-red); color: var(--main-red-ink); }

@@ -126,6 +126,27 @@ First time only:
 
 Pool points use the 2026 scoring table for every year, so older years are close but not exact.
 
+## Tulsa Shootout
+
+Shootout results live in their own tables and on their own page (`/shootout`), plus a Shootout tab on driver pages.
+Drivers are shared with the Chili Bowl: a Chili Bowl driver's Shootout runs attach to his page, and Shootout-only drivers
+(mostly kids) get a page with just the Shootout tab. Nothing in the Shootout changes any Chili Bowl number.
+
+`TulsaShootout` has one tab per year (`2026`, `2025`, ...). Paste each race straight from MyRacePass, in any order: class line,
+`Race 65` or `Race 296 | C1`, the Finish/Start header, the rows, `8 Laps`. Unlabeled races are heats. Before pasting a new
+year, set column C to plain text (Format > Number > Plain text) so car numbers like 07 keep their zero.
+Junior Sprints are marked as a youth class: shown, never counted in a rating.
+
+1. SQL Editor: run `supabase/migrations/0013_shootout.sql` (safe to run again).
+2. Data API > Exposed tables: turn on `shootout_races`, `shootout_results`, `driver_shootout_history`, `shootout_driver_years`.
+3. Download `TulsaShootout` as .xlsx into this folder, then:
+   `python scripts/import_shootout.py TulsaShootout.xlsx --dry-run --report shootout_review.txt`
+   then the same without `--dry-run`. Re-running replaces each year, so fix the sheet and import again any time.
+
+The report lists Shootout names that matched a Chili Bowl driver from a different home state. If one is a different person,
+add `Name,Hometown` to `scripts/shootout_separate.csv` and re-run: he gets his own driver page.
+A class the script doesn't recognize stops that race with a message; add its words to `division()` in the script.
+
 ## Fixing names
 
 `scripts/driver_merges.csv` maps a spelling to the name a driver should go by. Add a line, rerun both
