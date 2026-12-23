@@ -132,7 +132,7 @@ Shootout results live in their own tables and on their own page (`/shootout`), p
 Drivers are shared with the Chili Bowl: a Chili Bowl driver's Shootout runs attach to his page, and Shootout-only drivers
 (mostly kids) get a page with just the Shootout tab. Nothing in the Shootout changes any Chili Bowl number.
 
-`TulsaShootout` has one tab per year (`2026`, `2025`, ...). Paste each race straight from MyRacePass, in any order: class line,
+`TulsaShootout` has one tab per year, named for the year the Shootout **started** (the late-December start: the race that ran Dec 2025 into Jan 2026 is `2025`). The workbook is the whole record: renaming or deleting a tab and re-importing moves or removes that year. Paste each race straight from MyRacePass, in any order: class line,
 `Race 65` or `Race 296 | C1`, the Finish/Start header, the rows, `8 Laps`. Unlabeled races are heats. Before pasting a new
 year, set column C to plain text (Format > Number > Plain text) so car numbers like 07 keep their zero.
 Junior Sprints are marked as a youth class: shown, never counted in a rating.
@@ -156,7 +156,8 @@ last four years (the pool year joins once its results are in): furthest main (A,
 2. Data API > Exposed tables: turn on `shootout_pool_entries` and `shootout_pool_board`. Leave the functions unexposed: the scripts use the service key.
 3. Download the pool operator's workbook (e.g. `2027 Tulsa Shootout Pool.xlsx`) into this folder, then
    `py scripts/import_shootout_pool.py "2027 Tulsa Shootout Pool.xlsx" --dry-run`, then the same without `--dry-run`.
-   Older years: same layout, one file per year, the year in the file name.
+   Older years: same layout, one file per year, the year in the file name. The pool operator names files for the year the
+   Shootout ends, so pass the start year: `--year 2026` for "2027 Tulsa Shootout Pool.xlsx" (`--remove-year 2027` clears a wrong label).
 
 Pool spellings that don't match anyone are listed with the closest names. Same driver: add `Pool name,Results name` to
 `scripts/shootout_pool_names.csv` and run again. Otherwise he's added as a new driver.

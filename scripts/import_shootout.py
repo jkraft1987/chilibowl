@@ -11,7 +11,8 @@ result rows, then "N Laps". "Top 2 transfer" lines mark who moved up. Unlabeled 
 Drivers are matched to Chili Bowl drivers by name (every spelling the Chili Bowl import knows). A name that matches
 a Chili Bowl driver whose home state differs is listed in the report: if it is a different person, add a line
 "Name,Hometown" to scripts/shootout_separate.csv and re-run, and he gets his own driver page.
-Re-running replaces each year's races, so fixing the sheet and importing again is safe.
+Re-running replaces each year's races, so fixing the sheet and importing again is safe. The workbook is the whole record:
+a year whose tab is gone (or renamed) is removed from the database. Years are the year the Shootout started (December).
 .env needs SUPABASE_URL and SUPABASE_SERVICE_KEY, or pass --pg with a Postgres URL.
 """
 import argparse, collections, csv, json, os, re, sys, urllib.request, uuid
@@ -201,6 +202,8 @@ def main():
             f.write('\nSAME NAME, DIFFERENT HOME STATE (different person? add "Name,Hometown" to scripts/shootout_separate.csv)\n')
             f.write(''.join(f'- {r}\n' for r in review))
         print('Report written to', a.report)
+    gone = sorted(set(existing_years(a.pg, url, key_)) - set(years))
+    if gone: print(f'Years in the database with no tab in this workbook, to be removed: {gone}')
     if a.dry_run: return
     keep = sorted(aliases)
     order = sorted(years)
@@ -222,6 +225,27 @@ def main():
             try: out = json.loads(urllib.request.urlopen(req).read())
             except urllib.error.HTTPError as e: sys.exit(f'{y}: HTTP {e.code} {e.read().decode()[:500]}')
         print(f'Loaded {y}: {out}')
+    if gone: remove_years(gone, a.pg, url, key_); print(f'Removed {gone}')
+
+def existing_years(pg, url, key_):
+    if pg:
+        import psycopg2
+        cur = psycopg2.connect(pg).cursor(); cur.execute('select distinct year from chilibowl.shootout_races')
+        return [r[0] for r in cur.fetchall()]
+    req = urllib.request.Request(f'{url}/rest/v1/shootout_races?select=year&race_no=eq.1',
+        headers={'apikey': key_, 'Authorization': f'Bearer {key_}', 'Accept-Profile': 'chilibowl'})
+    return sorted({r['year'] for r in json.loads(urllib.request.urlopen(req).read())})
+
+def remove_years(ys, pg, url, key_):
+    """Delete whole years (their results go with them); then let the next load tidy drivers left with nothing."""
+    if pg:
+        import psycopg2
+        con = psycopg2.connect(pg); cur = con.cursor()
+        cur.execute('delete from chilibowl.shootout_races where year = any(%s)', (ys,))
+        cur.execute('select chilibowl.cleanup_orphan_drivers()'); con.commit(); return
+    req = urllib.request.Request(f'{url}/rest/v1/shootout_races?year=in.({",".join(map(str, ys))})', method='DELETE',
+        headers={'apikey': key_, 'Authorization': f'Bearer {key_}', 'Content-Profile': 'chilibowl'})
+    urllib.request.urlopen(req).read()
 
 if __name__ == '__main__':
     main()
