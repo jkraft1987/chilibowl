@@ -65,3 +65,47 @@ export function byFurthest(a: ShootoutDriverYear, b: ShootoutDriverYear) {
   const fb = b.best_main ? (b.main_status === 'finished' || b.main_status === 'dnf' ? b.main_finish ?? 99 : 98) : (b.heat_finish ?? 99);
   return fa - fb || a.display_name.localeCompare(b.display_name);
 }
+
+/* ---------- Pool ---------- */
+
+export const POOL_SECTIONS: { key: string; name: string; divisions: string[] }[] = [
+  { key: 'quad', name: 'Quadruple Picks', divisions: ['winged_outlaw', 'nonwing_outlaw', 'winged_aclass', 'stock_nonwing'] },
+  { key: 'winged_outlaw', name: 'Winged Outlaw', divisions: ['winged_outlaw'] },
+  { key: 'nonwing_outlaw', name: 'Non-Wing Outlaw', divisions: ['nonwing_outlaw'] },
+  { key: 'winged_aclass', name: 'Winged A-Class', divisions: ['winged_aclass'] },
+  { key: 'stock_nonwing', name: 'Stock Non-Wing', divisions: ['stock_nonwing'] },
+];
+
+export type PoolPick = {
+  year: number; section: string; group_no: number; sort: number; driver_id: string; display_name: string;
+  car_label: string | null; chili_bowl_driver: boolean;
+};
+
+export async function shootoutPoolYears(): Promise<number[]> {
+  const rows = await safe(() => fetchAll<{ year: number }>((a, b) => db.from('shootout_pool_entries').select('year')
+    .order('year', { ascending: false }).range(a, b)));
+  return [...new Set(rows.map(r => r.year))];
+}
+
+/** Every pick option of the pool years from..to (the selected year's groups, plus earlier years for the Gr column). */
+export async function shootoutPool(from: number, to: number) {
+  return safe(() => fetchAll<PoolPick>((a, b) => db.from('shootout_pool_board').select('*').gte('year', from).lte('year', to)
+    .order('section').order('group_no').order('sort').range(a, b)));
+}
+
+/** Shootout runs of these drivers in the years from..to, as driver -> year -> division -> runs. */
+export async function shootoutRuns(ids: string[], from: number, to: number) {
+  const out = new Map<string, Map<number, Map<string, ShootoutRun[]>>>();
+  for (let i = 0; i < ids.length; i += 150) {
+    const chunk = ids.slice(i, i + 150);
+    const rows = await safe(() => fetchAll<ShootoutRun & { driver_id: string }>((a, b) => db.from('driver_shootout_history').select('*')
+      .in('driver_id', chunk).gte('year', from).lte('year', to).order('race_no').range(a, b)));
+    for (const r of rows) {
+      const d = out.get(r.driver_id) ?? new Map(); out.set(r.driver_id, d);
+      const y = d.get(r.year) ?? new Map(); d.set(r.year, y);
+      const list = y.get(r.division_key) ?? []; y.set(r.division_key, list);
+      list.push(r);
+    }
+  }
+  return out;
+}

@@ -1,0 +1,136 @@
+import Link from 'next/link';
+import { Scroller } from '@/components/Scroller';
+import { finishText } from '@/components/MainChip';
+import { ShootoutChip, tierRank } from '@/components/ShootoutChip';
+import { POOL_SECTIONS, shootoutPool, shootoutPoolYears, shootoutRuns, shootoutYears, type PoolPick, type ShootoutRun } from '@/lib/shootout';
+import { divisionPoints } from '@/lib/shootoutPoints';
+import { ViewTabs } from './ViewTabs';
+
+const HISTORY = 5;   // the pool year, then 4 back
+const SHORT: Record<string, string> = { winged_outlaw: 'WO', nonwing_outlaw: 'NWO', winged_aclass: 'WA', stock_nonwing: 'SNW' };
+
+export const poolYearsNav = shootoutPoolYears;
+
+type Runs = Map<string, Map<number, Map<string, ShootoutRun[]>>>;
+const tierOf = (r: ShootoutRun) => (r.race_type === 'lcq' ? 'LCQ' : r.race_type === 'main' ? r.main_letter : null);
+
+/** Furthest main of one division's runs: the tier and the run that reached it. */
+function furthest(runs: ShootoutRun[] | undefined) {
+  let best: ShootoutRun | null = null;
+  for (const r of runs ?? []) {
+    const t = tierOf(r);
+    if (t && (!best || tierRank(t) < tierRank(tierOf(best)))) best = r;
+  }
+  return best;
+}
+
+function MainCell({ runs, first, compact }: { runs?: ShootoutRun[]; first?: boolean; compact?: boolean }) {
+  const b = furthest(runs);
+  const cls = `${compact ? 'sq' : 'sm'}${first ? ' first' : ''}`;
+  if (!b) return <td className={cls}>{runs?.length ? <span className="muted" title="Ran, but made no main">–</span> : ''}</td>;
+  const fin = finishText(b.finish_pos, b.status);
+  return <td className={cls} title={`${tierOf(b) === 'LCQ' ? 'LCQ' : `${b.main_letter} Main`}: started ${b.start_pos ?? '–'}, finished ${fin}`}>
+    <ShootoutChip tier={tierOf(b)} /> <span className={b.status === 'finished' ? undefined : 'dnf'}>{fin}</span>
+  </td>;
+}
+
+function YearBlock({ section, divisions, runs, group, loaded }: { section: string; divisions: string[]; runs?: Map<string, ShootoutRun[]>; group?: number; loaded: boolean }) {
+  const raced = divisions.some(d => runs?.get(d)?.length);
+  const pts = raced ? divisions.reduce((s, d) => s + divisionPoints(runs?.get(d) ?? []), 0) : null;
+  const noShow = loaded && group != null && !raced;   // only once that year's results are in
+  const quad = section === 'quad';
+  return <>
+    {quad ? divisions.map((d, i) => <MainCell key={d} runs={runs?.get(d)} first={i === 0} compact />)
+      : <>
+        <MainCell runs={runs?.get(divisions[0])} first />
+        <td className="num">{(() => { const b = furthest(runs?.get(divisions[0])); return b?.start_pos ?? ''; })()}</td>
+      </>}
+    <td className={`spts${noShow ? ' noshow' : ''}`} title={pts != null ? `${pts} pool points` : noShow ? 'In this pool group but did not race' : undefined}>
+      {noShow ? 'No-show' : pts ?? ''}</td>
+    <td className="gr">{group ?? ''}</td>
+  </>;
+}
+
+export async function PoolView({ years, q }: { years: number[]; q?: string }) {
+  const year = years.includes(Number(q)) ? Number(q) : years[0];
+  const history = Array.from({ length: HISTORY }, (_, i) => year - i);
+  const picks = await shootoutPool(year - HISTORY + 1, year);
+  const now = picks.filter(p => p.year === year);
+  const groupOf = new Map<string, number>();   // `${driver}|${section}|${year}` -> group
+  for (const p of picks) groupOf.set(`${p.driver_id}|${p.section}|${p.year}`, p.group_no);
+  const runs: Runs = await shootoutRuns([...new Set(now.map(p => p.driver_id))], year - HISTORY + 1, year);
+  const link = (y: number) => `/shootout?year=${y}`;
+  const loaded = new Set((await shootoutYears()).filter(y => y >= year - HISTORY + 1));
+
+  return (
+    <div className="page">
+      <nav className="years" aria-label="Pool year">
+        {years.map(y => <Link key={y} href={link(y)} className={y === year ? 'on' : undefined} aria-current={y === year ? 'page' : undefined}>{y}</Link>)}
+      </nav>
+      <h1 className="title">{year} Tulsa Shootout pool groups</h1>
+      <ViewTabs on="pool" />
+      <p className="lede">
+        {now.length} picks. Each year shows the furthest main he reached in that division (A, then LCQ, then B: the Shootout runs
+        B Mains → LCQ → A Main) with his finish, his start, his pool points and that year&rsquo;s pool group. Quadruple Picks score in
+        all four divisions: WO Winged Outlaw, NWO Non-Wing Outlaw, WA Winged A-Class, SNW Stock Non-Wing.
+        Years without results on file are empty.
+      </p>
+      <nav className="jump" aria-label="Sections">{POOL_SECTIONS.map(s => <a key={s.key} href={`#${s.key}`}>{s.name}</a>)}</nav>
+
+      {POOL_SECTIONS.map(s => {
+        const rows = now.filter(p => p.section === s.key);
+        if (!rows.length) return null;
+        const groups = [...new Set(rows.map(r => r.group_no))].sort((a, b) => a - b);
+        const quad = s.key === 'quad';
+        const per = quad ? s.divisions.length + 2 : 4;
+        const cols = 2 + history.length * per;
+        return (
+          <section key={s.key} id={s.key} className="sec">
+            <h2>{s.name}</h2>
+            <Scroller>
+              <table className={`sheet board so-pool${quad ? ' quad' : ''}`}>
+                <thead>
+                  <tr>
+                    <th className="driver" rowSpan={2}>Driver</th><th className="car" rowSpan={2}>#</th>
+                    {history.map(h => <th key={h} colSpan={per} className={`yr${h === year ? ' current' : ''}`}>{h}</th>)}
+                  </tr>
+                  <tr>
+                    {history.map(h => quad
+                      ? <PoolSubQuad key={h} divisions={s.divisions} />
+                      : <PoolSub key={h} />)}
+                  </tr>
+                </thead>
+                {groups.map(g => (
+                  <tbody key={g}>
+                    <tr className="grouprow"><th colSpan={cols} scope="colgroup">Group {g}</th></tr>
+                    {rows.filter(r => r.group_no === g).map((r: PoolPick) => (
+                      <tr key={r.driver_id}>
+                        <th scope="row" className="driver"><span className="clip">
+                          <Link href={`/driver/${r.driver_id}?tab=shootout`}>{r.display_name}</Link>
+                          {r.chili_bowl_driver ? <span className="rookie cb" title="Has Chili Bowl starts">CB</span> : null}</span></th>
+                        <td className="car"><span className="clip">{r.car_label ?? ''}</span></td>
+                        {history.map(h => (
+                          <YearBlock key={h} section={s.key} divisions={s.divisions} runs={runs.get(r.driver_id)?.get(h)}
+                            group={groupOf.get(`${r.driver_id}|${s.key}|${h}`)} loaded={loaded.has(h)} />
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
+              </table>
+            </Scroller>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+function PoolSub() {
+  return <><th className="sm first sub">Main</th><th className="num sub">St</th><th className="spts sub" title="Pool points">Pts</th>
+    <th className="gr sub" title="That year's pool group">Gr</th></>;
+}
+function PoolSubQuad({ divisions }: { divisions: string[] }) {
+  return <>{divisions.map((d, i) => <th key={d} className={`sq${i === 0 ? ' first' : ''} sub`}>{SHORT[d]}</th>)}
+    <th className="spts sub" title="Pool points across all four divisions">Pts</th><th className="gr sub" title="That year's pool group">Gr</th></>;
+}

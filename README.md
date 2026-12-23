@@ -147,6 +147,22 @@ The report lists Shootout names that matched a Chili Bowl driver from a differen
 add `Name,Hometown` to `scripts/shootout_separate.csv` and re-run: he gets his own driver page.
 A class the script doesn't recognize stops that race with a message; add its words to `division()` in the script.
 
+### Shootout pool groups
+
+The Shootout page opens on the pool groups (Quadruple Picks plus the four big divisions, six groups each), with each driver's
+last five years: furthest main (A, then LCQ, then B), finish, start, pool points and that year's group. Results are a tab.
+
+1. SQL Editor: run `supabase/migrations/0014_shootout_pool.sql` (safe to run again; it also re-locks every function to the service key).
+2. Data API > Exposed tables: turn on `shootout_pool_entries` and `shootout_pool_board`. Leave the functions unexposed: the scripts use the service key.
+3. Download the pool operator's workbook (e.g. `2027 Tulsa Shootout Pool.xlsx`) into this folder, then
+   `py scripts/import_shootout_pool.py "2027 Tulsa Shootout Pool.xlsx" --dry-run`, then the same without `--dry-run`.
+   Older years: same layout, one file per year, the year in the file name.
+
+Pool spellings that don't match anyone are listed with the closest names. Same driver: add `Pool name,Results name` to
+`scripts/shootout_pool_names.csv` and run again. Otherwise he's added as a new driver.
+Pool points use the 2027 rules sheet (heats and qualifiers 6-1, B Mains 10-1 from 3rd, LCQ 20-13 for 9th-16th, A Main 150-33;
+a scratch from a main gets that main's last place). A pool driver who didn't race that year shows No-show.
+
 ## Fixing names
 
 `scripts/driver_merges.csv` maps a spelling to the name a driver should go by. Add a line, rerun both
