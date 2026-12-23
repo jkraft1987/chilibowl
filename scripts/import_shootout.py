@@ -8,9 +8,10 @@ Each tab is named for its year (2026, 2025, ...). Races can be pasted in any ord
 A race block is: class line, "Race N" or "Race N | Qualifier 3 / LCQ / A Main / B1 / C2 ...", the Finish/Start header,
 result rows, then "N Laps". "Top 2 transfer" lines mark who moved up. Unlabeled races are heats.
 
-Drivers are matched to Chili Bowl drivers by name (every spelling the Chili Bowl import knows). A name that matches
-a Chili Bowl driver whose home state differs is listed in the report: if it is a different person, add a line
-"Name,Hometown" to scripts/shootout_separate.csv and re-run, and he gets his own driver page.
+Drivers are matched to Chili Bowl drivers by name (every spelling the Chili Bowl import knows). A name that matches a
+Chili Bowl driver from another state is kept as a separate driver unless they share a car number; the report lists each
+case. To link one anyway, add "Name,Hometown" to scripts/shootout_same.csv; to split a same-state match, add it to
+scripts/shootout_separate.csv. Then re-run.
 Re-running replaces each year's races, so fixing the sheet and importing again is safe. The workbook is the whole record:
 a year whose tab is gone (or renamed) is removed from the database. Years are the year the Shootout started (December).
 .env needs SUPABASE_URL and SUPABASE_SERVICE_KEY, or pass --pg with a Postgres URL.
@@ -23,12 +24,15 @@ from names import normalize, key
 
 NS = uuid.UUID('6f0a7c1e-3b8d-4c52-9f1e-c41b0b0b1987')   # same namespace as the Chili Bowl import, so driver IDs agree
 def uid(*parts): return str(uuid.uuid5(NS, '|'.join(str(p) for p in parts)))
-SEPARATE = Path(__file__).with_name('shootout_separate.csv')   # Name,Hometown of Shootout drivers who share a CB driver's name
+SEPARATE = Path(__file__).with_name('shootout_separate.csv')   # Name,Hometown: a different person from the Chili Bowl driver
+SAME = Path(__file__).with_name('shootout_same.csv')           # Name,Hometown: the same person, even from another state
 
 # Division from the class line; sponsors change every year, so only the words that say what the car is count.
 def division(cls):
     c = cls.upper()
     nonwing = bool(re.search(r'NON[- ]?WING|WINGLESS', c))
+    if '600' in c and 'MICRO' in c:                    # 2023 names: 600cc Winged Micros = A-Class, Non Winged = Stock
+        return ('stock_nonwing', 'Stock Non-Wing', 'non-wing', False) if nonwing else ('winged_aclass', 'Winged A-Class', 'winged', False)
     if 'JUNIOR' in c or 'JR SPRINT' in c: return 'junior_sprint', 'Junior Sprints', 'non-wing' if nonwing else 'winged', True
     if 'RESTRICTED' in c: return 'restricted_aclass', 'Restricted A-Class', 'non-wing' if nonwing else 'winged', False
     if 'STOCK' in c: return 'stock_nonwing', 'Stock Non-Wing', 'non-wing', False
@@ -36,6 +40,9 @@ def division(cls):
     if 'A-CLASS' in c or 'A CLASS' in c:
         return ('nonwing_aclass', 'Non-Wing A-Class', 'non-wing', False) if nonwing else ('winged_aclass', 'Winged A-Class', 'winged', False)
     return None
+
+# Races MyRacePass lists under a sponsor's name instead of their label: (year, race number) -> label.
+LABEL_FIX = {(2024, 321): 'B2'}   # "The Delty Race 321", between B1 (320) and B3 (322) in Stock Non-Wing
 
 def race_kind(suffix):
     s = suffix.strip()
@@ -73,9 +80,13 @@ def parse_tab(ws):
         a = r[0]; s = str(a).strip() if a is not None else ''
         if not s and all(v is None for v in r[:7]): continue
         rest_empty = all(v is None for v in r[1:7])
-        if rest_empty and re.match(r'(?i)^race\s+\d+', s):
+        if rest_empty and re.match(r'(?i)^(race\s+\d+|.{1,40}\brace\s+\d+$)', s) and cur is not None and cur.get('no') is None:
+            named = re.match(r'(?i)^(.{1,40}?)\s+race\s+(\d+)$', s)
+            if named and not s.lower().startswith('race'): cur['no'] = int(named.group(2)); cur['suffix'] = named.group(1).strip(); continue
             if cur is None or cur.get('no') is not None: problems.append(f'row {i}: race line without a class line above'); continue
-            m = re.match(r'(?i)^race\s+(\d+)\s*(?:\|\s*(.*))?$', s); cur['no'] = int(m.group(1)); cur['suffix'] = m.group(2) or ''; continue
+            m = re.match(r'(?i)^race\s+(\d+)\s*(?:[|\-–:]\s*(.*))?$', s)
+            if not m: problems.append(f'row {i}: could not read race line {s!r}'); continue
+            cur['no'] = int(m.group(1)); cur['suffix'] = (m.group(2) or '').strip(); continue
         if s.lower() == 'finish': continue
         if rest_empty and re.match(r'(?i)^\d+\s+laps?$', s):
             if cur: cur['laps'] = int(s.split()[0])
@@ -98,13 +109,11 @@ def parse_tab(ws):
     return races, problems
 
 def known_drivers(pg=None, url=None, key_=None):
-    """normalized alias -> (driver_id, hometown, display_name, has Chili Bowl results)."""
+    """normalized alias -> (driver_id, hometown, display_name, has Chili Bowl results, alias source, Chili Bowl car numbers)."""
     if pg:
         import psycopg2
         cur = psycopg2.connect(pg).cursor()
-        cur.execute("""select a.normalized_alias, d.id::text, d.hometown, d.display_name,
-                              exists (select 1 from chilibowl.race_results rr where rr.driver_id = d.id), a.source
-                       from chilibowl.driver_aliases a join chilibowl.drivers d on d.id = a.driver_id""")
+        cur.execute("select normalized_alias, driver_id::text, hometown, display_name, cb, source, cars from chilibowl.shootout_known_drivers()")
         rows = cur.fetchall()
     else:
         rows = []
@@ -112,7 +121,7 @@ def known_drivers(pg=None, url=None, key_=None):
             req = urllib.request.Request(f'{url}/rest/v1/rpc/shootout_known_drivers?offset={frm}&limit=1000', method='POST', data=b'{}',
                 headers={'apikey': key_, 'Authorization': f'Bearer {key_}', 'Content-Type': 'application/json', 'Content-Profile': 'chilibowl'})
             got = json.loads(urllib.request.urlopen(req).read())
-            rows += [(g['normalized_alias'], g['driver_id'], g['hometown'], g['display_name'], g['cb'], g['source']) for g in got]
+            rows += [(g['normalized_alias'], g['driver_id'], g['hometown'], g['display_name'], g['cb'], g['source'], g.get('cars') or []) for g in got]
             if len(got) < 1000: break
     return {r[0]: r[1:] for r in rows}
 
@@ -120,10 +129,14 @@ def state(ht): return (ht or '').rsplit(',', 1)[-1].strip().upper()
 
 def build(path, known):
     wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
-    separate = set()
-    if SEPARATE.exists():
-        for row in csv.reader(open(SEPARATE, encoding='utf-8')):
-            if len(row) >= 2 and row[0] and not row[0].startswith('#'): separate.add((key(row[0]), row[1].strip().upper()))
+    def pairs(f):
+        out = set()
+        if f.exists():
+            for row in csv.reader(open(f, encoding='utf-8')):
+                if len(row) >= 2 and row[0] and not row[0].startswith('#'):
+                    out.add((key(row[0]), ','.join(row[1:]).strip().upper()))
+        return out
+    separate, same = pairs(SEPARATE), pairs(SAME)
     years, problems, review = {}, [], []
     new_drivers, aliases, seen_review = {}, {}, set()
     for ws in wb.worksheets:
@@ -135,7 +148,7 @@ def build(path, known):
         for b in blocks:
             if b['no'] is None: problems.append(f"{year} row {b['line']}: class line {b['cls']!r} has no race number under it"); continue
             nums[b['no']] += 1
-            d = division(b['cls']); k = race_kind(b['suffix'])
+            d = division(b['cls']); k = race_kind(LABEL_FIX.get((year, b['no']), b['suffix']))
             if not d: problems.append(f"{year} race {b['no']}: unknown class {b['cls']!r} (add it to division() in this script)"); continue
             if not k: problems.append(f"{year} race {b['no']}: unknown race label {b['suffix']!r}"); continue
             if not b['rows']: problems.append(f"{year} race {b['no']}: no results"); continue
@@ -146,14 +159,23 @@ def build(path, known):
             in_race = set()
             for j, x in enumerate(b['rows']):
                 kk = key(x['name'])
-                if (kk, state(x['hometown'])) in separate or (kk, (x['hometown'] or '').upper()) in separate:
-                    did = uid('driver', kk, 'shootout', state(x['hometown'])); match = None
+                ht, st_ = (x['hometown'] or '').upper(), state(x['hometown'])
+                match = known.get(kk)
+                if match and match[3] and match[1] and x['hometown'] and state(match[1]) != st_:
+                    # Same name as a Chili Bowl driver from another state: the same person only if they share a car number
+                    # (or shootout_same.csv says so); otherwise a different driver with his own page.
+                    shared = x['car'] and x['car'].upper() in set(match[5] or [])
+                    together = (kk, ht) in same or (kk, st_) in same or ((kk, ht) not in separate and (kk, st_) not in separate and shared)
+                    if (kk, x['hometown']) not in seen_review:
+                        seen_review.add((kk, x['hometown']))
+                        review.append(f"{x['name']} ({x['hometown']}, {d[1]} {year}, #{x['car']}) vs Chili Bowl {match[2]} ({match[1]}): "
+                                      + ('linked (same car number)' if shared and together else 'linked (shootout_same.csv)' if together else 'kept separate'))
+                    if not together: match = None; did = uid('driver', kk, 'shootout', st_)
+                    else: did = match[0]
+                elif (kk, ht) in separate or (kk, st_) in separate:
+                    match = None; did = uid('driver', kk, 'shootout', st_)
                 else:
-                    match = known.get(kk)
                     did = match[0] if match else uid('driver', kk)
-                if match and match[3] and match[1] and x['hometown'] and state(match[1]) != state(x['hometown']) and (kk, x['hometown']) not in seen_review:
-                    seen_review.add((kk, x['hometown']))
-                    review.append(f"{x['name']} ({x['hometown']}, {d[1]} {year}) matched Chili Bowl driver {match[2]} ({match[1]})")
                 if not match:
                     base, suf = normalize(x['name'])
                     new_drivers.setdefault(did, {'id': did, 'display_name': x['name'], 'normalized_name': base, 'suffix': suf, 'hometown': x['hometown']})
@@ -193,13 +215,13 @@ def main():
               f'({len(drivers & cbids)} with Chili Bowl starts, {new} new to the database)')
         for k, v in sorted(div.items()): print(f'    {k:<20} {v} races')
     print(f'Problems ({len(problems)}):'); [print('  -', p) for p in problems]
-    print(f'Same name, different home state ({len(review)}) - check these are the same person:')
+    print(f'Same name as a Chili Bowl driver from another state ({len(review)}):')
     for r in review[:15]: print('  -', r)
     if len(review) > 15: print(f'  ... {len(review) - 15} more' + (' (all in the report)' if a.report else ' (use --report FILE to see all)'))
     if a.report:
         with open(a.report, 'w', encoding='utf-8') as f:
             f.write('PROBLEMS\n' + ''.join(f'- {p}\n' for p in problems))
-            f.write('\nSAME NAME, DIFFERENT HOME STATE (different person? add "Name,Hometown" to scripts/shootout_separate.csv)\n')
+            f.write('\nSAME NAME AS A CHILI BOWL DRIVER FROM ANOTHER STATE (to link one: "Name,Hometown" in scripts/shootout_same.csv)\n')
             f.write(''.join(f'- {r}\n' for r in review))
         print('Report written to', a.report)
     gone = sorted(set(existing_years(a.pg, url, key_)) - set(years))
