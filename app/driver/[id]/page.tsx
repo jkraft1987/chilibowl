@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { driver, driverHistory, teamsForDriver, NIGHT_NAME, NIGHT_SHORT, type RaceRow } from '@/lib/data';
 import { MainChip, finishText } from '@/components/MainChip';
 import { shortTeam } from '@/lib/teamName';
+import { shootoutHistory } from '@/lib/shootout';
+import { ShootoutTab } from './ShootoutTab';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,11 +23,14 @@ function engineLabel(e?: { engine: string | null; engine_builder: string | null;
   return e.engine_builder ?? e.engine_make ?? e.engine;
 }
 
-export default async function DriverPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function DriverPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string }> }) {
   const { id } = await params;
+  const { tab: t } = await searchParams;
   const d = await driver(id);
   if (!d) notFound();
-  const { years, races, entries } = await driverHistory(id);
+  const [{ years, races, entries }, so] = await Promise.all([driverHistory(id), shootoutHistory(id)]);
+  const hasCB = years.length > 0 || races.length > 0;
+  const tab = !hasCB ? 'shootout' : t === 'shootout' && so.length ? 'shootout' : 'cb';
   const entryOf = new Map(entries.map(e => [e.year, e]));
   const teamOf = await teamsForDriver(id);
   const raced = years.filter(y => y.raced_night || y.sat_main);
@@ -36,8 +41,15 @@ export default async function DriverPage({ params }: { params: Promise<{ id: str
 
   return (
     <div className="page">
-      <p className="crumb"><Link href="/">Pool groups</Link></p>
+      <p className="crumb">{tab === 'shootout' ? <Link href="/shootout">Tulsa Shootout</Link> : <Link href="/">Pool groups</Link>}</p>
       <h1 className="title">{d.display_name}</h1>
+      {hasCB && so.length ? (
+        <nav className="views" aria-label="Event">
+          <Link href={`/driver/${id}`} className={tab === 'cb' ? 'on' : undefined} aria-current={tab === 'cb' ? 'page' : undefined}>Chili Bowl</Link>
+          <Link href={`/driver/${id}?tab=shootout`} className={tab === 'shootout' ? 'on' : undefined} aria-current={tab === 'shootout' ? 'page' : undefined}>Shootout</Link>
+        </nav>
+      ) : null}
+      {tab === 'shootout' ? <ShootoutTab runs={so} hometown={d.hometown} /> : <>
       <p className="lede">
         {d.hometown ? `${d.hometown}. ` : ''}
         {raced.length ? `Raced ${raced.length} of the years on file` : 'No Chili Bowl results on file yet'}
@@ -110,6 +122,7 @@ export default async function DriverPage({ params }: { params: Promise<{ id: str
           </section>
         );
       })}
+      </>}
     </div>
   );
 }
