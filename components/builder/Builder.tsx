@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
-import { useSheets, type Mark, type Sheet } from './SheetProvider';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { SheetCtx, useSheets, type Mark, type Sheet } from './SheetProvider';
 
 const ICON: Record<Mark, string> = { out: '✕', short: '?', lock: '🔒' };
 const LABEL: Record<Mark, string> = { out: 'Out', short: 'Short list', lock: 'Lock' };
@@ -15,11 +15,10 @@ export function SheetTag({ s }: { s: Sheet }) {
 
 /** The + icon and its menu, first cell of each driver row in build mode. */
 function MarkCell({ section, group, driver, name }: { section: string; group: string; driver: string; name: string }) {
-  const { markOf, setMark, elsewhere, active } = useSheets();
+  const { markOf, setMark, active } = useSheets();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLTableCellElement>(null);
   const mark = markOf(section, driver);
-  const others = elsewhere(driver);
   useEffect(() => {
     if (!open) return;
     const close = (e: Event) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
@@ -34,8 +33,6 @@ function MarkCell({ section, group, driver, name }: { section: string; group: st
         aria-label={`${name}: ${mark ? LABEL[mark] : 'not marked'}. Change`} onClick={() => setOpen(o => !o)}>
         {mark ? ICON[mark] : '+'}
       </button>
-      {others.length ? <span className="elsewhere" title={`Locked on ${others.map(o => o.name).join(', ')}`}>
-        {others.map(o => <SheetTag key={o.id} s={o} />)}</span> : null}
       {open ? (
         <span className="mkmenu" role="menu">
           {(['out', 'short', 'lock'] as Mark[]).map(m => (
@@ -47,6 +44,14 @@ function MarkCell({ section, group, driver, name }: { section: string; group: st
       ) : null}
     </td>
   );
+}
+
+/** Tags for the other sheets a driver is locked on, shown after his name (build mode only). */
+export function ElsewhereTags({ driver }: { driver: string }) {
+  const s = useContext(SheetCtx);
+  const others = s?.active ? s.elsewhere(driver) : [];
+  if (!others.length) return null;
+  return <span className="elsewhere" title={`Locked on ${others.map(o => o.name).join(', ')}`}>{others.map(o => <SheetTag key={o.id} s={o} />)}</span>;
 }
 
 /** A driver row: grays out when he's out or someone else is locked in his group, highlights when short-listed or locked. */
