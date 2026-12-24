@@ -1,7 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 
-type R = { race_id: string; day: string; label: string };
+type R = { race_id: string; day: string; label: string; race_order: number };
 const DAY: Record<string, string> = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday' };
 const DIV: Record<string, string> = { winged_outlaw: 'Winged Outlaw', nonwing_outlaw: 'Non-Wing Outlaw', winged_aclass: 'Winged A-Class',
   nonwing_aclass: 'Non-Wing A-Class', stock_nonwing: 'Stock Non-Wing', restricted_aclass: 'Restricted A-Class', junior_sprint: 'Junior Sprints' };
@@ -27,7 +27,7 @@ export function RacePicker({ event, year, years, races, race }: { event: string;
         {groups.map(g => <option key={g} value={g}>{name(g)}</option>)}</select></label>
       <label>Race <select value={race ?? ''} disabled={!group} onChange={e => go({ event, year: String(year), race: e.target.value })}>
         {!group ? <option value="">—</option> : null}
-        {races.filter(r => r.day === group).map(r => <option key={r.race_id} value={r.race_id}>{event === 'shootout' ? r.label.split(' · ').slice(1).join(' · ') : r.label}</option>)}</select></label>
+        {races.filter(r => r.day === group).map(r => <option key={r.race_id} value={r.race_id}>{event === 'shootout' ? `${r.label.split(' · ').slice(1).join(' · ')} (Race ${r.race_order})` : r.label}</option>)}</select></label>
     </div>
   );
 }

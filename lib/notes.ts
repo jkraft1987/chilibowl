@@ -46,5 +46,5 @@ export async function raceLabels(ids: string[]) {
 
 const DAYS: Record<string, string> = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat' };
 export function raceTitle(r: CatalogRace) {
-  return r.event === 'chilibowl' ? `${r.year} Chili Bowl · ${DAYS[r.day] ?? r.day} · ${r.label}` : `${r.year} Shootout · ${r.label}`;
+  return r.event === 'chilibowl' ? `${r.year} Chili Bowl · ${DAYS[r.day] ?? r.day} · ${r.label}` : `${r.year} Shootout · ${r.label} (Race ${r.race_order})`;   // Shootout heats aren't numbered; the race number tells them apart
 }

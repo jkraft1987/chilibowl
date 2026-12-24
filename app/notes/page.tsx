@@ -29,7 +29,7 @@ export default async function Notes({ searchParams }: { searchParams: Promise<{ 
         and every note also shows on that driver&rsquo;s page.</p>
       <NoteSharing />
       {!years.length ? <p className="lede">Race notes aren&rsquo;t set up yet.</p> : (
-        <RacePicker event={event} year={year} years={years} races={races.map(r => ({ race_id: r.race_id, day: r.day, label: r.label }))} race={race?.race_id ?? null} />
+        <RacePicker event={event} year={year} years={years} races={races.map(r => ({ race_id: r.race_id, day: r.day, label: r.label, race_order: r.race_order }))} race={race?.race_id ?? null} />
       )}
       {race ? (
         <section className="sec">
