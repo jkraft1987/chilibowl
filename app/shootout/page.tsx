@@ -16,11 +16,11 @@ function Run({ start, fin, status }: { start: number | null; fin: number | null;
   return <span className="run">{start ?? '–'}<span className="arrow">→</span>{finishText(fin, status)}</span>;
 }
 
-export default async function Shootout({ searchParams }: { searchParams: Promise<{ year?: string; div?: string; view?: string }> }) {
+export default async function Shootout({ searchParams }: { searchParams: Promise<{ year?: string; div?: string; view?: string; build?: string }> }) {
   const sp = await searchParams;
   if (sp.view !== 'results') {
     const pool = await poolYearsNav();
-    if (pool.length) return <PoolView years={pool} q={sp.year} />;
+    if (pool.length) return <PoolView years={pool} q={sp.year} build={sp.build === '1'} />;
   }
   return <ResultsView sp={sp} />;
 }

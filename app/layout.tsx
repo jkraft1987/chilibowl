@@ -7,6 +7,7 @@ import '@fontsource/barlow-semi-condensed/500.css';
 import '@fontsource/barlow-semi-condensed/600.css';
 import './globals.css';
 import { SiteNav } from '@/components/SiteNav';
+import { Account } from '@/components/Account';
 
 export const metadata: Metadata = {
   title: 'Chili Bowl Cheat Sheet',
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="masthead">
           <Link href="/" className="wordmark">Chili Bowl Cheat Sheet</Link>
           <SiteNav />
+          <Account />
         </header>
         <main>{children}</main>
       </body>
