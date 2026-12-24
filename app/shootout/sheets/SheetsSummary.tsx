@@ -51,7 +51,7 @@ export function SheetsSummary({ sections, picks }: { sections: Section[]; picks:
         const locked = sections.reduce((n, sec) => n + sec.groups.filter(g => lockOf(sh.id, sec.key, g)).length, 0);
         return (
           <section key={sh.id} className="sec">
-            <h2><SheetTag s={sh} /> {sh.name} <span className="muted small">{locked} of {total} locked</span></h2>
+            <h2><SheetTag s={sh} /> {sh.name} <span className="muted small">{locked} of {total} locked{sh.owned ? '' : ` · shared by ${sh.sharedBy}`}</span></h2>
             <p><button type="button" className="link" onClick={() => copy(sh)}>{copied === sh.id ? 'Copied' : 'Copy picks as text'}</button>
               {' · '}<Link href="/shootout?build=1" onClick={() => s.setActive(sh.id)}>Edit in the builder</Link></p>
             <div className="scroller-lite">

@@ -342,3 +342,10 @@ button.link.danger, .danger { color: var(--bad); }
   .board.building .driver { left: 38px; }
   .elsewhere .sheettag { min-width: 14px; padding: 0 2px; font-size: 11px; }
 }
+
+/* Sharing */
+.sharedmark { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; }
+.sharepanel { border-top: 1px solid var(--rule); padding-top: 10px; display: grid; gap: 8px; }
+.sharelist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sharelist li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
+.sharelist select { font: inherit; padding: 3px 6px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); color: var(--ink); }

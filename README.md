@@ -183,7 +183,11 @@ Setup, once:
    `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project Settings > API Keys: the publishable / anon key, not the service key). Redeploy.
 5. Sign up on the site with your admin email, open Members, add friends' emails.
 
-Re-running 0014 or 0015 re-locks every function, including the builder's; run 0016 again after them.
+Sharing: run `supabase/migrations/0017_sheet_shares.sql` and expose `pick_sheet_shares`. A sheet's owner can then share it with
+another premium member's email to view or edit; it shows up in their builder and counts in their tags, exposure and rule check.
+To remove the feature: `drop table chilibowl.pick_sheet_shares cascade;` (the Share button disappears by itself).
+
+Re-running 0014 or 0015 re-locks every function, including the builder's; run 0016 and 0017 again after them.
 
 ## Fixing names
 

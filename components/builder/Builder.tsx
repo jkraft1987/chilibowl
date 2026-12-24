@@ -15,7 +15,7 @@ export function SheetTag({ s }: { s: Sheet }) {
 
 /** The + icon and its menu, first cell of each driver row in build mode. */
 function MarkCell({ section, group, driver, name }: { section: string; group: string; driver: string; name: string }) {
-  const { markOf, setMark, active } = useSheets();
+  const { markOf, setMark, active, canChange } = useSheets();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLTableCellElement>(null);
   const mark = markOf(section, driver);
@@ -29,8 +29,9 @@ function MarkCell({ section, group, driver, name }: { section: string; group: st
   const pick = (m: Mark | null) => { setOpen(false); setMark(section, group, driver, m); };
   return (
     <td className="mk" ref={ref}>
-      <button type="button" className={`mkbtn${mark ? ` m-${mark}` : ''}`} disabled={!active} aria-haspopup="menu" aria-expanded={open}
-        aria-label={`${name}: ${mark ? LABEL[mark] : 'not marked'}. Change`} onClick={() => setOpen(o => !o)}>
+      <button type="button" className={`mkbtn${mark ? ` m-${mark}` : ''}`} disabled={!active || !canChange} aria-haspopup="menu" aria-expanded={open}
+        title={canChange ? undefined : 'View only: shared with you without edit'}
+        aria-label={`${name}: ${mark ? LABEL[mark] : 'not marked'}${canChange ? '. Change' : ''}`} onClick={() => setOpen(o => !o)}>
         {mark ? ICON[mark] : '+'}
       </button>
       {open ? (
@@ -85,6 +86,7 @@ export function BuildBar({ sheetsHref, exitHref }: { sheetsHref: string; exitHre
   const s = useSheets();
   const [editing, setEditing] = useState<'new' | 'rename' | null>(null);
   const [name, setName] = useState(''); const [tag, setTag] = useState('');
+  const [sharing, setSharing] = useState(false);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
@@ -119,7 +121,8 @@ export function BuildBar({ sheetsHref, exitHref }: { sheetsHref: string; exitHre
         {s.sheets.map(sh => (
           <button key={sh.id} type="button" role="tab" aria-selected={sh.id === s.active?.id}
             className={sh.id === s.active?.id ? 'on' : undefined} onClick={() => s.setActive(sh.id)}>
-            <SheetTag s={sh} /> {sh.name}</button>
+            <SheetTag s={sh} /> {sh.name}
+            {!sh.owned ? <span className="sharedmark" title={`Shared by ${sh.sharedBy} (${sh.canEdit ? 'can edit' : 'view only'})`}>shared</span> : null}</button>
         ))}
         <button type="button" className="add" onClick={() => start('new')}>+ New sheet</button>
       </div>
@@ -133,14 +136,46 @@ export function BuildBar({ sheetsHref, exitHref }: { sheetsHref: string; exitHre
       ) : s.active ? (
         <div className="sheettools">
           <label className="toggle"><input type="checkbox" checked={s.hideOut} onChange={e => s.setHideOut(e.target.checked)} /> Hide drivers marked out</label>
-          <button type="button" className="link" onClick={() => start('rename')}>Rename</button>
-          <button type="button" className="link danger" onClick={() => { if (confirm(`Delete “${s.active!.name}” and all its marks?`)) s.deleteSheet(s.active!.id); }}>Delete</button>
+          {s.active.owned ? <>
+            {s.sharingReady ? <button type="button" className="link" onClick={() => setSharing(v => !v)}>
+              Share{s.sharesOf(s.active.id).length ? ` (${s.sharesOf(s.active.id).length})` : ''}</button> : null}
+            <button type="button" className="link" onClick={() => start('rename')}>Rename</button>
+            <button type="button" className="link danger" onClick={() => { if (confirm(`Delete “${s.active!.name}” and all its marks?`)) s.deleteSheet(s.active!.id); }}>Delete</button>
+          </> : <>
+            <span className="muted">Shared by {s.active.sharedBy} · {s.active.canEdit ? 'you can edit' : 'view only'}</span>
+            <button type="button" className="link danger" onClick={() => { if (confirm(`Remove “${s.active!.name}” from your sheets? ${s.active!.sharedBy} can share it again.`)) s.leave(s.active!.id); }}>Leave</button>
+          </>}
           <Link href={sheetsHref}>My sheets summary</Link>
           <Link href={exitHref} className="muted">Done</Link>
         </div>
       ) : <p className="muted">Create your first sheet to start marking drivers.</p>}
+      {sharing && s.active?.owned ? <SharePanel sheet={s.active} /> : null}
       {s.error ? <p className="err" role="alert">{s.error}</p> : null}
       {s.active ? <p className="hint">Tap + on a driver: ✕ out, ? short list, 🔒 lock (one per group). Colored tags show the other sheets he&rsquo;s locked on. On a computer, hover a row and press X, S, L or C.</p> : null}
+    </div>
+  );
+}
+
+/** Who the active sheet is shared with: add an email (view or edit), change it, or remove it. */
+function SharePanel({ sheet }: { sheet: Sheet }) {
+  const s = useSheets();
+  const [email, setEmail] = useState(''); const [edit, setEdit] = useState(false);
+  const list = s.sharesOf(sheet.id);
+  return (
+    <div className="sharepanel">
+      <p className="hint">Share <strong>{sheet.name}</strong> with another member (they need premium too). They&rsquo;ll see it in their builder,
+        and its locks count in their tags and exposure. With edit they can change its marks; only you can rename or delete it.</p>
+      {list.length ? <ul className="sharelist">{list.map(x => (
+        <li key={x.email}><span>{x.email}</span>
+          <select value={x.can_edit ? 'edit' : 'view'} onChange={e => s.share(sheet.id, x.email, e.target.value === 'edit')} aria-label={`Access for ${x.email}`}>
+            <option value="view">Can view</option><option value="edit">Can edit</option></select>
+          <button type="button" className="link danger" onClick={() => s.unshare(sheet.id, x.email)}>Remove</button></li>
+      ))}</ul> : null}
+      <form className="sheetform" onSubmit={async e => { e.preventDefault(); if (await s.share(sheet.id, email, edit)) { setEmail(''); setEdit(false); } }}>
+        <label>Email <input type="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>
+        <label className="toggle"><input type="checkbox" checked={edit} onChange={e => setEdit(e.target.checked)} /> Can edit</label>
+        <button type="submit">Share</button>
+      </form>
     </div>
   );
 }
