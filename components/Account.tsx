@@ -25,6 +25,7 @@ export function Account() {
   if (!email) return <span className="account"><Link href="/login">Sign in</Link></span>;
   return (
     <span className="account">
+      <Link href="/notes">Race notes</Link>
       {admin ? <Link href="/admin">Members</Link> : null}
       <span className="who" title={email}>{email}</span>
       <button type="button" className="link" onClick={async () => { await db.auth.signOut(); location.reload(); }}>Sign out</button>

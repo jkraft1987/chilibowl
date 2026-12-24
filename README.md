@@ -187,7 +187,12 @@ Sharing: run `supabase/migrations/0017_sheet_shares.sql` and expose `pick_sheet_
 another premium member's email to view or edit; it shows up in their builder and counts in their tags, exposure and rule check.
 To remove the feature: `drop table chilibowl.pick_sheet_shares cascade;` (the Share button disappears by itself).
 
-Re-running 0014 or 0015 re-locks every function, including the builder's; run 0016 and 0017 again after them.
+Race notes (/notes): run `supabase/migrations/0018_race_notes.sql` and expose `race_notes`, `note_shares`, `race_catalog`,
+`race_lineup`. Members pick a race (Chili Bowl or Shootout), see the lineup in starting order and add notes per driver; notes
+also show on the driver's page. "Sharing" on the notes page lets a member share all his notes, read-only, with another member.
+Remove with `drop table chilibowl.race_notes, chilibowl.note_shares cascade;`.
+
+Re-running 0014 or 0015 re-locks every function, including the builder's; run 0016, 0017 and 0018 again after them.
 
 ## Fixing names
 

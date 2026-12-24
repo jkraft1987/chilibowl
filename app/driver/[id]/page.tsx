@@ -6,6 +6,7 @@ import { MainChip, finishText } from '@/components/MainChip';
 import { shortTeam } from '@/lib/teamName';
 import { shootoutHistory } from '@/lib/shootout';
 import { ShootoutTab } from './ShootoutTab';
+import { DriverNotes } from '@/components/notes/DriverNotes';
 
 export const dynamic = 'force-dynamic';
 
@@ -123,6 +124,7 @@ export default async function DriverPage({ params, searchParams }: { params: Pro
         );
       })}
       </>}
+      <DriverNotes driverId={id} />
     </div>
   );
 }
