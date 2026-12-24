@@ -166,6 +166,25 @@ Pool spellings that don't match anyone are listed with the closest names. Same d
 Pool points use the 2027 rules sheet (heats and qualifiers 6-1, B Mains 10-1 from 3rd, LCQ 20-13 for 9th-16th, A Main 150-33;
 a scratch from a main gets that main's last place). A pool driver who didn't race that year shows No-show.
 
+## Accounts and the sheet builder (premium)
+
+Members sign in (email + password, Supabase Auth) and build pick sheets on the Shootout pool board: the + icon on each driver
+marks him out, short-listed or locked (one lock per group), several named sheets per member, colored tags show the other sheets
+a driver is locked on, and "My sheets" lists every lock in entry-form order with exposure counts and the pool's
+"entries must differ in groups 1-3 and 4-6" check. Premium is granted by email on the Members page (/admin).
+
+Setup, once:
+1. SQL Editor: run `supabase/migrations/0016_pick_sheets.sql`, then make yourself an admin:
+   `insert into chilibowl.admins values ('you@example.com');` (lowercase).
+2. Authentication > Sign In / Providers: Email on, "Confirm email" off (Supabase's built-in mailer only sends a few emails an hour).
+   Authentication > URL Configuration: Site URL = the Vercel address.
+3. Data API > Exposed tables: turn on `pick_sheets`, `pick_marks`, `member_access`, `admins`. Leave functions unexposed.
+4. Vercel > Settings > Environment Variables (and `.env.local`): `NEXT_PUBLIC_SUPABASE_URL` (same as SUPABASE_URL) and
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project Settings > API Keys: the publishable / anon key, not the service key). Redeploy.
+5. Sign up on the site with your admin email, open Members, add friends' emails.
+
+Re-running 0014 or 0015 re-locks every function, including the builder's; run 0016 again after them.
+
 ## Fixing names
 
 `scripts/driver_merges.csv` maps a spelling to the name a driver should go by. Add a line, rerun both

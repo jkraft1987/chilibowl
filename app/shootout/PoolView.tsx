@@ -5,6 +5,8 @@ import { ShootoutChip, tierRank } from '@/components/ShootoutChip';
 import { POOL_SECTIONS, shootoutPool, shootoutPoolYears, shootoutRuns, shootoutYears, type PoolPick, type ShootoutRun } from '@/lib/shootout';
 import { divisionPoints } from '@/lib/shootoutPoints';
 import { ViewTabs } from './ViewTabs';
+import { SheetProvider } from '@/components/builder/SheetProvider';
+import { BuildBar, GroupRow, PickRow } from '@/components/builder/Builder';
 
 const HISTORY = 4;   // years back from the pool year (the pool year itself joins once its results are in)
 const SHORT: Record<string, string> = { winged_outlaw: 'WO', nonwing_outlaw: 'NWO', winged_aclass: 'WA', stock_nonwing: 'SNW' };
@@ -51,7 +53,7 @@ function YearBlock({ section, divisions, runs, group, loaded }: { section: strin
   </>;
 }
 
-export async function PoolView({ years, q }: { years: number[]; q?: string }) {
+export async function PoolView({ years, q, build }: { years: number[]; q?: string; build: boolean }) {
   const year = years.includes(Number(q)) ? Number(q) : years[0];
   const results = await shootoutYears();
   const history = [...(results.includes(year) ? [year] : []), ...Array.from({ length: HISTORY }, (_, i) => year - 1 - i)];
@@ -61,10 +63,11 @@ export async function PoolView({ years, q }: { years: number[]; q?: string }) {
   const groupOf = new Map<string, number>();   // `${driver}|${section}|${year}` -> group
   for (const p of picks) groupOf.set(`${p.driver_id}|${p.section}|${p.year}`, p.group_no);
   const runs: Runs = await shootoutRuns([...new Set(now.map(p => p.driver_id))], from, year);
-  const link = (y: number) => `/shootout?year=${y}`;
+  const link = (y: number) => `/shootout?year=${y}${build ? '&build=1' : ''}`;
+  const here = `/shootout?year=${year}`;
   const loaded = new Set(results);
 
-  return (
+  const page = (
     <div className="page">
       <nav className="years" aria-label="Pool year">
         {years.map(y => <Link key={y} href={link(y)} className={y === year ? 'on' : undefined} aria-current={y === year ? 'page' : undefined}>{y}</Link>)}
@@ -77,6 +80,8 @@ export async function PoolView({ years, q }: { years: number[]; q?: string }) {
         all four divisions: WO Winged Outlaw, NWO Non-Wing Outlaw, WA Winged A-Class, SNW Stock Non-Wing.
         Years without results on file are empty; this year&rsquo;s columns appear once its results are in.
       </p>
+      {build ? <BuildBar sheetsHref={`/shootout/sheets?year=${year}`} exitHref={here} />
+        : <p className="buildcta"><Link href={`${here}&build=1`} className="btn">Build my sheets</Link> <span className="muted">Mark drivers out, short-list and lock your picks (premium).</span></p>}
       <nav className="jump" aria-label="Sections">{POOL_SECTIONS.map(s => <a key={s.key} href={`#${s.key}`}>{s.name}</a>)}</nav>
 
       {POOL_SECTIONS.map(s => {
@@ -85,14 +90,15 @@ export async function PoolView({ years, q }: { years: number[]; q?: string }) {
         const groups = [...new Set(rows.map(r => r.group_no))].sort((a, b) => a - b);
         const quad = s.key === 'quad';
         const per = quad ? s.divisions.length + 2 : 4;
-        const cols = 2 + history.length * per;
+        const cols = 2 + (build ? 1 : 0) + history.length * per;
         return (
           <section key={s.key} id={s.key} className="sec">
             <h2>{s.name}</h2>
             <Scroller>
-              <table className={`sheet board so-pool${quad ? ' quad' : ''}`}>
+              <table className={`sheet board so-pool${quad ? ' quad' : ''}${build ? ' building' : ''}`}>
                 <thead>
                   <tr>
+                    {build ? <th className="mk" rowSpan={2}><span className="sr">Mark</span></th> : null}
                     <th className="driver" rowSpan={2}>Driver</th><th className="car" rowSpan={2}>#</th>
                     {history.map(h => <th key={h} colSpan={per} className={`yr${h === year ? ' current' : ''}`}>{h}</th>)}
                   </tr>
@@ -104,9 +110,10 @@ export async function PoolView({ years, q }: { years: number[]; q?: string }) {
                 </thead>
                 {groups.map(g => (
                   <tbody key={g}>
-                    <tr className="grouprow"><th colSpan={cols} scope="colgroup">Group {g}</th></tr>
+                    <GroupRow build={build} section={s.key} group={String(g)} title={`Group ${g}`} cols={cols}
+                      names={Object.fromEntries(rows.filter(r => r.group_no === g).map(r => [r.driver_id, r.display_name]))} />
                     {rows.filter(r => r.group_no === g).map((r: PoolPick) => (
-                      <tr key={r.driver_id}>
+                      <PickRow key={r.driver_id} build={build} section={s.key} group={String(g)} driver={r.driver_id} name={r.display_name}>
                         <th scope="row" className="driver"><span className="clip">
                           <Link href={`/driver/${r.driver_id}?tab=shootout`}>{r.display_name}</Link>
                           {r.chili_bowl_driver ? <span className="rookie cb" title="Has Chili Bowl starts">CB</span> : null}</span></th>
@@ -115,7 +122,7 @@ export async function PoolView({ years, q }: { years: number[]; q?: string }) {
                           <YearBlock key={h} section={s.key} divisions={s.divisions} runs={runs.get(r.driver_id)?.get(h)}
                             group={groupOf.get(`${r.driver_id}|${s.key}|${h}`)} loaded={loaded.has(h)} />
                         ))}
-                      </tr>
+                      </PickRow>
                     ))}
                   </tbody>
                 ))}
@@ -126,6 +133,7 @@ export async function PoolView({ years, q }: { years: number[]; q?: string }) {
       })}
     </div>
   );
+  return build ? <SheetProvider pool="shootout" year={year}>{page}</SheetProvider> : page;
 }
 
 function PoolSub() {
