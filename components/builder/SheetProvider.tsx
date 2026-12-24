@@ -23,7 +23,7 @@ type Ctx = {
   error: string | null;
   allMarks: MarkRow[];
 };
-const SheetCtx = createContext<Ctx | null>(null);
+export const SheetCtx = createContext<Ctx | null>(null);
 export const useSheets = () => useContext(SheetCtx)!;
 
 const STORE = 'cb-active-sheet';

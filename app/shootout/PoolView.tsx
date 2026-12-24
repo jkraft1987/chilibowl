@@ -6,7 +6,7 @@ import { POOL_SECTIONS, shootoutPool, shootoutPoolYears, shootoutRuns, shootoutY
 import { divisionPoints } from '@/lib/shootoutPoints';
 import { ViewTabs } from './ViewTabs';
 import { SheetProvider } from '@/components/builder/SheetProvider';
-import { BuildBar, GroupRow, PickRow } from '@/components/builder/Builder';
+import { BuildBar, ElsewhereTags, GroupRow, PickRow } from '@/components/builder/Builder';
 
 const HISTORY = 4;   // years back from the pool year (the pool year itself joins once its results are in)
 const SHORT: Record<string, string> = { winged_outlaw: 'WO', nonwing_outlaw: 'NWO', winged_aclass: 'WA', stock_nonwing: 'SNW' };
@@ -116,7 +116,8 @@ export async function PoolView({ years, q, build }: { years: number[]; q?: strin
                       <PickRow key={r.driver_id} build={build} section={s.key} group={String(g)} driver={r.driver_id} name={r.display_name}>
                         <th scope="row" className="driver"><span className="clip">
                           <Link href={`/driver/${r.driver_id}?tab=shootout`}>{r.display_name}</Link>
-                          {r.chili_bowl_driver ? <span className="rookie cb" title="Has Chili Bowl starts">CB</span> : null}</span></th>
+                          {r.chili_bowl_driver ? <span className="rookie cb" title="Has Chili Bowl starts">CB</span> : null}
+                          {build ? <ElsewhereTags driver={r.driver_id} /> : null}</span></th>
                         <td className="car"><span className="clip">{r.car_label ?? ''}</span></td>
                         {history.map(h => (
                           <YearBlock key={h} section={s.key} divisions={s.divisions} runs={runs.get(r.driver_id)?.get(h)}

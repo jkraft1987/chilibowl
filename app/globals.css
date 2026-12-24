@@ -302,14 +302,14 @@ button.link.danger, .danger { color: var(--bad); }
 .sheettag.c-orange { background: var(--tag-orange); } .sheettag.c-purple { background: var(--tag-purple); }
 .sheettag.c-teal { background: var(--tag-teal); } .sheettag.c-pink { background: var(--tag-pink); } .sheettag.c-olive { background: var(--tag-olive); }
 
-.board th.mk, .board td.mk { width: 84px; min-width: 84px; max-width: 84px; position: relative; white-space: nowrap; overflow: visible; }
+.board th.mk, .board td.mk { width: 40px; min-width: 40px; max-width: 40px; padding-left: 6px; padding-right: 2px; position: relative; white-space: nowrap; overflow: visible; }
 .mkbtn { width: 26px; height: 26px; border-radius: 6px; border: 1px dashed var(--rule); background: transparent; color: var(--ink-2);
   font-size: 15px; line-height: 1; cursor: pointer; vertical-align: middle; }
 .mkbtn:hover { border-color: var(--ink-2); color: var(--ink); }
 .mkbtn.m-out { border-style: solid; color: var(--bad); }
 .mkbtn.m-short { border-style: solid; border-color: var(--short); color: var(--ink); font-weight: 700; background: var(--short-bg); }
 .mkbtn.m-lock { border-style: solid; border-color: var(--good); background: var(--lock-bg); }
-.elsewhere { margin-left: 4px; vertical-align: middle; }
+.elsewhere { margin-left: 5px; vertical-align: middle; white-space: nowrap; }
 .mkmenu { position: absolute; left: 34px; top: 50%; transform: translateY(-50%); z-index: 20; display: flex; gap: 4px; padding: 4px;
   background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
 .mkmenu button { font: inherit; font-size: 14px; white-space: nowrap; padding: 5px 9px; border-radius: 5px; border: 1px solid var(--rule);
@@ -334,11 +334,11 @@ button.link.danger, .danger { color: var(--bad); }
 .summary td.open { color: var(--bad); font-style: italic; }
 .board th.mk, .board td.mk { position: sticky; left: 0; z-index: 2; background: var(--sheet); }
 .board td.mk:focus-within { z-index: 30; }
-.board.building .driver { left: 84px; }
+.board.building .driver { left: 40px; padding-left: 4px; }
 .board.building tr.is-short > td.mk { background: var(--short-bg); }
 .board.building tr.is-lock > td.mk { background: var(--lock-bg); }
 @media (max-width: 640px) {
-  .board th.mk, .board td.mk { width: 64px; min-width: 64px; max-width: 64px; }
-  .board.building .driver { left: 64px; }
+  .board th.mk, .board td.mk { width: 38px; min-width: 38px; max-width: 38px; }
+  .board.building .driver { left: 38px; }
   .elsewhere .sheettag { min-width: 14px; padding: 0 2px; font-size: 11px; }
 }
