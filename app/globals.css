@@ -389,3 +389,21 @@ button.link.danger, .danger { color: var(--bad); }
 .ftpop .fthead { margin: 0 0 6px; font-weight: 600; }
 .ftpop ul { margin: 0; padding-left: 16px; display: grid; gap: 2px; }
 .ftpop .ftnote { margin: 6px 0 0; color: var(--ink-2); font-size: 12px; }
+
+.helpbtn { font-size: 12px; padding: 2px 8px; vertical-align: baseline; }
+.helpwrap { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.45); display: grid; place-items: center; padding: 16px; }
+.helpbox { position: relative; background: var(--sheet); color: var(--ink); border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.3);
+  width: min(620px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 20px 22px 16px; font-size: 14px; line-height: 1.45; }
+.helpbox h2 { margin: 0 28px 2px 0; font-size: 20px; }
+.helpbox .beta { font-size: 11px; vertical-align: middle; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; color: var(--ink-2); }
+.helpbox > .muted { margin: 0 0 10px; }
+.helpbox dl { margin: 0; }
+.helpbox dt { font-weight: 600; margin-top: 10px; }
+.helpbox dd { margin: 2px 0 0; color: var(--ink-2); }
+.helpbox .chip { vertical-align: baseline; }
+.helpx { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; background: transparent; color: var(--ink-2);
+  font-size: 18px; cursor: pointer; border-radius: 6px; }
+.helpx:hover { background: var(--rule); }
+.helpfine { margin: 14px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.helpfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+.helpfoot label { display: flex; gap: 6px; align-items: center; cursor: pointer; }

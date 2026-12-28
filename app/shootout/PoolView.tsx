@@ -6,6 +6,7 @@ import { POOL_SECTIONS, runsLike, shootoutPool, shootoutPoolYears, shootoutRatin
 import { divisionPoints } from '@/lib/shootoutPoints';
 import { followThrough } from '@/lib/shootoutReliability';
 import { FtBadge } from '@/components/FtBadge';
+import { ShootoutHelp } from '@/components/ShootoutHelp';
 import { ViewTabs } from './ViewTabs';
 import { SheetProvider } from '@/components/builder/SheetProvider';
 import { BuildBar, ElsewhereTags, GroupRow, PickRow } from '@/components/builder/Builder';
@@ -84,13 +85,13 @@ export async function PoolView({ years, q, build }: { years: number[]; q?: strin
       <h1 className="title">{year} Tulsa Shootout pool groups</h1>
       <ViewTabs on="pool" />
       <p className="lede">
-        {now.length} picks. Each year shows the furthest main he reached in that division (A, then LCQ, then B: the Shootout runs
-        B Mains → LCQ → A Main) with his finish, his start, his pool points and that year&rsquo;s pool group. Quadruple Picks score in
-        all four divisions: WO Winged Outlaw, NWO Non-Wing Outlaw, WA Winged A-Class, SNW Stock Non-Wing.
-        Years without results on file are empty; this year&rsquo;s columns appear once its results are in. <strong>Reliable</strong> / <strong>Bailer</strong>: whether he still runs his main after missing the qualifiers (tap the badge for his history; * means a scratch came right after a DNF). <strong>Runs like</strong> is the group he rates like in that section from every Shootout head-to-head (green: stronger than his group, red: weaker; ~ means little history).
+        This is the Tulsa Shootout version of my Chili Bowl Cheat Sheet, built around the Tulsa Shootout pool run by Corey Kneeshaw
+        (<a href="https://x.com/CoreyKneeshaw" target="_blank" rel="noopener noreferrer">@CoreyKneeshaw</a>). It&rsquo;s open to everyone with a
+        free account as a test run before the Chili Bowl. We&rsquo;re not affiliated with Corey or the Tulsa Shootout.{' '}
+        <ShootoutHelp />
       </p>
       {build ? <BuildBar sheetsHref={`/shootout/sheets?year=${year}`} exitHref={here} />
-        : <p className="buildcta"><Link href={`${here}&build=1`} className="btn">Build my sheets</Link> <span className="muted">Mark drivers out, short-list and lock your picks (premium).</span></p>}
+        : <p className="buildcta"><Link href={`${here}&build=1`} className="btn">Build my sheets</Link> <span className="muted">Mark drivers out, short-list and lock your picks (free account).</span></p>}
       <nav className="jump" aria-label="Sections">{POOL_SECTIONS.map(s => <a key={s.key} href={`#${s.key}`}>{s.name}</a>)}</nav>
 
       {POOL_SECTIONS.map(s => {
