@@ -376,3 +376,9 @@ button.link.danger, .danger { color: var(--bad); }
 .so-pool td.runs.up { color: var(--good); }
 .so-pool td.runs.down { color: var(--bad); }
 .so-pool td.runs.thin { font-weight: 400; opacity: .7; }
+
+/* Follow-through badges */
+.ftbadge { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 3px; font-family: var(--cond); font-size: 12px; font-weight: 600;
+  line-height: 16px; border: 1px solid var(--rule); color: var(--ink-2); cursor: help; vertical-align: middle; }
+.ftbadge.reliable { border-color: var(--good); color: var(--good); }
+.ftbadge.bailer { border-color: var(--bad); color: var(--bad); }

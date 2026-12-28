@@ -4,6 +4,7 @@ import { finishText } from '@/components/MainChip';
 import { ShootoutChip, tierRank } from '@/components/ShootoutChip';
 import { POOL_SECTIONS, runsLike, shootoutPool, shootoutPoolYears, shootoutRatings, shootoutRuns, shootoutYears, type PoolPick, type ShootoutRun } from '@/lib/shootout';
 import { divisionPoints } from '@/lib/shootoutPoints';
+import { followThrough } from '@/lib/shootoutReliability';
 import { ViewTabs } from './ViewTabs';
 import { SheetProvider } from '@/components/builder/SheetProvider';
 import { BuildBar, ElsewhereTags, GroupRow, PickRow } from '@/components/builder/Builder';
@@ -85,7 +86,7 @@ export async function PoolView({ years, q, build }: { years: number[]; q?: strin
         {now.length} picks. Each year shows the furthest main he reached in that division (A, then LCQ, then B: the Shootout runs
         B Mains → LCQ → A Main) with his finish, his start, his pool points and that year&rsquo;s pool group. Quadruple Picks score in
         all four divisions: WO Winged Outlaw, NWO Non-Wing Outlaw, WA Winged A-Class, SNW Stock Non-Wing.
-        Years without results on file are empty; this year&rsquo;s columns appear once its results are in. <strong>Runs like</strong> is the group he rates like in that section from every Shootout head-to-head (green: stronger than his group, red: weaker; ~ means little history).
+        Years without results on file are empty; this year&rsquo;s columns appear once its results are in. <strong>Reliable</strong> / <strong>Bailer</strong>: whether he still runs his main after missing the qualifiers (hover for his history; * means a scratch came right after a DNF). <strong>Runs like</strong> is the group he rates like in that section from every Shootout head-to-head (green: stronger than his group, red: weaker; ~ means little history).
       </p>
       {build ? <BuildBar sheetsHref={`/shootout/sheets?year=${year}`} exitHref={here} />
         : <p className="buildcta"><Link href={`${here}&build=1`} className="btn">Build my sheets</Link> <span className="muted">Mark drivers out, short-list and lock your picks (premium).</span></p>}
@@ -126,6 +127,12 @@ export async function PoolView({ years, q, build }: { years: number[]; q?: strin
                         <th scope="row" className="driver"><span className="clip">
                           <Link href={`/driver/${r.driver_id}?tab=shootout`}>{r.display_name}</Link>
                           {r.chili_bowl_driver ? <span className="rookie cb" title="Has Chili Bowl starts">CB</span> : null}
+                          {(() => {
+                            const ft = followThrough(runs.get(r.driver_id));
+                            if (!ft || (!ft.badge && !ft.afterDnf)) return null;
+                            return <span className={`ftbadge${ft.badge ? ` ${ft.badge}` : ''}`} title={ft.detail}>
+                              {ft.badge === 'reliable' ? 'Reliable' : ft.badge === 'bailer' ? 'Bailer' : ''}{ft.afterDnf ? '*' : ''}</span>;
+                          })()}
                           {build ? <ElsewhereTags driver={r.driver_id} /> : null}</span></th>
                         <td className="car"><span className="clip">{r.car_label ?? ''}</span></td>
                         {(() => {
