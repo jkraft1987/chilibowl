@@ -174,10 +174,13 @@ a driver is locked on, and "My sheets" lists every lock in entry-form order with
 "entries must differ in groups 1-3 and 4-6" check. Premium is granted by email on the Members page (/admin).
 
 Setup, once:
-1. SQL Editor: run `supabase/migrations/0016_pick_sheets.sql`, then make yourself an admin:
-   `insert into chilibowl.admins values ('you@example.com');` (lowercase).
-2. Authentication > Sign In / Providers: Email on, "Confirm email" off (Supabase's built-in mailer only sends a few emails an hour).
-   Authentication > URL Configuration: Site URL = the Vercel address.
+1. SQL Editor: run `supabase/migrations/0016_pick_sheets.sql`. After signing up on the site (step 5), make yourself an admin
+   (since 0021, admins are matched by account, so the account must exist first):
+   `insert into chilibowl.admins (email, user_id) select lower(email), id from auth.users where email = 'you@example.com';`
+2. Authentication > Sign In / Providers: Email on. "Confirm email" is best on, but it needs your own email sender (Authentication >
+   SMTP, e.g. Resend's free tier): Supabase's built-in mailer only sends two emails an hour. With it off, someone could sign up
+   as an address that hasn't registered yet; 0021 limits the damage (admins by account, shares only to existing accounts).
+   Authentication > URL Configuration: leave the Site URL on ShortTrack'N; add this site's exact addresses to Redirect URLs.
 3. Data API > Exposed tables: turn on `pick_sheets`, `pick_marks`, `member_access`, `admins`. Leave functions unexposed.
 4. Vercel > Settings > Environment Variables (and `.env.local`): `NEXT_PUBLIC_SUPABASE_URL` (same as SUPABASE_URL) and
    `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project Settings > API Keys: the publishable / anon key, not the service key). Redeploy.
@@ -217,6 +220,12 @@ an import, which keeps Supabase egress tiny. Member data (sheets, notes) is alwa
   `REVALIDATE_SECRET` in Vercel (then redeploy) and in your local `.env`, and add `SITE_URL=https://your-domain` to `.env`.
 - Every import script refreshes the site when it finishes (not with `--dry-run` or `--pg`).
 - Changed data by hand in the SQL Editor? Run `py scripts/refresh_site.py`.
+
+## Security hardening (0021)
+
+Run `supabase/migrations/0021_hardening.sql` once. Admins match by account id, sheets and notes can only be shared with an
+email that already has an account, "shared by" and note authors are stamped by the database, member data has size limits,
+and the board tables are readable only server-side (the Expose toggles for board tables no longer matter).
 
 ## Off-season switches
 
