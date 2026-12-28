@@ -379,6 +379,13 @@ button.link.danger, .danger { color: var(--bad); }
 
 /* Follow-through badges */
 .ftbadge { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 3px; font-family: var(--cond); font-size: 12px; font-weight: 600;
-  line-height: 16px; border: 1px solid var(--rule); color: var(--ink-2); cursor: help; vertical-align: middle; }
+  line-height: 16px; border: 1px solid var(--rule); color: var(--ink-2); background: transparent; cursor: pointer; vertical-align: middle; }
 .ftbadge.reliable { border-color: var(--good); color: var(--good); }
 .ftbadge.bailer { border-color: var(--bad); color: var(--bad); }
+
+.ftpop { position: fixed; z-index: 50; width: 290px; max-width: calc(100vw - 16px); background: var(--sheet); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.22); padding: 10px 12px; font-size: 13px;
+  font-family: var(--sans, inherit); font-weight: 400; text-align: left; white-space: normal; }
+.ftpop .fthead { margin: 0 0 6px; font-weight: 600; }
+.ftpop ul { margin: 0; padding-left: 16px; display: grid; gap: 2px; }
+.ftpop .ftnote { margin: 6px 0 0; color: var(--ink-2); font-size: 12px; }

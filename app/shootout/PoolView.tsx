@@ -5,6 +5,7 @@ import { ShootoutChip, tierRank } from '@/components/ShootoutChip';
 import { POOL_SECTIONS, runsLike, shootoutPool, shootoutPoolYears, shootoutRatings, shootoutRuns, shootoutYears, type PoolPick, type ShootoutRun } from '@/lib/shootout';
 import { divisionPoints } from '@/lib/shootoutPoints';
 import { followThrough } from '@/lib/shootoutReliability';
+import { FtBadge } from '@/components/FtBadge';
 import { ViewTabs } from './ViewTabs';
 import { SheetProvider } from '@/components/builder/SheetProvider';
 import { BuildBar, ElsewhereTags, GroupRow, PickRow } from '@/components/builder/Builder';
@@ -86,7 +87,7 @@ export async function PoolView({ years, q, build }: { years: number[]; q?: strin
         {now.length} picks. Each year shows the furthest main he reached in that division (A, then LCQ, then B: the Shootout runs
         B Mains → LCQ → A Main) with his finish, his start, his pool points and that year&rsquo;s pool group. Quadruple Picks score in
         all four divisions: WO Winged Outlaw, NWO Non-Wing Outlaw, WA Winged A-Class, SNW Stock Non-Wing.
-        Years without results on file are empty; this year&rsquo;s columns appear once its results are in. <strong>Reliable</strong> / <strong>Bailer</strong>: whether he still runs his main after missing the qualifiers (hover for his history; * means a scratch came right after a DNF). <strong>Runs like</strong> is the group he rates like in that section from every Shootout head-to-head (green: stronger than his group, red: weaker; ~ means little history).
+        Years without results on file are empty; this year&rsquo;s columns appear once its results are in. <strong>Reliable</strong> / <strong>Bailer</strong>: whether he still runs his main after missing the qualifiers (tap the badge for his history; * means a scratch came right after a DNF). <strong>Runs like</strong> is the group he rates like in that section from every Shootout head-to-head (green: stronger than his group, red: weaker; ~ means little history).
       </p>
       {build ? <BuildBar sheetsHref={`/shootout/sheets?year=${year}`} exitHref={here} />
         : <p className="buildcta"><Link href={`${here}&build=1`} className="btn">Build my sheets</Link> <span className="muted">Mark drivers out, short-list and lock your picks (premium).</span></p>}
@@ -130,8 +131,7 @@ export async function PoolView({ years, q, build }: { years: number[]; q?: strin
                           {(() => {
                             const ft = followThrough(runs.get(r.driver_id));
                             if (!ft || (!ft.badge && !ft.afterDnf)) return null;
-                            return <span className={`ftbadge${ft.badge ? ` ${ft.badge}` : ''}`} title={ft.detail}>
-                              {ft.badge === 'reliable' ? 'Reliable' : ft.badge === 'bailer' ? 'Bailer' : ''}{ft.afterDnf ? '*' : ''}</span>;
+                            return <FtBadge badge={ft.badge} afterDnf={ft.afterDnf} detail={ft.detail} />;
                           })()}
                           {build ? <ElsewhereTags driver={r.driver_id} /> : null}</span></th>
                         <td className="car"><span className="clip">{r.car_label ?? ''}</span></td>
