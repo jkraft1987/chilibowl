@@ -22,7 +22,7 @@ type Ctx = {
   sharingReady: boolean;                                               // false until the sharing migration (0017) has run
   markOf: (section: string, driver: string) => Mark | null;
   lockedIn: (section: string, group: string) => string | null;        // driver locked in that group on the active sheet
-  elsewhere: (driver: string) => Sheet[];                              // other sheets that have him locked (any section)
+  elsewhere: (section: string, driver: string) => Sheet[];             // other sheets that have him locked in this section
   setMark: (section: string, group: string, driver: string, mark: Mark | null) => Promise<void>;
   createSheet: (name: string, tag: string) => Promise<void>;
   renameSheet: (id: string, name: string, tag: string) => Promise<void>;
@@ -111,7 +111,7 @@ export function SheetProvider({ pool, year, children }: { pool: 'shootout' | 'ch
         mine.set(key(m.section, m.driver_id), m);
         if (m.mark === 'lock') locks.set(`${m.section}|${m.group_key}`, m.driver_id);
       } else if (m.mark === 'lock') {
-        const s = other.get(m.driver_id) ?? new Set(); s.add(m.sheet_id); other.set(m.driver_id, s);
+        const k = key(m.section, m.driver_id), s = other.get(k) ?? new Set(); s.add(m.sheet_id); other.set(k, s);
       }
     }
     return { mine, locks, other };
@@ -201,7 +201,7 @@ export function SheetProvider({ pool, year, children }: { pool: 'shootout' | 'ch
     canChange, sharesOf: sheet => shares.filter(x => x.sheet_id === sheet), share, unshare, leave, sharingReady,
     markOf: (section, driver) => index.mine.get(key(section, driver))?.mark ?? null,
     lockedIn: (section, group) => index.locks.get(`${section}|${group}`) ?? null,
-    elsewhere: driver => sheets.filter(s => index.other.get(driver)?.has(s.id)),
+    elsewhere: (section, driver) => sheets.filter(s => index.other.get(key(section, driver))?.has(s.id)),
     setMark, createSheet, renameSheet, deleteSheet, hideOut, setHideOut, error, allMarks: marks,
   };
   return <SheetCtx.Provider value={value}>{children}</SheetCtx.Provider>;

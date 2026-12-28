@@ -48,9 +48,10 @@ function MarkCell({ section, group, driver, name }: { section: string; group: st
 }
 
 /** Tags for the other sheets a driver is locked on, shown after his name (build mode only). */
-export function ElsewhereTags({ driver }: { driver: string }) {
+/** Other sheets that lock this driver in this same section (a driver can sit in several Shootout sections). */
+export function ElsewhereTags({ section, driver }: { section: string; driver: string }) {
   const s = useContext(SheetCtx);
-  const others = s?.active ? s.elsewhere(driver) : [];
+  const others = s?.active ? s.elsewhere(section, driver) : [];
   if (!others.length) return null;
   return <span className="elsewhere" title={`Locked on ${others.map(o => o.name).join(', ')}`}>{others.map(o => <SheetTag key={o.id} s={o} />)}</span>;
 }

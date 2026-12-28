@@ -134,7 +134,7 @@ export async function PoolView({ years, q, build }: { years: number[]; q?: strin
                             if (!ft || (!ft.badge && !ft.afterDnf)) return null;
                             return <FtBadge badge={ft.badge} afterDnf={ft.afterDnf} detail={ft.detail} />;
                           })()}
-                          {build ? <ElsewhereTags driver={r.driver_id} /> : null}</span></th>
+                          {build ? <ElsewhereTags section={s.key} driver={r.driver_id} /> : null}</span></th>
                         <td className="car"><span className="clip">{r.car_label ?? ''}</span></td>
                         {(() => {
                           const x = rateFor(r.driver_id, s.divisions); const g = rl.get(r.driver_id);
