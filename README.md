@@ -208,6 +208,16 @@ drivers were ordered by rating), and the driver's Shootout tab shows his rating 
 Backtest (heats and qualifiers, predicting each year from the ones before it): starting spot alone calls about 69% of
 head-to-heads; with the ratings about 73-74%, and log loss drops from about 0.60 to 0.52.
 
+## Caching and refreshing the site
+
+Board data (results, pool groups, ratings, driver pages) is cached on Vercel and only re-read from Supabase after
+an import, which keeps Supabase egress tiny. Member data (sheets, notes) is always live.
+
+- One-time setup: make a secret with `py -c "import secrets; print(secrets.token_urlsafe(32))"`, add it as
+  `REVALIDATE_SECRET` in Vercel (then redeploy) and in your local `.env`, and add `SITE_URL=https://your-domain` to `.env`.
+- Every import script refreshes the site when it finishes (not with `--dry-run` or `--pg`).
+- Changed data by hand in the SQL Editor? Run `py scripts/refresh_site.py`.
+
 ## Off-season switches
 
 - **Hide the Chili Bowl pool board:** Vercel > Settings > Environment Variables: `HIDE_CHILI_BOWL_BOARD` = `1`, redeploy. The home

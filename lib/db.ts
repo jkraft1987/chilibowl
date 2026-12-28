@@ -6,9 +6,22 @@ const url = process.env.SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_KEY;
 if (!url || !key) throw new Error('Add SUPABASE_URL and SUPABASE_SERVICE_KEY to .env.local');
 
+/** Tag on every cached board read. The import scripts call /api/revalidate when they finish, which drops it. */
+export const BOARD_TAG = 'board';
+
+// Board data only changes when an import runs, so reads are cached on Vercel until the next import says otherwise.
+// This keeps Supabase egress to one rebuild per import, however many people visit. (Member data never goes
+// through this client: sheets and notes use the browser client under each member's own login.)
+const cachedFetch: typeof fetch = (input, init) => {
+  const method = (init?.method ?? 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD') return fetch(input, init);
+  return fetch(input, { ...init, cache: 'force-cache', next: { tags: [BOARD_TAG] } });
+};
+
 export const db = createClient(url, key, {
   db: { schema: 'chilibowl' },
   auth: { persistSession: false, autoRefreshToken: false },
+  global: { fetch: cachedFetch },
 });
 
 /** Supabase returns at most 1,000 rows per request; this pages through everything. */

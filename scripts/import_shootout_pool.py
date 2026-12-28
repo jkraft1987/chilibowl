@@ -145,3 +145,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+    if not any(x in sys.argv for x in ('--dry-run', '--pg', '--backtest')):
+        from refresh_site import refresh_site; refresh_site()
