@@ -1,8 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 /** Reliable / Bailer badge that opens a small popout with the history on tap or click (hover tooltips don't work on phones).
- *  The popout is fixed-positioned so the clipped driver cell doesn't cut it off. */
+ *  The popout is rendered at the top of the page (a portal) so the pinned driver column's rows can't paint over it. */
 export function FtBadge({ badge, afterDnf, detail }: { badge: 'reliable' | 'bailer' | null; afterDnf: boolean; detail: string }) {
   const [at, setAt] = useState<{ left: number; top: number } | null>(null);
   const btn = useRef<HTMLButtonElement>(null), pop = useRef<HTMLDivElement>(null);
@@ -30,12 +31,12 @@ export function FtBadge({ badge, afterDnf, detail }: { badge: 'reliable' | 'bail
         aria-label={`${badge === 'reliable' ? 'Reliable' : badge === 'bailer' ? 'Bailer' : 'Scratched after a DNF'}: show history`}>
         {badge === 'reliable' ? 'Reliable' : badge === 'bailer' ? 'Bailer' : ''}{afterDnf ? '*' : ''}
       </button>
-      {at ? (
+      {at ? createPortal(
         <div ref={pop} className="ftpop" role="dialog" style={{ left: at.left, top: at.top }}>
           <p className="fthead">{head}</p>
           <ul>{rest.filter(l => !l.startsWith('*')).map(l => <li key={l}>{l}</li>)}</ul>
           {rest.filter(l => l.startsWith('*')).map(l => <p key={l} className="ftnote">{l}</p>)}
-        </div>
+        </div>, document.body
       ) : null}
     </>
   );
