@@ -8,6 +8,7 @@ import '@fontsource/barlow-semi-condensed/600.css';
 import './globals.css';
 import { SiteNav } from '@/components/SiteNav';
 import { Account } from '@/components/Account';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: 'Chili Bowl Cheat Sheet',
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Account />
         </header>
         <main>{children}</main>
+        <Analytics />
       </body>
     </html>
   );
