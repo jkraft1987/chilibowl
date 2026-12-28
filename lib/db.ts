@@ -34,3 +34,10 @@ export async function fetchAll<T>(build: (from: number, to: number) => PromiseLi
     if (!data || data.length < 1000) return out;
   }
 }
+
+/** Same service client without the board cache, for data that changes mid-night (live lineups). */
+export const liveDb = createClient(url, key, {
+  db: { schema: 'chilibowl' },
+  auth: { persistSession: false, autoRefreshToken: false },
+  global: { fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }) },
+});

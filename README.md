@@ -227,6 +227,12 @@ Run `supabase/migrations/0021_hardening.sql` once. Admins match by account id, s
 email that already has an account, "shared by" and note authors are stamped by the database, member data has size limits,
 and the board tables are readable only server-side (the Expose toggles for board tables no longer matter).
 
+## Shootout tracker (0022)
+
+Run `supabase/migrations/0022_shootout_lineups.sql` once. Then on /admin, paste a division's lineups for a night (one
+division at a time; a race pasted again replaces the old one). /shootout/tracker shows every race with each member's sheet
+tags next to the drivers they locked in that division (Q = a Quad lock), and refreshes itself every minute.
+
 ## Off-season switches
 
 - **Hide the Chili Bowl pool board:** Vercel > Settings > Environment Variables: `HIDE_CHILI_BOWL_BOARD` = `1`, redeploy. The home

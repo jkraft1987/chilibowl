@@ -1,10 +1,13 @@
 import Link from 'next/link';
 
-export function ViewTabs({ on }: { on: 'pool' | 'results' }) {
+export function ViewTabs({ on }: { on: 'pool' | 'results' | 'tracker' }) {
+  const tab = (key: typeof on, href: string, label: string) =>
+    <Link href={href} className={on === key ? 'on' : undefined} aria-current={on === key ? 'page' : undefined}>{label}</Link>;
   return (
     <nav className="views" aria-label="View">
-      <Link href="/shootout" className={on === 'pool' ? 'on' : undefined} aria-current={on === 'pool' ? 'page' : undefined}>Pool groups</Link>
-      <Link href="/shootout?view=results" className={on === 'results' ? 'on' : undefined} aria-current={on === 'results' ? 'page' : undefined}>Results</Link>
+      {tab('pool', '/shootout', 'Pool groups')}
+      {tab('tracker', '/shootout/tracker', 'Tracker')}
+      {tab('results', '/shootout?view=results', 'Results')}
     </nav>
   );
 }

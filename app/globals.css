@@ -414,3 +414,24 @@ button.link.danger, .danger { color: var(--bad); }
 .swatch.c-teal { background: var(--tag-teal); } .swatch.c-pink { background: var(--tag-pink); } .swatch.c-olive { background: var(--tag-olive); }
 .swatch.on { border-color: var(--ink); box-shadow: 0 0 0 2px var(--sheet) inset; }
 .swatch.taken::after { content: ''; position: absolute; right: -2px; bottom: -2px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-2); border: 1px solid var(--sheet); }
+/* Shootout tracker */
+.trackerbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 12px; }
+.views button { font-family: var(--cond); font-weight: 600; font-size: 16px; padding: 3px 14px; border-radius: 4px; color: var(--ink-2); background: none; border: 0; cursor: pointer; }
+.views button:hover { color: var(--ink); }
+.views button.on { background: var(--sheet); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.lineupform { display: grid; gap: 8px; max-width: 720px; margin: 8px 0 24px; }
+.lineupform .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.lineupform textarea { width: 100%; min-height: 220px; font-family: ui-monospace, monospace; font-size: 13px; }
+.trackerdiv { font-family: var(--cond); font-size: 20px; margin: 0; }
+.racegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.racecard { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px 6px; }
+.racecard h3 { margin: 0 0 4px; font-family: var(--cond); font-size: 17px; }
+.racecard ol { list-style: none; margin: 0; padding: 0; }
+.racecard li { display: grid; grid-template-columns: 22px 42px 1fr auto; align-items: center; gap: 6px; padding: 3px 4px; border-radius: 4px; font-size: 14px; }
+.racecard li .pos { color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+.racecard li .car { font-family: var(--cond); font-weight: 700; color: var(--ink-2); }
+.racecard li .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.racecard li.mine { background: var(--lock-bg, rgba(46, 160, 67, .14)); font-weight: 600; }
+.racecard li .tags { display: inline-flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
+.qtag { display: inline-flex; align-items: center; font-family: var(--cond); font-weight: 700; font-size: 11px; color: var(--ink-2); }
+.qtag .sheettag { margin-right: 1px; }
