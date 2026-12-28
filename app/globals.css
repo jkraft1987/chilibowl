@@ -281,6 +281,7 @@ button.link.danger, .danger { color: var(--bad); }
 .authform label { display: grid; gap: 4px; font-size: 14px; color: var(--ink-2); }
 .authform input { font: inherit; font-size: 16px; padding: 7px 9px; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); color: var(--ink); }
 .err { color: var(--bad); }
+.okmsg { color: var(--good); font-weight: 600; }
 .hint { color: var(--ink-2); font-size: 14px; }
 
 /* Sheet builder */
