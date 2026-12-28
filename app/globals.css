@@ -369,3 +369,10 @@ button.link.danger, .danger { color: var(--bad); }
 .noteformbtns { display: flex; align-items: center; gap: 12px; }
 .btn.small { font-size: 14px; padding: 4px 10px; }
 .addnote { font-size: 14px; }
+
+/* Shootout ratings */
+.so-pool .runs { width: 64px; min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; border-left: 2px solid var(--rule); }
+.so-pool th.runs { font-weight: 500; font-size: 13px; line-height: 1.1; }
+.so-pool td.runs.up { color: var(--good); }
+.so-pool td.runs.down { color: var(--bad); }
+.so-pool td.runs.thin { font-weight: 400; opacity: .7; }

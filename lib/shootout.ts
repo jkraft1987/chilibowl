@@ -109,3 +109,44 @@ export async function shootoutRuns(ids: string[], from: number, to: number) {
   }
   return out;
 }
+
+/* ---------- Ratings (scripts/shootout_ratings.py) ---------- */
+
+export type ShootoutRating = { driver_id: string; division_key: string; rating: number; overall: number; evidence: number;
+  through_year: number; div_rank: number | null; div_rated: number };
+
+/** Ratings for these drivers, as driver -> division -> rating. Empty until 0019 is run and the ratings are loaded. */
+export async function shootoutRatings(ids: string[]) {
+  const out = new Map<string, Map<string, ShootoutRating>>();
+  for (let i = 0; i < ids.length; i += 150) {
+    const rows = await safe(() => fetchAll<ShootoutRating>((a, b) => db.from('shootout_rating_ranks').select('*')
+      .in('driver_id', ids.slice(i, i + 150)).range(a, b)));
+    for (const r of rows) {
+      const m = out.get(r.driver_id) ?? new Map(); out.set(r.driver_id, m);
+      m.set(r.division_key, { ...r, rating: Number(r.rating), overall: Number(r.overall), evidence: Number(r.evidence) });
+    }
+  }
+  return out;
+}
+
+/** "Runs like group N" by rank: the section's rated drivers are ordered by rating and split into the pool's groups by their
+ *  sizes, so a driver who rates 3rd of 51 in a section with groups of about 8 runs like a group 1. (Shootout groups sit too
+ *  close together in rating for a straight scale.) Returns driver -> fractional group, e.g. 2.4. */
+export function runsLike(rated: { driver: string; group: number; L: number }[]) {
+  const out = new Map<string, number>();
+  if (rated.length < 2) return out;
+  const sizes = new Map<number, number>();
+  for (const r of rated) sizes.set(r.group, (sizes.get(r.group) ?? 0) + 1);
+  const groups = [...sizes.keys()].sort((a, b) => a - b);
+  const sorted = [...rated].sort((a, b) => b.L - a.L);
+  sorted.forEach((r, k) => {
+    let pos = k + 0.5;                               // place in the order, in drivers
+    for (const g of groups) {
+      const n = sizes.get(g)!;
+      if (pos <= n) { out.set(r.driver, g - 0.5 + pos / n); return; }
+      pos -= n;
+    }
+    out.set(r.driver, groups[groups.length - 1] + 0.5);
+  });
+  return out;
+}

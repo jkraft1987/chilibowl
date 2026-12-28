@@ -194,6 +194,20 @@ Remove with `drop table chilibowl.race_notes, chilibowl.note_shares cascade;`.
 
 Re-running 0014 or 0015 re-locks every function, including the builder's; run 0016, 0017 and 0018 again after them.
 
+### Shootout ratings
+
+`scripts/shootout_ratings.py` rates every Shootout driver per division from every head-to-head (heats and qualifiers count
+most, recent years more; Junior Sprints left out). Each driver has an overall level plus a division adjustment that only
+grows with real evidence there. The pool board shows **Runs like** per section (the group he'd be in if each section's
+drivers were ordered by rating), and the driver's Shootout tab shows his rating and rank per division.
+
+1. SQL Editor: run `supabase/migrations/0019_shootout_ratings.sql`; expose `shootout_ratings` and `shootout_rating_ranks`.
+2. `py -m pip install scipy` (once), then `py scripts/shootout_ratings.py` after every Shootout results import.
+   `--backtest` shows how well ratings from earlier years predicted each later Shootout.
+
+Backtest (heats and qualifiers, predicting each year from the ones before it): starting spot alone calls about 69% of
+head-to-heads; with the ratings about 73-74%, and log loss drops from about 0.60 to 0.52.
+
 ## Fixing names
 
 `scripts/driver_merges.csv` maps a spelling to the name a driver should go by. Add a line, rerun both

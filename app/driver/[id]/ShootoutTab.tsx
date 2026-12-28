@@ -1,7 +1,8 @@
 import { Scroller } from '@/components/Scroller';
 import { finishText } from '@/components/MainChip';
 import { ShootoutChip, tierRank } from '@/components/ShootoutChip';
-import { divisionOrder, type ShootoutRun } from '@/lib/shootout';
+import { DIVISIONS, type ShootoutRating, type ShootoutRun } from '@/lib/shootout';
+import { divisionOrder } from '@/lib/shootout';
 
 const tier = (r: ShootoutRun) => (r.race_type === 'lcq' ? 'LCQ' : r.main_letter);
 
@@ -33,7 +34,7 @@ function Run({ r }: { r?: ShootoutRun }) {
   return <span className="run">{r.start_pos ?? '–'}<span className="arrow">→</span>{finishText(r.finish_pos, r.status)}</span>;
 }
 
-export function ShootoutTab({ runs, hometown }: { runs: ShootoutRun[]; hometown: string | null }) {
+export function ShootoutTab({ runs, hometown, ratings = [] }: { runs: ShootoutRun[]; hometown: string | null; ratings?: ShootoutRating[] }) {
   const ls = lines(runs);
   const years = [...new Set(ls.map(l => l.year))];
   const aMains = ls.filter(l => l.main && tier(l.main) === 'A');
@@ -48,6 +49,27 @@ export function ShootoutTab({ runs, hometown }: { runs: ShootoutRun[]; hometown:
         {runs.length ? `, ${aMains.length ? `made ${aMains.length} A Main${aMains.length === 1 ? '' : 's'}` : 'no A Mains yet'}${wins.length ? ` and won ${wins.length}` : ''}.` : '.'}
         {youthOnly ? ' Youth class only so far.' : ''}
       </p>
+
+      {ratings.some(r => r.evidence > 0) ? (
+        <section className="sec">
+          <h2>Ratings by division</h2>
+          <p className="lede">From every Shootout head-to-head (recent years count more). 0 is an average Shootout driver; +1 beats an
+            average driver about 73% of the time from the same starting spot. Divisions with little history lean on his overall level.</p>
+          <table className="sheet compact">
+            <thead><tr><th>Division</th><th className="num">Rating</th><th className="num">Rank</th><th>History there</th></tr></thead>
+            <tbody>
+              {[...ratings].filter(r => r.evidence > 0).sort((a, b) => b.rating - a.rating).map(r => (
+                <tr key={r.division_key}>
+                  <td>{DIVISIONS.find(d => d.key === r.division_key)?.name ?? r.division_key}</td>
+                  <td className="num">{r.rating >= 0 ? '+' : ''}{r.rating.toFixed(2)}</td>
+                  <td className="num">{r.div_rank ? `${r.div_rank} of ${r.div_rated}` : '–'}</td>
+                  <td className={r.evidence < 1.5 ? 'muted' : undefined}>{r.evidence < 1.5 ? 'Thin' : r.evidence < 4 ? 'Some' : 'Plenty'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ) : null}
 
       <section className="sec">
         <h2>Year by year</h2>

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { driver, driverHistory, teamsForDriver, NIGHT_NAME, NIGHT_SHORT, type RaceRow } from '@/lib/data';
 import { MainChip, finishText } from '@/components/MainChip';
 import { shortTeam } from '@/lib/teamName';
-import { shootoutHistory } from '@/lib/shootout';
+import { shootoutHistory, shootoutRatings } from '@/lib/shootout';
 import { ShootoutTab } from './ShootoutTab';
 import { DriverNotes } from '@/components/notes/DriverNotes';
 
@@ -29,7 +29,7 @@ export default async function DriverPage({ params, searchParams }: { params: Pro
   const { tab: t } = await searchParams;
   const d = await driver(id);
   if (!d) notFound();
-  const [{ years, races, entries }, so] = await Promise.all([driverHistory(id), shootoutHistory(id)]);
+  const [{ years, races, entries }, so, soRatings] = await Promise.all([driverHistory(id), shootoutHistory(id), shootoutRatings([id])]);
   const hasCB = years.length > 0 || races.length > 0;
   const tab = !hasCB ? 'shootout' : t === 'shootout' && so.length ? 'shootout' : 'cb';
   const entryOf = new Map(entries.map(e => [e.year, e]));
@@ -50,7 +50,7 @@ export default async function DriverPage({ params, searchParams }: { params: Pro
           <Link href={`/driver/${id}?tab=shootout`} className={tab === 'shootout' ? 'on' : undefined} aria-current={tab === 'shootout' ? 'page' : undefined}>Shootout</Link>
         </nav>
       ) : null}
-      {tab === 'shootout' ? <ShootoutTab runs={so} hometown={d.hometown} /> : <>
+      {tab === 'shootout' ? <ShootoutTab runs={so} hometown={d.hometown} ratings={[...(soRatings.get(id)?.values() ?? [])]} /> : <>
       <p className="lede">
         {d.hometown ? `${d.hometown}. ` : ''}
         {raced.length ? `Raced ${raced.length} of the years on file` : 'No Chili Bowl results on file yet'}
