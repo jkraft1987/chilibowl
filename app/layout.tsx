@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="masthead">
           <Link href="/" className="wordmark">Chili Bowl Cheat Sheet</Link>
-          <SiteNav />
+          <SiteNav chiliBowl={process.env.HIDE_CHILI_BOWL_BOARD !== '1'} />
           <Account />
         </header>
         <main>{children}</main>

@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { Scroller } from '@/components/Scroller';
 import {
@@ -146,6 +147,9 @@ const LEDE: Record<View, string> = {
 };
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ year?: string; view?: string }> }) {
+  // Off-season switch: with HIDE_CHILI_BOWL_BOARD=1 in Vercel, the Chili Bowl pool board is hidden and the home page is the
+  // Shootout. Driver pages (and their Chili Bowl history) stay up. Remove the setting and redeploy to bring the board back.
+  if (process.env.HIDE_CHILI_BOWL_BOARD === '1') redirect('/shootout');
   const years = await poolYears();
   const { year: q, view: v } = await searchParams;
   const year = years.includes(Number(q)) ? Number(q) : years[0];

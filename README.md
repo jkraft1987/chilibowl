@@ -208,6 +208,13 @@ drivers were ordered by rating), and the driver's Shootout tab shows his rating 
 Backtest (heats and qualifiers, predicting each year from the ones before it): starting spot alone calls about 69% of
 head-to-heads; with the ratings about 73-74%, and log loss drops from about 0.60 to 0.52.
 
+## Off-season switches
+
+- **Hide the Chili Bowl pool board:** Vercel > Settings > Environment Variables: `HIDE_CHILI_BOWL_BOARD` = `1`, redeploy. The home
+  page becomes the Shootout and the Chili Bowl link leaves the menu; driver pages keep their Chili Bowl history. Delete it to undo.
+- **Make premium free for anyone signed in:** run `supabase/migrations/0020_premium_for_all.sql` once, then
+  `update chilibowl.site_settings set value = 'true' where key = 'premium_for_all';` (`'false'` to switch back).
+
 ## Fixing names
 
 `scripts/driver_merges.csv` maps a spelling to the name a driver should go by. Add a line, rerun both
