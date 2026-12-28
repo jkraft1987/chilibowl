@@ -24,8 +24,9 @@ type Ctx = {
   lockedIn: (section: string, group: string) => string | null;        // driver locked in that group on the active sheet
   elsewhere: (section: string, driver: string) => Sheet[];             // other sheets that have him locked in this section
   setMark: (section: string, group: string, driver: string, mark: Mark | null) => Promise<void>;
-  createSheet: (name: string, tag: string) => Promise<void>;
-  renameSheet: (id: string, name: string, tag: string) => Promise<void>;
+  createSheet: (name: string, tag: string, color: string) => Promise<void>;
+  renameSheet: (id: string, name: string, tag: string, color: string) => Promise<void>;
+  freeColor: () => string;                                               // a color no visible sheet (yours or shared) uses yet
   deleteSheet: (id: string) => Promise<void>;
   hideOut: boolean; setHideOut: (v: boolean) => void;
   error: string | null;
@@ -147,21 +148,21 @@ export function SheetProvider({ pool, year, children }: { pool: 'shootout' | 'ch
     }
   };
 
-  const createSheet = async (name: string, tag: string) => {
+  const freeColor = () => COLORS.find(c => !sheets.some(x => x.color === c)) ?? COLORS[sheets.length % COLORS.length];
+  const createSheet = async (name: string, tag: string, color: string) => {
     if (!db) return;
     const n = sheets.filter(x => x.owned).length;
-    const color = COLORS[n % COLORS.length];
     const { data, error: e } = await db.from('pick_sheets').insert({ pool, year, name, tag, color, sort: n })
       .select('id,name,tag,color,sort').single();
     if (e) { setError(e.message); return; }
     const made = { ...(data as Sheet), owned: true, canEdit: true };
     setSheets([...sheets.filter(x => x.owned), made, ...sheets.filter(x => !x.owned)]); setActive(made.id);
   };
-  const renameSheet = async (id: string, name: string, tag: string) => {
+  const renameSheet = async (id: string, name: string, tag: string, color: string) => {
     if (!db) return;
-    const { error: e } = await db.from('pick_sheets').update({ name, tag }).eq('id', id);
+    const { error: e } = await db.from('pick_sheets').update({ name, tag, color }).eq('id', id);
     if (e) { setError(e.message); return; }
-    setSheets(sheets.map(s => (s.id === id ? { ...s, name, tag } : s)));
+    setSheets(sheets.map(s => (s.id === id ? { ...s, name, tag, color } : s)));
   };
   const deleteSheet = async (id: string) => {
     if (!db) return;
@@ -202,7 +203,7 @@ export function SheetProvider({ pool, year, children }: { pool: 'shootout' | 'ch
     markOf: (section, driver) => index.mine.get(key(section, driver))?.mark ?? null,
     lockedIn: (section, group) => index.locks.get(`${section}|${group}`) ?? null,
     elsewhere: (section, driver) => sheets.filter(s => index.other.get(key(section, driver))?.has(s.id)),
-    setMark, createSheet, renameSheet, deleteSheet, hideOut, setHideOut, error, allMarks: marks,
+    setMark, createSheet, renameSheet, freeColor, deleteSheet, hideOut, setHideOut, error, allMarks: marks,
   };
   return <SheetCtx.Provider value={value}>{children}</SheetCtx.Provider>;
 }

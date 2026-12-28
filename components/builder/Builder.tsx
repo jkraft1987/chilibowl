@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useContext, useEffect, useRef, useState } from 'react';
-import { SheetCtx, useSheets, type Mark, type Sheet } from './SheetProvider';
+import { COLORS, SheetCtx, useSheets, type Mark, type Sheet } from './SheetProvider';
 
 const ICON: Record<Mark, string> = { out: '✕', short: '?', lock: '🔒' };
 const LABEL: Record<Mark, string> = { out: 'Out', short: 'Short list', lock: 'Lock' };
@@ -86,7 +86,7 @@ export function GroupRow({ build, section, group, title, cols, names }:
 export function BuildBar({ sheetsHref, exitHref }: { sheetsHref: string; exitHref: string }) {
   const s = useSheets();
   const [editing, setEditing] = useState<'new' | 'rename' | null>(null);
-  const [name, setName] = useState(''); const [tag, setTag] = useState('');
+  const [name, setName] = useState(''); const [tag, setTag] = useState(''); const [color, setColor] = useState('blue');
   const [sharing, setSharing] = useState(false);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -108,12 +108,13 @@ export function BuildBar({ sheetsHref, exitHref }: { sheetsHref: string; exitHre
     setEditing(mode);
     setName(mode === 'rename' ? s.active?.name ?? '' : `Sheet ${s.sheets.length + 1}`);
     setTag(mode === 'rename' ? s.active?.tag ?? '' : String(s.sheets.length + 1));
+    setColor(mode === 'rename' ? s.active?.color ?? 'blue' : s.freeColor());
   };
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const n = name.trim().slice(0, 40), t = tag.trim().slice(0, 4) || n.slice(0, 2).toUpperCase();
     if (!n) return;
-    if (editing === 'new') await s.createSheet(n, t); else if (s.active) await s.renameSheet(s.active.id, n, t);
+    if (editing === 'new') await s.createSheet(n, t, color); else if (s.active) await s.renameSheet(s.active.id, n, t, color);
     setEditing(null);
   };
   return (
@@ -131,6 +132,14 @@ export function BuildBar({ sheetsHref, exitHref }: { sheetsHref: string; exitHre
         <form className="sheetform" onSubmit={submit}>
           <label>Name <input value={name} onChange={e => setName(e.target.value)} maxLength={40} autoFocus /></label>
           <label>Tag <input value={tag} onChange={e => setTag(e.target.value)} maxLength={4} size={4} /></label>
+          <span className="swatches" role="radiogroup" aria-label="Tag color">
+            {COLORS.map(c => {
+              const taken = s.sheets.filter(x => x.color === c && !(editing === 'rename' && x.id === s.active?.id));
+              return <button key={c} type="button" role="radio" aria-checked={color === c} aria-label={c}
+                title={taken.length ? `${c} (also ${taken.map(x => x.name).join(', ')})` : c}
+                className={`swatch c-${c}${color === c ? ' on' : ''}${taken.length ? ' taken' : ''}`} onClick={() => setColor(c)} />;
+            })}
+          </span>
           <button type="submit">{editing === 'new' ? 'Create' : 'Save'}</button>
           <button type="button" className="muted" onClick={() => setEditing(null)}>Cancel</button>
         </form>
@@ -140,7 +149,7 @@ export function BuildBar({ sheetsHref, exitHref }: { sheetsHref: string; exitHre
           {s.active.owned ? <>
             {s.sharingReady ? <button type="button" className="link" onClick={() => setSharing(v => !v)}>
               Share{s.sharesOf(s.active.id).length ? ` (${s.sharesOf(s.active.id).length})` : ''}</button> : null}
-            <button type="button" className="link" onClick={() => start('rename')}>Rename</button>
+            <button type="button" className="link" onClick={() => start('rename')}>Edit name &amp; color</button>
             <button type="button" className="link danger" onClick={() => { if (confirm(`Delete “${s.active!.name}” and all its marks?`)) s.deleteSheet(s.active!.id); }}>Delete</button>
           </> : <>
             <span className="muted">Shared by {s.active.sharedBy} · {s.active.canEdit ? 'you can edit' : 'view only'}</span>
