@@ -16,7 +16,7 @@ export default function Login() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); if (!db) return;
     setBusy(true); setMsg(null);
-    const r = mode === 'in' ? await db.auth.signInWithPassword({ email, password }) : await db.auth.signUp({ email, password });
+    const r = mode === 'in' ? await db.auth.signInWithPassword({ email, password }) : await db.auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}/login` } });
     setBusy(false);
     if (r.error) { setMsg(r.error.message); return; }
     if (!r.data.session) { setMsg('Account created. Check your email to confirm it, then sign in.'); setMode('in'); return; }
