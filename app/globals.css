@@ -444,3 +444,13 @@ button.link.danger, .danger { color: var(--bad); }
 .racecard li .runs { display: block; font-size: 11.5px; color: var(--ink-2); font-weight: 400; white-space: normal; }
 .racecard li .mini { margin-right: 6px; white-space: nowrap; }
 .racecard li .ptsv { text-align: right; font-family: var(--cond); font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+.livetable td.div { font-family: var(--cond); font-weight: 700; }
+.divfilter button { padding: 3px 10px; }
+.pooltable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pooltable th { font-size: 11.5px; color: var(--ink-2); font-weight: 600; text-align: left; padding: 2px 4px; }
+.pooltable td { padding: 3px 4px; vertical-align: top; border-top: 1px solid var(--rule); }
+.pooltable .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pooltable tr.mine td { background: var(--lock-bg); }
+.pooltable td.who .tags { margin-left: 4px; }
+.pooltable td.who .runs { display: block; font-size: 11.5px; color: var(--ink-2); }
+.pooltable .ptsv { font-family: var(--cond); font-weight: 700; font-size: 15px; }

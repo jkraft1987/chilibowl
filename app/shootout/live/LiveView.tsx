@@ -35,6 +35,7 @@ export function LiveView({ picks, runs, sections }: { picks: LivePick[]; runs: L
   const [picked, setView] = useState<'team' | 'pool' | null>(null);
   const view = picked ?? (s?.ready && !s.user ? 'pool' : 'team');   // signed-out visitors land on the pool board
   const [sheetId, setSheetId] = useState<string | null>(null);
+  const [divFilter, setDivFilter] = useState<string>('all');
   const sheets = useMemo(() => s?.sheets ?? [], [s?.sheets]);
   const sheet = sheets.find(x => x.id === sheetId) ?? sheets[0] ?? null;
 
@@ -63,35 +64,41 @@ export function LiveView({ picks, runs, sections }: { picks: LivePick[]; runs: L
     if (!s?.ready) return <p className="muted">Loading…</p>;
     if (!s.user) return <p className="muted"><Link href="/login?next=/shootout/live">Sign in</Link> to see your sheets. The <b>Pool</b> view works without an account.</p>;
     if (!sheet) return <p className="muted">No sheets yet. Make one with <Link href="/shootout?build=1">Build my sheets</Link>, or ask a friend to share theirs.</p>;
-    let total = 0;
-    const blocks = sections.map(sec => {
+    // one block per pick and division: WO, NWO… and the Quad split into Q-WO, Q-NWO…
+    type Block = { key: string; label: string; division: string; g: number; p: LivePick | null; rs: LiveRun[] };
+    const blocks: Block[] = [];
+    for (const sec of sections) {
       const groups = [...new Set(picks.filter(p => p.section === sec.key).map(p => p.group))].sort((a, b) => a - b);
-      return { sec, rows: groups.map(g => {
+      for (const g of groups) {
         const d = locks.byGroup.get(`${sec.key}|${g}`)?.get(sheet.id) ?? null;
         const p = d ? picks.find(x => x.section === sec.key && x.driver === d) ?? null : null;
-        const rs = d ? runsFor(d, sec) : [];
-        const sum = rs.reduce((t, r) => t + pts(r), 0); total += sum;
-        return { g, p, rs, sum };
-      }) };
-    });
+        if (sec.key !== 'quad') { const div = sec.divisions[0]; blocks.push({ key: `${sec.key}|${g}`, label: DIV_SHORT[div], division: div, g, p, rs: d ? runsOf.get(`${d}|${div}`) ?? [] : [] }); continue; }
+        const raced = d ? sec.divisions.filter(div => (runsOf.get(`${d}|${div}`) ?? []).length) : [];
+        if (!raced.length) { blocks.push({ key: `quad|${g}`, label: 'Q', division: 'quad', g, p, rs: [] }); continue; }
+        for (const div of raced) blocks.push({ key: `quad|${g}|${div}`, label: `Q-${DIV_SHORT[div]}`, division: div, g, p, rs: runsOf.get(`${d}|${div}`)! });
+      }
+    }
+    const shown = blocks.filter(b => divFilter === 'all' || b.division === divFilter);
+    const total = shown.reduce((t, b) => t + b.rs.reduce((u, r) => u + pts(r), 0), 0);
     return (
       <>
-        <p className="livetotal"><SheetTag s={sheet} /> <b>{sheet.name}</b>: <span className="big">{total}</span> pool points so far</p>
+        <p className="livetotal"><SheetTag s={sheet} /> <b>{sheet.name}</b>: <span className="big">{total}</span> pool points so far{divFilter !== 'all' ? ` in ${DIV_NAME[divFilter]}` : ''}</p>
         <div className="scroller"><table className="sheet compact livetable">
-          <thead><tr><th>Division</th><th>Gr</th><th>Driver</th><th>Race</th><th className="num">Start</th><th className="num">Finish</th>
-            <th className="num" title="Passing points (heats and qualifiers)">Passing</th><th className="num">Pool pts</th></tr></thead>
+          <thead><tr><th>Div</th><th>Gr</th><th>Driver</th><th>Race</th><th className="num">St</th><th className="num">Fin</th>
+            <th className="num" title="Passing points (heats and qualifiers)">Pass</th><th className="num">Pool</th></tr></thead>
           <tbody>
-            {blocks.map(({ sec, rows }) => rows.map(({ g, p, rs, sum }) => {
-              const head = <><td>{sec.name}</td><td className="gr">{g}</td><td>{p ? <Link href={`/driver/${p.driver}?tab=shootout`}>{p.name}</Link> : <span className="muted">no lock</span>}</td></>;
-              if (!rs.length) return <tr key={`${sec.key}${g}`}>{head}<td className="muted" colSpan={4}>{p ? 'no results yet' : ''}</td><td className="num">{p ? 0 : ''}</td></tr>;
-              return <Fragment key={`${sec.key}${g}`}>{rs.map((r, i) => {
+            {shown.map(({ key, label, g, p, rs }) => {
+              const sum = rs.reduce((t, r) => t + pts(r), 0);
+              const head = <><td className="div">{label}</td><td className="gr">{g}</td><td>{p ? <Link href={`/driver/${p.driver}?tab=shootout`}>{p.name}</Link> : <span className="muted">no lock</span>}</td></>;
+              if (!rs.length) return <tr key={key}>{head}<td className="muted" colSpan={4}>{p ? 'no results yet' : ''}</td><td className="num">{p ? 0 : ''}</td></tr>;
+              return <Fragment key={key}>{rs.map((r, i) => {
                 const pp = pass(r);
                 return <tr key={i} className={i ? 'cont' : undefined}>{i === 0 ? head : <><td /><td /><td /></>}
-                  <td>{sec.key === 'quad' ? `${DIV_SHORT[r.division]} ` : ''}{r.label}</td><td className="num">{r.start ?? '–'}</td><td className="num">{fin(r)}</td>
+                  <td>{short(r.label)}</td><td className="num">{r.start ?? '–'}</td><td className="num">{fin(r)}</td>
                   <td className="num">{pp == null ? '' : half(pp)}</td>
                   <td className="num">{i === rs.length - 1 ? <b>{sum}</b> : <span className="muted">{pts(r) || ''}</span>}</td></tr>;
               })}</Fragment>;
-            }))}
+            })}
           </tbody>
         </table></div>
       </>
@@ -99,6 +106,7 @@ export function LiveView({ picks, runs, sections }: { picks: LivePick[]; runs: L
   };
 
   const poolBoard = () => sections.map(sec => {
+    const quad = sec.key === 'quad';
     const groups = [...new Set(picks.filter(p => p.section === sec.key).map(p => p.group))].sort((a, b) => a - b);
     return (
       <section key={sec.key} className="livesection">
@@ -107,24 +115,31 @@ export function LiveView({ picks, runs, sections }: { picks: LivePick[]; runs: L
           {groups.map(g => {
             const rows = picks.filter(p => p.section === sec.key && p.group === g).map(p => {
               const rs = runsFor(p.driver, sec);
-              return { p, rs, sum: rs.reduce((t, r) => t + pts(r), 0), passTot: rs.reduce((t, r) => t + (pass(r) ?? 0), 0),
-                tags: locks.byDriver.get(`${sec.key}|${p.driver}`) ?? [] };
-            }).sort((a, b) => b.sum - a.sum || b.passTot - a.passTot || a.p.name.localeCompare(b.p.name));
+              const by = (t: string) => rs.filter(r => r.type === t).reduce((u, r) => u + (pass(r) ?? 0), 0);
+              const heat = by('heat'), qual = by('qualifier');
+              return { p, rs, heat, qual, sum: rs.reduce((t, r) => t + pts(r), 0), tags: locks.byDriver.get(`${sec.key}|${p.driver}`) ?? [] };
+            }).sort((a, b) => b.sum - a.sum || (b.heat + b.qual) - (a.heat + a.qual) || a.p.name.localeCompare(b.p.name));
             return (
               <div key={g} className="racecard">
                 <h3>Group {g}</h3>
-                <ol>
-                  {rows.map(({ p, rs, sum, tags }) => (
-                    <li key={p.driver} className={`poolrow${tags.length ? ' mine' : ''}`}>
-                      <span className="who"><Link href={`/driver/${p.driver}?tab=shootout`}>{p.name}</Link>
-                        <span className="runs">{rs.map((r, i) => (
-                          <span key={i} className="mini" title={`${DIV_NAME[r.division]} ${r.label}: started ${r.start ?? '?'}, finished ${fin(r)}${pass(r) != null ? `, ${half(pass(r)!)} passing points` : ''}, ${pts(r)} pool points`}>
-                            {sec.key === 'quad' ? `${DIV_SHORT[r.division]} ` : ''}{short(r.label)} {r.start ?? '–'}→{fin(r)}</span>))}</span></span>
-                      <span className="tags">{tags.map(sh => <SheetTag key={sh.id} s={sh} />)}</span>
-                      <span className="ptsv">{sum}</span>
-                    </li>
-                  ))}
-                </ol>
+                <table className="pooltable">
+                  <thead><tr><th>Driver</th>{quad ? null : <><th className="num" title="Heat passing points">Heat</th><th className="num" title="Qualifier passing points">Qual</th>
+                    <th className="num" title="Heat + qualifier passing points (what sets the qualifiers and the A Main locks)">Total</th></>}<th className="num">Pool</th></tr></thead>
+                  <tbody>
+                    {rows.map(({ p, rs, heat, qual, sum, tags }) => (
+                      <tr key={p.driver} className={tags.length ? 'mine' : undefined}>
+                        <td className="who"><Link href={`/driver/${p.driver}?tab=shootout`}>{p.name}</Link>
+                          <span className="tags">{tags.map(sh => <SheetTag key={sh.id} s={sh} />)}</span>
+                          <span className="runs">{rs.map((r, i) => (
+                            <span key={i} className="mini" title={`${DIV_NAME[r.division]} ${r.label}: started ${r.start ?? '?'}, finished ${fin(r)}${pass(r) != null ? `, ${half(pass(r)!)} passing points` : ''}, ${pts(r)} pool points`}>
+                              {quad ? `${DIV_SHORT[r.division]} ` : ''}{short(r.label)} {r.start ?? '–'}→{fin(r)}</span>))}</span></td>
+                        {quad ? null : <><td className="num">{rs.some(r => r.type === 'heat') ? half(heat) : ''}</td><td className="num">{rs.some(r => r.type === 'qualifier') ? half(qual) : ''}</td>
+                          <td className="num">{rs.some(r => r.type === 'heat' || r.type === 'qualifier') ? half(heat + qual) : ''}</td></>}
+                        <td className="num ptsv">{sum}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             );
           })}
@@ -149,6 +164,14 @@ export function LiveView({ picks, runs, sections }: { picks: LivePick[]; runs: L
           </div>
         ) : null}
       </div>
+      {view === 'team' && s?.user && sheet ? (
+        <nav className="views divfilter" aria-label="Division filter">
+          {['all', 'winged_outlaw', 'nonwing_outlaw', 'winged_aclass', 'stock_nonwing'].map(k => (
+            <button key={k} type="button" className={divFilter === k ? 'on' : undefined} aria-pressed={divFilter === k} onClick={() => setDivFilter(k)}
+              title={k === 'all' ? 'All divisions' : DIV_NAME[k]}>{k === 'all' ? 'All' : DIV_SHORT[k]}</button>
+          ))}
+        </nav>
+      ) : null}
       {view === 'team' ? teamView() : poolBoard()}
     </div>
   );
