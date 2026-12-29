@@ -189,8 +189,8 @@ export function LiveView({ picks, runs, sections, projections, cuts }: { picks: 
     <div className="live">
       <div className="trackerbar">
         <nav className="views" aria-label="Live view">
-          <button type="button" className={view === 'team' ? 'on' : undefined} aria-pressed={view === 'team'} onClick={() => setView('team')}>My picks</button>
           <button type="button" className={view === 'pool' ? 'on' : undefined} aria-pressed={view === 'pool'} onClick={() => setView('pool')}>Pool</button>
+          <button type="button" className={view === 'team' ? 'on' : undefined} aria-pressed={view === 'team'} onClick={() => setView('team')}>My picks</button>
         </nav>
         {view === 'team' && sheets.length ? (
           <div className="sheetswitch" role="tablist" aria-label="Sheet">
