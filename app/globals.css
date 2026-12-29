@@ -459,3 +459,4 @@ button.link.danger, .danger { color: var(--bad); }
 .chance.safe { background: var(--so-a, #1f8a3b); color: #fff; } .chance.likely { background: #7cc48a; color: #10301a; }
 .chance.bubble { background: #e7c43a; color: #3a2e00; } .chance.long { background: #e08a3a; color: #2d1600; } .chance.out { background: #c0392b; color: #fff; }
 .pooltable .proj { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.racecard.quadcard { border-style: dashed; }
