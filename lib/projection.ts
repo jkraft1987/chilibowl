@@ -12,7 +12,7 @@ export type ProjDriver = { id: string; rating: number };
 export type ProjHeat = { drivers: { id: string; start: number }[] };
 export type ProjResult = { id: string; type: 'heat' | 'qualifier' | 'lcq' | 'main'; letter: string | null; label: string;
   start: number | null; finish: number; field: number; status: string };
-export type Projection = { pQual: number; pLock: number; pA: number; exp: number; qualKnown: boolean; lockKnown: boolean; aKnown: boolean };
+export type Projection = { pQual: number; pLock: number; pLcq: number; pA: number; exp: number; qualKnown: boolean; lockKnown: boolean; aKnown: boolean };
 
 const K = 2.5;                                                   // skill spread, tuned so top drivers make the A as often as they have
 const B = { heat: 0.181, qualifier: 0.205, lower: 0.112, b: 0.181, lcq: 0.306, a: 0.077 };   // per-position start effect (rating model)
@@ -41,7 +41,7 @@ export function projectDivision(drivers: ProjDriver[], heats: ProjHeat[], result
 
   const everyone = [...new Set([...heats.flatMap(h => h.drivers.map(d => d.id)), ...heatRes.keys()])];
   const heatsDone = everyone.every(id => heatRes.has(id));
-  const tot = new Map(everyone.map(id => [id, { q: 0, l: 0, a: 0, pts: 0 }]));
+  const tot = new Map(everyone.map(id => [id, { q: 0, l: 0, c: 0, a: 0, pts: 0 }]));
 
   /** Simulated finish order of a lineup (ids in starting order). */
   const race = (lineup: string[], b: number, dnf = 0.04) => lineup.map((id, i) => ({ id, p: K * R(id) - b * (i + 1) + gumbel() - (rand() < dnf ? 100 : 0) }))
@@ -109,10 +109,11 @@ export function projectDivision(drivers: ProjDriver[], heats: ProjHeat[], result
     for (const id of Q) tot.get(id)!.q++;
     for (const id of locks) tot.get(id)!.l++;
     for (const id of aField) { const t = tot.get(id); if (t) t.a++; }
+    for (const id of (lcqPosted ? lcqPosted.map(r => r.id) : [...winners, ...seconds])) { const t = tot.get(id); if (t) t.c++; }
   }
   const qualDone = Qr0(results);
   const out = new Map<string, Projection>();
-  for (const [id, t] of tot) out.set(id, { pQual: t.q / iterations, pLock: t.l / iterations, pA: t.a / iterations, exp: Math.round(t.pts / iterations),
+  for (const [id, t] of tot) out.set(id, { pQual: t.q / iterations, pLock: t.l / iterations, pLcq: t.c / iterations, pA: t.a / iterations, exp: Math.round(t.pts / iterations),
     qualKnown: heatsDone, lockKnown: heatsDone && qualDone, aKnown: !!aPosted });
   return out;
 }

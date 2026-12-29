@@ -21,6 +21,15 @@ const pass = (r: LiveRun) => (r.type === 'heat' || r.type === 'qualifier') && r.
 const fin = (r: LiveRun) => r.status === 'finished' ? String(r.finish) : r.status.toUpperCase();
 const half = (n: number) => Number.isInteger(n) ? String(n) : `${Math.floor(n)}½`;
 const bucket = (p: number) => p >= 0.95 ? ['safe', 'Safe'] : p >= 0.7 ? ['likely', 'Likely'] : p >= 0.3 ? ['bubble', 'Bubble'] : p >= 0.05 ? ['long', 'Long shot'] : ['out', 'Out'];
+/** Where his combined points are taking him: locked into the A, on to the LCQ (top 2 in his B), stuck in a B, or worse. */
+function destination(pr: Projection | null | undefined): { className?: string; title?: string } {
+  if (!pr) return {};
+  const pc = (x: number) => (x >= 0.995 ? '99+' : x > 0 && x < 0.01 ? '<1' : String(Math.round(x * 100)));
+  const pB = Math.max(0, pr.pQual - pr.pLock - pr.pLcq);
+  const title = `Locks into the A: ${pc(pr.pLock)}%. Reaches the LCQ: ${pc(pr.pLcq)}%. Stops in a B Main: ${pc(pB)}%. Makes the A Main overall: ${pc(pr.pA)}%.`;
+  const cls = pr.pLock >= 0.5 ? 'safe' : pr.pLock + pr.pLcq >= 0.5 ? 'likely' : pr.pQual >= 0.5 ? 'bubble' : 'out';
+  return { className: `tint ${cls}`, title };
+}
 function tint(p: number | undefined, known: boolean, what: string): { className?: string; title?: string } {
   if (p == null) return {};
   if (known) return { className: `tint ${p >= 0.5 ? 'safe' : 'out'}`, title: `${p >= 0.5 ? 'Made' : 'Missed'} the ${what}` };
@@ -139,7 +148,7 @@ export function LiveView({ picks, runs, sections, projections }: { picks: LivePi
                 {detailed ? (() => {
                   const hasHeat = rs.some(r => r.type === 'heat'), hasQual = rs.some(r => r.type === 'qualifier');
                   const ht = hasHeat ? tint(pr?.pQual, !!pr?.qualKnown, 'qualifiers') : {};
-                  const tt = (hasHeat || hasQual) && qualStarted.has(divs[0]) ? tint(pr?.pA, !!pr?.aKnown, 'A Main') : {};
+                  const tt = (hasHeat || hasQual) && qualStarted.has(divs[0]) ? destination(pr) : {};
                   return <><td className={`num ${ht.className ?? ''}`} title={ht.title}>{hasHeat ? half(heat) : ''}</td><td className="num">{hasQual ? half(qual) : ''}</td>
                     <td className={`num ${tt.className ?? ''}`} title={tt.title}>{hasHeat || hasQual ? half(heat + qual) : ''}</td></>;
                 })() : null}
