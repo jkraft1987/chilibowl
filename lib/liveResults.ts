@@ -58,7 +58,8 @@ export function parseResults(text: string) {
       cur = { division_key: division, kind: raceKind(race[1]), rows: [] }; races.push(cur); continue;
     }
     const cells = (raw.includes('\t') ? raw.split('\t') : raw.split(/\s{2,}/)).map(c => c.replace(/\u00a0/g, ' ').trim()).filter(Boolean);
-    const looksRow = cells.length >= 4 && /^(\d+|dnf|dns|dq|ns)$/i.test(cells[0]);
+    const FIN = /^(\d+)?\s*(dnf|dns|dq|ns)?$/i;   // "9", "9 DNF", "DNF", "DNS"
+    const looksRow = cells.length >= 4 && FIN.test(cells[0]) && cells[0] !== '';
     if (!looksRow) {
       const d = divisionFromClass(line);
       if (d) { division = d; skipClass = false; cur = null; continue; }
@@ -73,8 +74,9 @@ export function parseResults(text: string) {
     const tail = rest.slice(i);
     const hometown = tail.find(c => /,/.test(c) || /[a-z]/i.test(c) && !/^[-+]?\d+$|^-$/.test(c)) ?? null;
     name = name.replace(/\s+/g, ' ');
-    const status = /^\d+$/.test(fin) ? 'finished' : fin.toLowerCase() === 'dq' ? 'dq' : /dns|ns/i.test(fin) ? 'dns' : 'dnf';
-    cur.rows.push({ finish_pos: /^\d+$/.test(fin) ? Number(fin) : cur.rows.length + 1, start_pos: /^\d+$/.test(start) ? Number(start) : null,
+    const fm = fin.match(FIN)!, tag = (fm[2] ?? '').toLowerCase();
+    const status = !tag ? 'finished' : tag === 'dq' ? 'dq' : tag === 'dnf' ? 'dnf' : 'dns';
+    cur.rows.push({ finish_pos: fm[1] ? Number(fm[1]) : cur.rows.length + 1, start_pos: /^\d+$/.test(start) ? Number(start) : null,
       status, car: car || null, name_raw: name, hometown });
   }
   return { races: races.filter(r => r.rows.length), problems };
