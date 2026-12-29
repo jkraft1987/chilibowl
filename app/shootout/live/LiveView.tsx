@@ -45,7 +45,7 @@ export function LiveView({ picks, runs, sections, projections, cuts }: { picks: 
   useAutoRefresh(60_000);
   const s = useSheets();
   const [picked, setView] = useState<'team' | 'pool' | null>(null);
-  const view = picked ?? (s?.ready && !s.user ? 'pool' : 'team');   // signed-out visitors land on the pool board
+  const view = picked ?? 'pool';   // everyone lands on the pool board
   const [sheetId, setSheetId] = useState<string | null>(null);
   const [divFilter, setDivFilter] = useState<string>('all');
   const sheets = useMemo(() => s?.sheets ?? [], [s?.sheets]);
