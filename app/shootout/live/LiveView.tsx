@@ -145,8 +145,8 @@ export function LiveView({ picks, runs, sections, projections, cuts }: { picks: 
                   const cut = cuts[divs[0]];
                   const ht = hasHeat && cut ? vsCut(heat, cut.heat, cut.heatsDone, 'Qualifier') : {};
                   const tt = hasQual && cut && qualStarted.has(divs[0]) ? vsCut(heat + qual, cut.lock, cut.qualsDone, 'A Main lock', '') : {};
-                  return <><td className={`num ${ht.className ?? ''}`} title={ht.title}>{hasHeat ? half(heat) : ''}</td><td className="num">{hasQual ? half(qual) : ''}</td>
-                    <td className={`num ${tt.className ?? ''}`} title={tt.title}>{hasHeat || hasQual ? half(heat + qual) : ''}</td></>;
+                  const cell = (v: string, t: { className?: string; title?: string }) => <td className="num">{v ? <span className={t.className ?? 'plain'} title={t.title}>{v}</span> : ''}</td>;
+                  return <>{cell(hasHeat ? half(heat) : '', ht)}{cell(hasQual ? half(qual) : '', {})}{cell(hasHeat || hasQual ? half(heat + qual) : '', tt)}</>;
                 })() : null}
                 <td className="num ptsv">{sum}</td>
               </tr>

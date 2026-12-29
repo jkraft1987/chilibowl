@@ -453,6 +453,7 @@ button.link.danger, .danger { color: var(--bad); }
 .pooltable tr.mine td { background: var(--lock-bg); }
 .pooltable td.who .tags { margin-left: 4px; }
 .pooltable td.who .runs { display: block; font-size: 11.5px; color: var(--ink-2); }
+.pooltable td.ptsv { vertical-align: middle; }
 .pooltable .ptsv { font-family: var(--cond); font-weight: 700; font-size: 15px; }
 .pooltable .outlook { display: inline-flex; gap: 3px; margin-left: 4px; vertical-align: 1px; }
 .chance { display: inline-block; font-family: var(--cond); font-weight: 700; font-size: 11px; line-height: 15px; padding: 0 4px; border-radius: 3px; white-space: nowrap; }
@@ -460,8 +461,10 @@ button.link.danger, .danger { color: var(--bad); }
 .chance.bubble { background: #e7c43a; color: #3a2e00; } .chance.long { background: #e08a3a; color: #2d1600; } .chance.out { background: #c0392b; color: #fff; }
 .pooltable .proj { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .racecard.quadcard { border-style: dashed; }
-.pooltable td.tint { font-weight: 700; border-radius: 3px; }
-.pooltable td.tint.safe { background: #1f8a3b; color: #fff; } .pooltable td.tint.likely { background: #7cc48a; color: #10301a; }
-.pooltable td.tint.bubble { background: #e7c43a; color: #3a2e00; } .pooltable td.tint.long { background: #e08a3a; color: #2d1600; }
-.pooltable td.tint.out { background: #c0392b; color: #fff; }
+.pooltable td.num { vertical-align: middle; }
+.pooltable .tint, .pooltable .plain { display: inline-block; min-width: 30px; padding: 1px 5px; border-radius: 4px; text-align: center; line-height: 18px; }
+.pooltable .tint { font-weight: 700; }
+.pooltable .tint.safe { background: #1f8a3b; color: #fff; } .pooltable .tint.likely { background: #7cc48a; color: #10301a; }
+.pooltable .tint.bubble { background: #e7c43a; color: #3a2e00; } .pooltable .tint.long { background: #e08a3a; color: #2d1600; }
+.pooltable .tint.out { background: #c0392b; color: #fff; }
 .cutline { margin: -4px 0 8px; color: var(--ink-2); font-size: 13.5px; }
