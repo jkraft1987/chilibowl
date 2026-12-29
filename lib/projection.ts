@@ -40,7 +40,7 @@ export function projectDivision(drivers: ProjDriver[], heats: ProjHeat[], result
   const aPosted = mainsPosted('A').get('A Main') ?? null;
 
   const everyone = [...new Set([...heats.flatMap(h => h.drivers.map(d => d.id)), ...heatRes.keys()])];
-  const heatsDone = everyone.every(id => heatRes.has(id));
+  const heatsDone = heats.every(h => h.drivers.some(d => heatRes.has(d.id)));
   const tot = new Map(everyone.map(id => [id, { q: 0, l: 0, c: 0, a: 0, pts: 0 }]));
 
   /** Simulated finish order of a lineup (ids in starting order). */
@@ -48,16 +48,23 @@ export function projectDivision(drivers: ProjDriver[], heats: ProjHeat[], result
     .sort((x, y) => y.p - x.p).map(x => x.id);
   const heatPts = (f: number) => (f <= 6 ? 7 - f : 0);
 
+  // standard normal (Box-Muller) for the night-to-night variation below
+  const normal = () => Math.sqrt(-2 * Math.log(Math.max(rand(), 1e-12))) * Math.cos(2 * Math.PI * rand());
   for (let it = 0; it < iterations; it++) {
+    // each simulated night differs: how hard passing is (track conditions) and how many heat starters scratch
+    const bMul = Math.exp(0.3 * normal()), scratch = 0.01 + 0.05 * rand();
     const pts = new Map<string, number>(everyone.map(id => [id, 0]));
     const add = (id: string, n: number) => pts.set(id, (pts.get(id) ?? 0) + n);
     const hp = new Map<string, number>();
     // heats: posted drivers keep their result; the rest race their drawn heat among themselves
     for (const id of everyone) { const r = heatRes.get(id); if (r) { hp.set(id, r.start != null && r.status !== 'dns' ? passingPoints(r.start, r.finish) : 0); add(id, r.status === 'dns' ? 0 : heatPts(r.finish)); } }
     for (const h of heats) {
-      const todo = h.drivers.filter(d => !heatRes.has(d.id)).sort((a, b) => a.start - b.start);
+      // once a heat's results are posted, anyone in its lineup without a result didn't start (scratch, swap, name change)
+      if (h.drivers.some(d => heatRes.has(d.id))) { for (const d of h.drivers) if (!heatRes.has(d.id)) hp.set(d.id, 0); continue; }
+      const lineup = [...h.drivers].sort((a, b) => a.start - b.start);
+      const todo = lineup.filter(d => { if (rand() < scratch) { hp.set(d.id, 0); return false; } return true; });
       if (!todo.length) continue;
-      const fin = race(todo.map(d => d.id), B.heat);
+      const fin = race(todo.map(d => d.id), B.heat * bMul, 0.066);
       fin.forEach((id, i) => { const st = todo.find(d => d.id === id)!.start; hp.set(id, passingPoints(st, i + 1)); add(id, heatPts(i + 1)); });
     }
     const heatRank = [...everyone].sort((a, b) => (hp.get(b) ?? 0) - (hp.get(a) ?? 0) || rand() - 0.5);
