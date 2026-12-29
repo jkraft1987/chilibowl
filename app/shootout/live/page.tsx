@@ -16,7 +16,7 @@ export default async function Live() {
   const livePicks: LivePick[] = picks.map(p => ({ section: p.section, group: p.group_no, driver: p.driver_id, name: p.display_name, car: p.car_label }));
   const runs: LiveRun[] = results.filter(r => r.driver_id).map(r => ({ driver: r.driver_id!, division: r.division_key, label: r.race_label,
     type: r.race_type, letter: r.main_letter, order: r.race_order, start: r.start_pos, finish: r.finish_pos, field: r.field_size, status: r.status }));
-  const projections = await liveProjections(results);
+  const { drivers: projections, cuts } = await liveProjections(results);
   const sections = POOL_SECTIONS.filter(s => livePicks.some(p => p.section === s.key)).map(s => ({ key: s.key, name: s.name, divisions: s.divisions }));
   const races = new Set(results.map(r => `${r.division_key}|${r.race_label}`)).size;
   return (
@@ -24,8 +24,8 @@ export default async function Live() {
       <h1 className="title">Tulsa Shootout</h1>
       <ViewTabs on="live" />
       <p className="lede">{races ? `Unofficial results from ${races} race${races === 1 ? '' : 's'} so far, scored with the pool's points. ` : 'No results posted yet. '}
-        Updates every minute. <b>My picks</b> shows one sheet&rsquo;s picks race by race; <b>Pool</b> is a running leaderboard for every group. Heat points are coloured by his chance of making the qualifiers, and once qualifiers start, total points by where they&rsquo;re taking him: green locked into the A, light green on to the LCQ, yellow stuck in a B Main, red worse (hover for the odds), re-simulated from the lineups after every result.</p>
-      <SheetProvider pool="shootout" year={year}><LiveView picks={livePicks} runs={runs} sections={sections} projections={projections} /></SheetProvider>
+        Updates every minute. <b>My picks</b> shows one sheet&rsquo;s picks race by race; <b>Pool</b> is a running leaderboard for every group. Heat points are coloured against the projected cutline for the top 128 (green clear, yellow within 2 points, red short), and once qualifiers start, totals against the projected line for the 16 A Main locks. Lines are re-projected from the lineups after every result.</p>
+      <SheetProvider pool="shootout" year={year}><LiveView picks={livePicks} runs={runs} sections={sections} projections={projections} cuts={cuts} /></SheetProvider>
     </div>
   );
 }

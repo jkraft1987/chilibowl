@@ -8,6 +8,7 @@ import { runPoints } from '@/lib/shootoutPoints';
 import { passingPoints } from '@/lib/passing';
 import type { ShootoutRun } from '@/lib/shootout';
 import type { Projection } from '@/lib/projection';
+import type { Cutlines } from '@/lib/liveProjection';
 
 export type LivePick = { section: string; group: number; driver: string; name: string; car: string | null };
 export type LiveRun = { driver: string; division: string; label: string; type: ShootoutRun['race_type']; letter: string | null; order: number;
@@ -20,21 +21,15 @@ const pts = (r: LiveRun) => runPoints({ race_type: r.type, main_letter: r.letter
 const pass = (r: LiveRun) => (r.type === 'heat' || r.type === 'qualifier') && r.start != null && r.status === 'finished' ? passingPoints(r.start, r.finish) : null;
 const fin = (r: LiveRun) => r.status === 'finished' ? String(r.finish) : r.status.toUpperCase();
 const half = (n: number) => Number.isInteger(n) ? String(n) : `${Math.floor(n)}½`;
-const bucket = (p: number) => p >= 0.95 ? ['safe', 'Safe'] : p >= 0.7 ? ['likely', 'Likely'] : p >= 0.3 ? ['bubble', 'Bubble'] : p >= 0.05 ? ['long', 'Long shot'] : ['out', 'Out'];
-/** Where his combined points are taking him: locked into the A, on to the LCQ (top 2 in his B), stuck in a B, or worse. */
-function destination(pr: Projection | null | undefined): { className?: string; title?: string } {
-  if (!pr) return {};
-  const pc = (x: number) => (x >= 0.995 ? '99+' : x > 0 && x < 0.01 ? '<1' : String(Math.round(x * 100)));
-  const pB = Math.max(0, pr.pQual - pr.pLock - pr.pLcq);
-  const title = `Locks into the A: ${pc(pr.pLock)}%. Reaches the LCQ: ${pc(pr.pLcq)}%. Stops in a B Main: ${pc(pB)}%. Makes the A Main overall: ${pc(pr.pA)}%.`;
-  const cls = pr.pLock >= 0.5 ? 'safe' : pr.pLock + pr.pLcq >= 0.5 ? 'likely' : pr.pQual >= 0.5 ? 'bubble' : 'out';
-  return { className: `tint ${cls}`, title };
-}
-function tint(p: number | undefined, known: boolean, what: string): { className?: string; title?: string } {
-  if (p == null) return {};
-  if (known) return { className: `tint ${p >= 0.5 ? 'safe' : 'out'}`, title: `${p >= 0.5 ? 'Made' : 'Missed'} the ${what}` };
-  const [cls, label] = bucket(p);
-  return { className: `tint ${cls}`, title: `${label}: ${p >= 0.995 ? '99+' : p > 0 && p < 0.01 ? 'under 1' : Math.round(p * 100)}% chance to make the ${what} (projection)` };
+/** Colour a points total against a cutline: green clear by more than 2, yellow within 2 (bubble), red short by more than 2.
+ *  Once the line is final, only an exact tie is yellow. belowClass lets the A Main lock line leave the rest uncoloured. */
+function vsCut(points: number, cut: number | undefined, final: boolean, what: string, belowClass = 'out'): { className?: string; title?: string } {
+  if (cut == null) return {};
+  const d = points - cut, line = `${what} line ${final ? '' : 'projected at '}${half(cut)}`;
+  if (final) return d > 0 ? { className: 'tint safe', title: `In: ${line}` } : d === 0 ? { className: 'tint bubble', title: `Tied on the ${line} (tiebreak)` } : { className: belowClass ? `tint ${belowClass}` : undefined, title: `Out: ${line}` };
+  if (d > 2) return { className: 'tint safe', title: `Clear of the ${line}` };
+  if (d >= -2) return { className: 'tint bubble', title: `Bubble: ${line}` };
+  return { className: belowClass ? `tint ${belowClass}` : undefined, title: `Short of the ${line}` };
 }
 const short = (label: string) => label.replace(/^Heat /, 'H').replace(/^Qualifier /, 'Q').replace(/ Main$/, '');
 
@@ -46,7 +41,7 @@ function useAutoRefresh(ms: number) {
   }, [router, ms]);
 }
 
-export function LiveView({ picks, runs, sections, projections }: { picks: LivePick[]; runs: LiveRun[]; sections: Section[]; projections: Record<string, Projection> }) {
+export function LiveView({ picks, runs, sections, projections, cuts }: { picks: LivePick[]; runs: LiveRun[]; sections: Section[]; projections: Record<string, Projection>; cuts: Cutlines }) {
   useAutoRefresh(60_000);
   const s = useSheets();
   const [picked, setView] = useState<'team' | 'pool' | null>(null);
@@ -138,7 +133,7 @@ export function LiveView({ picks, runs, sections, projections }: { picks: LivePi
           <thead><tr><th>Driver</th>{detailed ? <><th className="num" title="Heat passing points">Heat</th><th className="num" title="Qualifier passing points">Qual</th>
             <th className="num" title="Heat + qualifier passing points (what sets the qualifiers and the A Main locks)">Total</th></> : null}<th className="num">Pool</th></tr></thead>
           <tbody>
-            {rows.map(({ p, rs, heat, qual, sum, tags, pr }) => (
+            {rows.map(({ p, rs, heat, qual, sum, tags }) => (
               <tr key={p.driver} className={tags.length ? 'mine' : undefined}>
                 <td className="who"><Link href={`/driver/${p.driver}?tab=shootout`}>{p.name}</Link>
                   <span className="tags">{tags.map(sh => <SheetTag key={sh.id} s={sh} />)}</span>
@@ -147,8 +142,9 @@ export function LiveView({ picks, runs, sections, projections }: { picks: LivePi
                       {multi ? `${DIV_SHORT[r.division]} ` : ''}{short(r.label)} {r.start ?? '–'}→{fin(r)}</span>))}</span></td>
                 {detailed ? (() => {
                   const hasHeat = rs.some(r => r.type === 'heat'), hasQual = rs.some(r => r.type === 'qualifier');
-                  const ht = hasHeat ? tint(pr?.pQual, !!pr?.qualKnown, 'qualifiers') : {};
-                  const tt = (hasHeat || hasQual) && qualStarted.has(divs[0]) ? destination(pr) : {};
+                  const cut = cuts[divs[0]];
+                  const ht = hasHeat && cut ? vsCut(heat, cut.heat, cut.heatsDone, 'Qualifier') : {};
+                  const tt = hasQual && cut && qualStarted.has(divs[0]) ? vsCut(heat + qual, cut.lock, cut.qualsDone, 'A Main lock', '') : {};
                   return <><td className={`num ${ht.className ?? ''}`} title={ht.title}>{hasHeat ? half(heat) : ''}</td><td className="num">{hasQual ? half(qual) : ''}</td>
                     <td className={`num ${tt.className ?? ''}`} title={tt.title}>{hasHeat || hasQual ? half(heat + qual) : ''}</td></>;
                 })() : null}
@@ -172,6 +168,8 @@ export function LiveView({ picks, runs, sections, projections }: { picks: LivePi
       return (
         <section key={div} className="livesection">
           <h2>{DIV_NAME[div]}</h2>
+          {cuts[div] ? <p className="cutline">Qualifier line (top 128): <b>{half(cuts[div].heat)}</b>{cuts[div].heatsDone ? ' (final)' : ` projected · bubble ${half(cuts[div].heat - 2)}–${half(cuts[div].heat + 2)}`}
+            {qualStarted.has(div) ? <> · A Main lock line (top 16): <b>{half(cuts[div].lock)}</b>{cuts[div].qualsDone ? ' (final)' : ' projected'}</> : null}</p> : null}
           <div className="racegrid">
             {own ? groupsOf(div).map(g => groupCard(`Group ${g}`, div, g, [div], true)) : null}
             {quadSec ? groupsOf('quad').map(g => groupCard(`Q${g} · ${DIV_SHORT[div]}`, 'quad', g, [div], true)) : null}

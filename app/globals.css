@@ -464,3 +464,4 @@ button.link.danger, .danger { color: var(--bad); }
 .pooltable td.tint.safe { background: #1f8a3b; color: #fff; } .pooltable td.tint.likely { background: #7cc48a; color: #10301a; }
 .pooltable td.tint.bubble { background: #e7c43a; color: #3a2e00; } .pooltable td.tint.long { background: #e08a3a; color: #2d1600; }
 .pooltable td.tint.out { background: #c0392b; color: #fff; }
+.cutline { margin: -4px 0 8px; color: var(--ink-2); font-size: 13.5px; }

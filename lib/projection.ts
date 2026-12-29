@@ -25,7 +25,9 @@ function rng(seed: number) {                                     // mulberry32: 
 }
 const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
 
-export function projectDivision(drivers: ProjDriver[], heats: ProjHeat[], results: ProjResult[], iterations = 600): Map<string, Projection> {
+export type DivisionProjection = { drivers: Map<string, Projection>; heatCut: number; lockCut: number; heatsDone: boolean; qualsDone: boolean };
+
+export function projectDivision(drivers: ProjDriver[], heats: ProjHeat[], results: ProjResult[], iterations = 600): DivisionProjection {
   const rating = new Map(drivers.map(d => [d.id, d.rating]));
   const R = (id: string) => rating.get(id) ?? -0.15;
   const rand = rng(hash(JSON.stringify([heats.length, results.length, results.map(r => r.id + r.label + r.finish).join()])));
@@ -42,6 +44,7 @@ export function projectDivision(drivers: ProjDriver[], heats: ProjHeat[], result
   const everyone = [...new Set([...heats.flatMap(h => h.drivers.map(d => d.id)), ...heatRes.keys()])];
   const heatsDone = heats.every(h => h.drivers.some(d => heatRes.has(d.id)));
   const tot = new Map(everyone.map(id => [id, { q: 0, l: 0, c: 0, a: 0, pts: 0 }]));
+  const heatCuts: number[] = [], lockCuts: number[] = [];
 
   /** Simulated finish order of a lineup (ids in starting order). */
   const race = (lineup: string[], b: number, dnf = 0.04) => lineup.map((id, i) => ({ id, p: K * R(id) - b * (i + 1) + gumbel() - (rand() < dnf ? 100 : 0) }))
@@ -69,6 +72,7 @@ export function projectDivision(drivers: ProjDriver[], heats: ProjHeat[], result
     }
     const heatRank = [...everyone].sort((a, b) => (hp.get(b) ?? 0) - (hp.get(a) ?? 0) || rand() - 0.5);
     const Q = heatRank.slice(0, N_QUAL), rest = heatRank.slice(N_QUAL);
+    heatCuts.push(hp.get(Q[Q.length - 1]) ?? 0);
     // qualifiers: four-car inversion for the top 32, then straight up from the third row back
     const quals: string[][] = Array.from({ length: 8 }, () => Array(PER_QUAL).fill(''));
     Q.forEach((id, i) => { const q = i % 8, row = Math.floor(i / 8); quals[q][row < 4 ? 3 - row : row] = id; });
@@ -81,6 +85,7 @@ export function projectDivision(drivers: ProjDriver[], heats: ProjHeat[], result
     }
     const Qr = [...Q].sort((a, b) => (comb.get(b) ?? 0) - (comb.get(a) ?? 0) || rand() - 0.5);
     const locks = Qr.slice(0, LOCKS), bPool = Qr.slice(LOCKS);
+    lockCuts.push(comb.get(locks[locks.length - 1]) ?? 0);
     // lower mains, bottom up: F (433+), E (337-432), D (241-336), C (129-240); top 2 of each move up one level
     const tiers = [rest.slice(0, 112), rest.slice(112, 208), rest.slice(208, 304), rest.slice(304)];   // C, D, E, F
     let up: string[][] = Array.from({ length: 8 }, () => []);
@@ -119,10 +124,11 @@ export function projectDivision(drivers: ProjDriver[], heats: ProjHeat[], result
     for (const id of (lcqPosted ? lcqPosted.map(r => r.id) : [...winners, ...seconds])) { const t = tot.get(id); if (t) t.c++; }
   }
   const qualDone = Qr0(results);
+  const median = (xs: number[]) => { const v = [...xs].sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : 0; };
   const out = new Map<string, Projection>();
   for (const [id, t] of tot) out.set(id, { pQual: t.q / iterations, pLock: t.l / iterations, pLcq: t.c / iterations, pA: t.a / iterations, exp: Math.round(t.pts / iterations),
     qualKnown: heatsDone, lockKnown: heatsDone && qualDone, aKnown: !!aPosted });
-  return out;
+  return { drivers: out, heatCut: median(heatCuts), lockCut: median(lockCuts), heatsDone, qualsDone: heatsDone && qualDone };
 }
 
 /** Qualifiers are all in once every qualifier race has been posted (8 of them). */
