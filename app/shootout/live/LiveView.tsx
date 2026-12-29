@@ -21,10 +21,11 @@ const pass = (r: LiveRun) => (r.type === 'heat' || r.type === 'qualifier') && r.
 const fin = (r: LiveRun) => r.status === 'finished' ? String(r.finish) : r.status.toUpperCase();
 const half = (n: number) => Number.isInteger(n) ? String(n) : `${Math.floor(n)}½`;
 const bucket = (p: number) => p >= 0.95 ? ['safe', 'Safe'] : p >= 0.7 ? ['likely', 'Likely'] : p >= 0.3 ? ['bubble', 'Bubble'] : p >= 0.05 ? ['long', 'Long shot'] : ['out', 'Out'];
-function Chance({ tag, p, known, what }: { tag: string; p: number; known: boolean; what: string }) {
-  if (known) return <span className={`chance ${p >= 0.5 ? 'safe' : 'out'}`} title={`${p >= 0.5 ? 'Made' : 'Missed'} the ${what}`}>{tag} {p >= 0.5 ? '✓' : '✗'}</span>;
+function tint(p: number | undefined, known: boolean, what: string): { className?: string; title?: string } {
+  if (p == null) return {};
+  if (known) return { className: `tint ${p >= 0.5 ? 'safe' : 'out'}`, title: `${p >= 0.5 ? 'Made' : 'Missed'} the ${what}` };
   const [cls, label] = bucket(p);
-  return <span className={`chance ${cls}`} title={`${label}: ${Math.round(p * 100)}% chance to make the ${what} (projection)`}>{tag} {p >= 0.995 ? '99' : p > 0 && p < 0.01 ? '<1' : Math.round(p * 100)}%</span>;
+  return { className: `tint ${cls}`, title: `${label}: ${p >= 0.995 ? '99+' : p > 0 && p < 0.01 ? 'under 1' : Math.round(p * 100)}% chance to make the ${what} (projection)` };
 }
 const short = (label: string) => label.replace(/^Heat /, 'H').replace(/^Qualifier /, 'Q').replace(/ Main$/, '');
 
@@ -118,29 +119,31 @@ export function LiveView({ picks, runs, sections, projections }: { picks: LivePi
       const by = (t: string) => rs.filter(r => r.type === t).reduce((u, r) => u + (pass(r) ?? 0), 0);
       const pr = divs.map(d => projections[`${d}|${p.driver}`]).filter(Boolean);
       return { p, rs, heat: by('heat'), qual: by('qualifier'), sum: rs.reduce((t, r) => t + pts(r), 0), tags: locks.byDriver.get(`${section}|${p.driver}`) ?? [],
-        pr: detailed ? pr[0] ?? null : null, proj: pr.length ? pr.reduce((t, x) => t + x.exp, 0) : null, partial: pr.length > 0 && pr.length < divs.length };
-    }).sort((a, b) => b.sum - a.sum || (b.heat + b.qual) - (a.heat + a.qual) || (b.proj ?? 0) - (a.proj ?? 0) || a.p.name.localeCompare(b.p.name));
+        pr: detailed ? pr[0] ?? null : null };
+    }).sort((a, b) => b.sum - a.sum || (b.heat + b.qual) - (a.heat + a.qual) || a.p.name.localeCompare(b.p.name));
     const multi = divs.length > 1;
     return (
       <div key={`${section}${g}`} className={`racecard${section === 'quad' ? ' quadcard' : ''}`}>
         <h3>{title}</h3>
         <table className="pooltable">
           <thead><tr><th>Driver</th>{detailed ? <><th className="num" title="Heat passing points">Heat</th><th className="num" title="Qualifier passing points">Qual</th>
-            <th className="num" title="Heat + qualifier passing points (what sets the qualifiers and the A Main locks)">Total</th></> : null}<th className="num">Pool</th>
-            <th className="num" title="Projected final pool points (from the posted lineups and results)">Proj</th></tr></thead>
+            <th className="num" title="Heat + qualifier passing points (what sets the qualifiers and the A Main locks)">Total</th></> : null}<th className="num">Pool</th></tr></thead>
           <tbody>
-            {rows.map(({ p, rs, heat, qual, sum, tags, pr, proj, partial }) => (
+            {rows.map(({ p, rs, heat, qual, sum, tags, pr }) => (
               <tr key={p.driver} className={tags.length ? 'mine' : undefined}>
                 <td className="who"><Link href={`/driver/${p.driver}?tab=shootout`}>{p.name}</Link>
                   <span className="tags">{tags.map(sh => <SheetTag key={sh.id} s={sh} />)}</span>
-                  {pr ? <span className="outlook"><Chance tag="Q" p={pr.pQual} known={pr.qualKnown} what="qualifiers" /> <Chance tag="A" p={pr.pA} known={pr.aKnown} what="A Main" /></span> : null}
                   <span className="runs">{rs.map((r, i) => (
                     <span key={i} className="mini" title={`${DIV_NAME[r.division]} ${r.label}: started ${r.start ?? '?'}, finished ${fin(r)}${pass(r) != null ? `, ${half(pass(r)!)} passing points` : ''}, ${pts(r)} pool points`}>
                       {multi ? `${DIV_SHORT[r.division]} ` : ''}{short(r.label)} {r.start ?? '–'}→{fin(r)}</span>))}</span></td>
-                {detailed ? <><td className="num">{rs.some(r => r.type === 'heat') ? half(heat) : ''}</td><td className="num">{rs.some(r => r.type === 'qualifier') ? half(qual) : ''}</td>
-                  <td className="num">{rs.some(r => r.type === 'heat' || r.type === 'qualifier') ? half(heat + qual) : ''}</td></> : null}
+                {detailed ? (() => {
+                  const hasHeat = rs.some(r => r.type === 'heat'), hasQual = rs.some(r => r.type === 'qualifier');
+                  const ht = hasHeat ? tint(pr?.pQual, !!pr?.qualKnown, 'qualifiers') : {};
+                  const tt = (hasHeat || hasQual) && qualStarted.has(divs[0]) ? tint(pr?.pA, !!pr?.aKnown, 'A Main') : {};
+                  return <><td className={`num ${ht.className ?? ''}`} title={ht.title}>{hasHeat ? half(heat) : ''}</td><td className="num">{hasQual ? half(qual) : ''}</td>
+                    <td className={`num ${tt.className ?? ''}`} title={tt.title}>{hasHeat || hasQual ? half(heat + qual) : ''}</td></>;
+                })() : null}
                 <td className="num ptsv">{sum}</td>
-                <td className="num proj" title={partial ? 'Only the divisions with lineups posted so far' : undefined}>{proj == null ? '' : `${proj}${partial ? '*' : ''}`}</td>
               </tr>
             ))}
           </tbody>
@@ -148,6 +151,7 @@ export function LiveView({ picks, runs, sections, projections }: { picks: LivePi
       </div>
     );
   };
+  const qualStarted = new Set(runs.filter(r => r.type === 'qualifier').map(r => r.division));
   const groupsOf = (section: string) => [...new Set(picks.filter(p => p.section === section).map(p => p.group))].sort((a, b) => a - b);
   const quadSec = sections.find(x => x.key === 'quad');
 

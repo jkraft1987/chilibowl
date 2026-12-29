@@ -24,7 +24,7 @@ export default async function Live() {
       <h1 className="title">Tulsa Shootout</h1>
       <ViewTabs on="live" />
       <p className="lede">{races ? `Unofficial results from ${races} race${races === 1 ? '' : 's'} so far, scored with the pool's points. ` : 'No results posted yet. '}
-        Updates every minute. <b>My picks</b> shows one sheet&rsquo;s picks race by race; <b>Pool</b> is a running leaderboard for every group, with each driver&rsquo;s chances of making the qualifiers (Q) and the A Main (A), re-simulated from the lineups after every result.</p>
+        Updates every minute. <b>My picks</b> shows one sheet&rsquo;s picks race by race; <b>Pool</b> is a running leaderboard for every group. Heat points are coloured by his chance of making the qualifiers, and once qualifiers start, total points by his chance of making the A Main (green safe, yellow bubble, red out; hover for the %), re-simulated from the lineups after every result.</p>
       <SheetProvider pool="shootout" year={year}><LiveView picks={livePicks} runs={runs} sections={sections} projections={projections} /></SheetProvider>
     </div>
   );
