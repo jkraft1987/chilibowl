@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { browserDb } from '@/lib/supabaseBrowser';
 import { LineupPaste } from '@/components/LineupPaste';
+import { LiveResultsPaste } from '@/components/LiveResultsPaste';
 
 type Access = { email: string; tier: string; expires_at: string | null; note: string | null; granted_at: string };
 
@@ -49,6 +50,7 @@ export default function Admin() {
       {state === 'out' ? <p className="lede">Sign in with an admin account to manage members.</p> : null}
       {state === 'denied' ? <p className="lede">This page is for admins.</p> : null}
       {state === 'ok' ? <>
+        <LiveResultsPaste />
         <LineupPaste />
         <h2>Members</h2>
         <p className="lede">Anyone whose email is on this list has premium (the sheet builder) once they sign in with it.

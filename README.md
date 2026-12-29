@@ -233,6 +233,13 @@ Run `supabase/migrations/0022_shootout_lineups.sql` once. Then on /admin, paste 
 division at a time; a race pasted again replaces the old one). /shootout/tracker shows every race with each member's sheet
 tags next to the drivers they locked in that division (Q = a Quad lock), and refreshes itself every minute.
 
+## Shootout live results (0023)
+
+Run `supabase/migrations/0023_shootout_live.sql` once. On /admin, paste races from MyRacePass's unofficial results (class
+line, "Race 1 | Heat 1" line, rows; several races at once is fine; a re-pasted race replaces itself). /shootout/live has
+**My picks** (pick a sheet: each pick's races with start, finish, passing points and pool points, plus the sheet total)
+and **Pool** (every group as a running leaderboard by pool points, with sheet lock tags). Both refresh every minute.
+
 ## Off-season switches
 
 - **Hide the Chili Bowl pool board:** Vercel > Settings > Environment Variables: `HIDE_CHILI_BOWL_BOARD` = `1`, redeploy. The home
