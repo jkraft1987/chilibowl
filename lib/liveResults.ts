@@ -88,3 +88,10 @@ export function parseResults(text: string) {
   }
   return { races: races.filter(r => r.rows.length), problems };
 }
+
+/** Share of pool entries that picked each driver: `${section}|${driver}` -> 0..1. Empty until 0024 has been run. */
+export async function pickShares(poolYear: number): Promise<Record<string, number>> {
+  const rows = await fetchAll<{ section: string; driver_id: string; picks: number; entries: number }>((a, b) => liveDb.from('shootout_pick_pct')
+    .select('section,driver_id,picks,entries').eq('year', poolYear).range(a, b)).catch(() => []);
+  return Object.fromEntries(rows.filter(r => r.entries > 0).map(r => [`${r.section}|${r.driver_id}`, r.picks / r.entries]));
+}

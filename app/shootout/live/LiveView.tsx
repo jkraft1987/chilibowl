@@ -41,7 +41,7 @@ function useAutoRefresh(ms: number) {
   }, [router, ms]);
 }
 
-export function LiveView({ picks, runs, sections, projections, cuts }: { picks: LivePick[]; runs: LiveRun[]; sections: Section[]; projections: Record<string, Projection>; cuts: Cutlines }) {
+export function LiveView({ picks, runs, sections, projections, cuts, shares }: { picks: LivePick[]; runs: LiveRun[]; sections: Section[]; projections: Record<string, Projection>; cuts: Cutlines; shares: Record<string, number> }) {
   useAutoRefresh(60_000);
   const s = useSheets();
   const [picked, setView] = useState<'team' | 'pool' | null>(null);
@@ -130,7 +130,7 @@ export function LiveView({ picks, runs, sections, projections, cuts }: { picks: 
       <div key={`${section}${g}`} className={`racecard${section === 'quad' ? ' quadcard' : ''}`}>
         <h3>{title}</h3>
         <table className="pooltable">
-          <thead><tr><th>Driver</th>{detailed ? <><th className="num" title="Heat passing points">Heat</th><th className="num" title="Qualifier passing points">Qual</th>
+          <thead><tr><th>Driver</th>{hasShares ? <th className="num" title="Share of pool entries that picked him in this group">Pick%</th> : null}{detailed ? <><th className="num" title="Heat passing points">Heat</th><th className="num" title="Qualifier passing points">Qual</th>
             <th className="num" title="Heat + qualifier passing points (what sets the qualifiers and the A Main locks)">Total</th></> : null}<th className="num">Pool</th></tr></thead>
           <tbody>
             {rows.map(({ p, rs, heat, qual, sum, tags }) => (
@@ -140,6 +140,7 @@ export function LiveView({ picks, runs, sections, projections, cuts }: { picks: 
                   <span className="runs">{rs.map((r, i) => (
                     <span key={i} className="mini" title={`${DIV_NAME[r.division]} ${r.label}: started ${r.start ?? '?'}, finished ${fin(r)}${pass(r) != null ? `, ${half(pass(r)!)} passing points` : ''}, ${pts(r)} pool points`}>
                       {multi ? `${DIV_SHORT[r.division]} ` : ''}{short(r.label)} {r.start ?? '–'}→{fin(r)}</span>))}</span></td>
+                {hasShares ? <td className="num pickpct">{shares[`${section}|${p.driver}`] != null ? `${Math.round(shares[`${section}|${p.driver}`] * 100)}%` : ''}</td> : null}
                 {detailed ? (() => {
                   const hasHeat = rs.some(r => r.type === 'heat'), hasQual = rs.some(r => r.type === 'qualifier');
                   const cut = cuts[divs[0]];
@@ -156,6 +157,7 @@ export function LiveView({ picks, runs, sections, projections, cuts }: { picks: 
       </div>
     );
   };
+  const hasShares = Object.keys(shares).length > 0;
   const qualStarted = new Set(runs.filter(r => r.type === 'qualifier').map(r => r.division));
   const groupsOf = (section: string) => [...new Set(picks.filter(p => p.section === section).map(p => p.group))].sort((a, b) => a - b);
   const quadSec = sections.find(x => x.key === 'quad');

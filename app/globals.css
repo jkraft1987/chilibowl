@@ -468,3 +468,4 @@ button.link.danger, .danger { color: var(--bad); }
 .pooltable .tint.bubble { background: #e7c43a; color: #3a2e00; } .pooltable .tint.long { background: #e08a3a; color: #2d1600; }
 .pooltable .tint.out { background: #c0392b; color: #fff; }
 .cutline { margin: -4px 0 8px; color: var(--ink-2); font-size: 13.5px; }
+.pooltable td.pickpct { vertical-align: middle; color: var(--ink-2); font-size: 12.5px; }
