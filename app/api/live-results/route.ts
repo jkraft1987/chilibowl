@@ -1,5 +1,5 @@
 import { liveDb } from '@/lib/db';
-import { driverIndex, normName } from '@/lib/lineups';
+import { makeResolver } from '@/lib/resolve';
 import { parseResults } from '@/lib/liveResults';
 import { shootoutPoolYears } from '@/lib/shootout';
 
@@ -26,14 +26,14 @@ export async function POST(req: Request) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return Response.json({ error: 'Pick the night.' }, { status: 400 });
   const { races, problems } = parseResults((body?.text ?? '').slice(0, 300_000));
   if (!races.length) return Response.json({ error: 'No results found in that paste.', problems }, { status: 400 });
-  const idx = await driverIndex();
+  const resolve = await makeResolver();
   const unmatched: string[] = [], ambiguous: string[] = [], saved: string[] = [];
   for (const r of races) {
     const recs = r.rows.map(x => {
-      const ids = idx.get(normName(x.name_raw));
-      if (!ids) unmatched.push(x.name_raw); else if (ids.size > 1) ambiguous.push(x.name_raw);
+      const m = resolve(x.name_raw, { division: r.division_key, car: x.car, hometown: x.hometown });
+      if (!m.id && !m.ambiguous) unmatched.push(x.name_raw); else if (m.ambiguous) ambiguous.push(x.name_raw);
       return { ...x, pool_year: year, race_date: date, division_key: r.division_key, race_label: r.kind.label, race_type: r.kind.race_type,
-        main_letter: r.kind.main_letter, race_order: r.kind.order, field_size: r.rows.length, driver_id: ids && ids.size === 1 ? [...ids][0] : null };
+        main_letter: r.kind.main_letter, race_order: r.kind.order, field_size: r.rows.length, driver_id: m.id };
     });
     const del = await liveDb.from('shootout_live_results').delete().eq('pool_year', year).eq('division_key', r.division_key).eq('race_label', r.kind.label);
     if (del.error) return Response.json({ error: del.error.message }, { status: 500 });

@@ -1,15 +1,22 @@
 import 'server-only';
 import { fetchAll, liveDb } from './db';
+import { makeResolver } from './resolve';
 import type { ShootoutRun } from './shootout';
 
 export type LiveRow = { pool_year: number; race_date: string; division_key: string; race_label: string; race_type: ShootoutRun['race_type'];
   main_letter: string | null; race_order: number; finish_pos: number; start_pos: number | null; field_size: number; status: string;
-  car: string | null; name_raw: string; driver_id: string | null };
+  car: string | null; name_raw: string; hometown: string | null; driver_id: string | null };
 
 export async function liveResults(poolYear: number): Promise<LiveRow[]> {
-  return fetchAll<LiveRow>((a, b) => liveDb.from('shootout_live_results')
-    .select('pool_year,race_date,division_key,race_label,race_type,main_letter,race_order,finish_pos,start_pos,field_size,status,car,name_raw,driver_id')
-    .eq('pool_year', poolYear).order('race_order').order('finish_pos').range(a, b)).catch(() => []);
+  const rows = await fetchAll<LiveRow>((a, b) => liveDb.from('shootout_live_results')
+    .select('pool_year,race_date,division_key,race_label,race_type,main_letter,race_order,finish_pos,start_pos,field_size,status,car,name_raw,hometown,driver_id')
+    .eq('pool_year', poolYear).order('race_order').order('finish_pos').range(a, b)).catch(() => [] as LiveRow[]);
+  // rows saved before a driver could be told apart (same-name drivers) get matched again on read
+  if (rows.some(r => !r.driver_id)) {
+    const resolve = await makeResolver();
+    for (const r of rows) if (!r.driver_id) r.driver_id = resolve(r.name_raw, { division: r.division_key, car: r.car, hometown: r.hometown }).id;
+  }
+  return rows;
 }
 
 /** MRP class name -> our division. Order matters: "Stock Non-Wing" before "Non-Wing Outlaw". */

@@ -1,5 +1,6 @@
 import { liveDb } from '@/lib/db';
-import { driverIndex, normName, parseLineup } from '@/lib/lineups';
+import { parseLineup } from '@/lib/lineups';
+import { makeResolver } from '@/lib/resolve';
 
 const DIVS = ['winged_outlaw', 'nonwing_outlaw', 'winged_aclass', 'stock_nonwing'];
 
@@ -25,12 +26,12 @@ export async function POST(req: Request) {
   }
   const { rows, problems } = parseLineup(text);
   if (!rows.length) return Response.json({ error: 'No lineup lines found.', problems }, { status: 400 });
-  const idx = await driverIndex();
+  const resolve = await makeResolver();
   const unmatched: string[] = [], ambiguous: string[] = [];
   const recs = rows.map(r => {
-    const ids = idx.get(normName(r.name_raw));
-    if (!ids) unmatched.push(r.name_raw); else if (ids.size > 1) ambiguous.push(r.name_raw);
-    return { ...r, race_date: date, division_key: division, driver_id: ids && ids.size === 1 ? [...ids][0] : null };
+    const m = resolve(r.name_raw, { division, car: r.car });
+    if (!m.id && !m.ambiguous) unmatched.push(r.name_raw); else if (m.ambiguous) ambiguous.push(r.name_raw);
+    return { ...r, race_date: date, division_key: division, driver_id: m.id };
   });
   const labels = [...new Set(recs.map(r => r.race_label))];
   const del = await liveDb.from('shootout_lineups').delete().eq('race_date', date).eq('division_key', division).in('race_label', labels);

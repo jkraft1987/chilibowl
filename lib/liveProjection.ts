@@ -4,6 +4,7 @@ import { normName } from './lineups';
 import type { LiveRow } from './liveResults';
 import { projectDivision, type DivisionProjection, type Projection, type ProjResult } from './projection';
 import { shootoutRatings } from './shootout';
+import { makeResolver } from './resolve';
 
 const memo = new Map<string, DivisionProjection>();
 export type Cutlines = Record<string, { heat: number; lock: number; heatsDone: boolean; qualsDone: boolean }>;   // per server instance: same data -> no re-simulation
@@ -12,6 +13,10 @@ export type Cutlines = Record<string, { heat: number; lock: number; heatsDone: b
 export async function liveProjections(results: LiveRow[]): Promise<{ drivers: Record<string, Projection>; cuts: Cutlines }> {
   const lineups = await fetchAll<{ race_date: string; division_key: string; race_label: string; race_type: string; start_pos: number; name_raw: string; driver_id: string | null }>(
     (a, b) => liveDb.from('shootout_lineups').select('race_date,division_key,race_label,race_type,start_pos,name_raw,driver_id').eq('race_type', 'heat').range(a, b)).catch(() => []);
+  if (lineups.some(l => !l.driver_id)) {
+    const resolve = await makeResolver();
+    for (const l of lineups) if (!l.driver_id) l.driver_id = resolve(l.name_raw, { division: l.division_key }).id;
+  }
   const key = (id: string | null, name: string) => id ?? `n:${normName(name)}`;
   const divisions = [...new Set(lineups.map(l => l.division_key))];
   const ids = [...new Set([...lineups, ...results].map(r => r.driver_id).filter((x): x is string => !!x))];
