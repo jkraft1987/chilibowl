@@ -22,6 +22,7 @@ export async function liveResults(poolYear: number): Promise<LiveRow[]> {
 /** MRP class name -> our division. Order matters: "Stock Non-Wing" before "Non-Wing Outlaw". */
 export function divisionFromClass(line: string): string | null {
   const l = line.toLowerCase().replace(/[-_]/g, ' ').replace(/\s+/g, ' ');
+  if (/restricted|junior|jr\.? sprint|micro youth|youth/.test(l)) return null;   // classes the pool doesn't cover (Restricted A Class is NOT Winged A-Class)
   if (/stock non ?wing|stock nonwing/.test(l)) return 'stock_nonwing';
   if (/non ?wing outlaw|nonwing outlaw/.test(l)) return 'nonwing_outlaw';
   if (/a ?class/.test(l)) return 'winged_aclass';
