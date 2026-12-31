@@ -1,5 +1,5 @@
 import 'server-only';
-import { fetchAll, liveDb } from './db';
+import { fetchAll, recentDb as liveDb } from './db';
 import { liveResults } from './liveResults';
 import { POOL_SECTIONS, type ShootoutRun } from './shootout';
 import { runPoints } from './shootoutPoints';

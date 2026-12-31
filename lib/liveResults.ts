@@ -1,5 +1,5 @@
 import 'server-only';
-import { fetchAll, liveDb } from './db';
+import { fetchAll, recentDb as liveDb } from './db';
 import { makeResolver } from './resolve';
 import type { ShootoutRun } from './shootout';
 

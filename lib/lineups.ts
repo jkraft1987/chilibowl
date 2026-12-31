@@ -1,5 +1,5 @@
 import 'server-only';
-import { db, fetchAll, liveDb } from './db';
+import { db, fetchAll, recentDb as liveDb } from './db';
 
 export type LineupRow = { race_date: string; division_key: string; race_type: string; race_label: string; race_order: number;
   start_pos: number; car: string | null; name_raw: string; driver_id: string | null };

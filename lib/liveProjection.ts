@@ -1,5 +1,5 @@
 import 'server-only';
-import { fetchAll, liveDb } from './db';
+import { fetchAll, recentDb as liveDb } from './db';
 import { normName } from './lineups';
 import type { LiveRow } from './liveResults';
 import { passingPoints } from './passing';

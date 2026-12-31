@@ -6,7 +6,7 @@ import { lineupDates, lineups } from '@/lib/lineups';
 import { ViewTabs } from '../ViewTabs';
 import { TrackerView, type TrackerRace } from './TrackerView';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';   // per date in the URL; its data reads are still cached for 30 seconds
 export const metadata: Metadata = { title: 'Tracker · Tulsa Shootout' };
 
 const dayName = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });

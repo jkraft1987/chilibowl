@@ -3,7 +3,7 @@ import { POOL_SECTIONS, shootoutPoolYears } from '@/lib/shootout';
 import { standings } from '@/lib/standings';
 import { StandingsTable } from './StandingsTable';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 30;   // rebuilt at most every 30 seconds, however many people have it open
 export const metadata: Metadata = { title: 'Standings · Tulsa Shootout', robots: { index: false, follow: false } };
 
 /** Unlinked page: every pool entry scored with the unofficial live results, to check against the official update. */

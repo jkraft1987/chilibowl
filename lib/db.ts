@@ -41,3 +41,14 @@ export const liveDb = createClient(url, key, {
   auth: { persistSession: false, autoRefreshToken: false },
   global: { fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }) },
 });
+
+/** Live data for the public pages (lineups, results, standings): re-read at most every 30 seconds, so a page's cost
+ *  doesn't grow with how many people have it open. Admin writes and sign-in checks keep using liveDb (never cached). */
+export const recentDb = createClient(url, key, {
+  db: { schema: 'chilibowl' },
+  auth: { persistSession: false, autoRefreshToken: false },
+  global: { fetch: (input, init) => {
+    const method = (init?.method ?? 'GET').toUpperCase();
+    return method === 'GET' ? fetch(input, { ...init, next: { revalidate: 30 } }) : fetch(input, { ...init, cache: 'no-store' });
+  } },
+});

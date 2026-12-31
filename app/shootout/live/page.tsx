@@ -6,7 +6,7 @@ import { liveProjections } from '@/lib/liveProjection';
 import { ViewTabs } from '../ViewTabs';
 import { LiveView, type LivePick, type LiveRun } from './LiveView';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 30;   // rebuilt at most every 30 seconds, however many people have it open
 export const metadata: Metadata = { title: 'Live · Tulsa Shootout' };
 
 export default async function Live() {
