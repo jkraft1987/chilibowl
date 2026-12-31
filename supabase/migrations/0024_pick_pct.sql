@@ -13,6 +13,8 @@ alter table chilibowl.shootout_pick_pct enable row level security;
 revoke all on chilibowl.shootout_pick_pct from anon, authenticated;
 grant all on chilibowl.shootout_pick_pct to service_role;
 
+delete from chilibowl.shootout_pick_pct where year = (select max(year) from chilibowl.shootout_pool_entries);
+
 with yr as (select max(year) as year from chilibowl.shootout_pool_entries),
 counts(section, group_no, name_raw, picks, entries) as (values
   ('quad', 1, 'Kyle Larson', 113, 250),
@@ -254,7 +256,6 @@ counts(section, group_no, name_raw, picks, entries) as (values
   ('stock_nonwing', 6, 'Curtis Jones', 26, 250),
   ('stock_nonwing', 6, 'Brandon Boggs', 7, 250)
 )
-, del as (delete from chilibowl.shootout_pick_pct where year = (select year from yr))
 insert into chilibowl.shootout_pick_pct (year, section, group_no, driver_id, picks, entries)
 select yr.year, c.section, c.group_no, e.driver_id, c.picks, c.entries
 from counts c cross join yr

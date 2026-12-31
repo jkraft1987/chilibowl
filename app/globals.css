@@ -469,3 +469,10 @@ button.link.danger, .danger { color: var(--bad); }
 .pooltable .tint.out { background: #c0392b; color: #fff; }
 .cutline { margin: -4px 0 8px; color: var(--ink-2); font-size: 13.5px; }
 .pooltable td.pickpct { vertical-align: middle; color: var(--ink-2); font-size: 12.5px; }
+/* Pool standings */
+.standings .num { text-align: right; font-variant-numeric: tabular-nums; }
+.standings tr.open td { background: var(--lock-bg); }
+.standings tr.detail td { background: var(--sheet); }
+.search { margin: 0 0 10px; padding: 6px 10px; width: min(320px, 100%); font: inherit; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); color: var(--ink); }
+.pickgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; padding: 4px 0; }
+.pickline { display: flex; gap: 6px; font-size: 13.5px; } .pickline .num { margin-left: auto; }
