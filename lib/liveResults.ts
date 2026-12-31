@@ -23,10 +23,11 @@ export async function liveResults(poolYear: number): Promise<LiveRow[]> {
 export function divisionFromClass(line: string): string | null {
   const l = line.toLowerCase().replace(/[-_]/g, ' ').replace(/\s+/g, ' ');
   if (/restricted|junior|jr\.? sprint|micro youth|youth/.test(l)) return null;   // classes the pool doesn't cover (Restricted A Class is NOT Winged A-Class)
-  if (/stock non ?wing|stock nonwing/.test(l)) return 'stock_nonwing';
-  if (/non ?wing outlaw|nonwing outlaw/.test(l)) return 'nonwing_outlaw';
+  const nonwing = /non ?wing|nonwing|no wing/.test(l);
+  if (/stock/.test(l) && nonwing) return 'stock_nonwing';
+  if (/outlaw/.test(l) && nonwing) return 'nonwing_outlaw';
   if (/a ?class/.test(l)) return 'winged_aclass';
-  if (/winged outlaw/.test(l)) return 'winged_outlaw';
+  if (/outlaw/.test(l) && /wing/.test(l)) return 'winged_outlaw';
   return null;
 }
 
