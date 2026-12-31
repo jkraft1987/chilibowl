@@ -24,7 +24,7 @@ export function divisionFromClass(line: string): string | null {
   const l = line.toLowerCase().replace(/[-_]/g, ' ').replace(/\s+/g, ' ');
   if (/restricted|junior|jr\.? sprint|micro youth|youth/.test(l)) return null;   // classes the pool doesn't cover (Restricted A Class is NOT Winged A-Class)
   const nonwing = /non ?wing|nonwing|no wing/.test(l);
-  if (/stock/.test(l) && nonwing) return 'stock_nonwing';
+  if (nonwing && !/outlaw/.test(l)) return 'stock_nonwing';                  // "Stock Non-Wing" or plain "Non-Wing"
   if (/outlaw/.test(l) && nonwing) return 'nonwing_outlaw';
   if (/a ?class/.test(l)) return 'winged_aclass';
   if (/outlaw/.test(l) && /wing/.test(l)) return 'winged_outlaw';
