@@ -11,10 +11,12 @@ export async function liveResults(poolYear: number): Promise<LiveRow[]> {
   const rows = await fetchAll<LiveRow>((a, b) => liveDb.from('shootout_live_results')
     .select('pool_year,race_date,division_key,race_label,race_type,main_letter,race_order,finish_pos,start_pos,field_size,status,car,name_raw,hometown,driver_id')
     .eq('pool_year', poolYear).order('race_order').order('finish_pos').range(a, b)).catch(() => [] as LiveRow[]);
-  // rows saved before a driver could be told apart (same-name drivers) get matched again on read
-  if (rows.some(r => !r.driver_id)) {
-    const resolve = await makeResolver();
-    for (const r of rows) if (!r.driver_id) r.driver_id = resolve(r.name_raw, { division: r.division_key, car: r.car, hometown: r.hometown }).id;
+  // unlinked rows, and any row whose name belongs to more than one driver, are matched again on read with the current
+  // rules (full name, the pool's car number, pool, hometown, car history), so fixes apply without re-posting
+  const resolve = await makeResolver();
+  for (const r of rows) {
+    const m = resolve(r.name_raw, { division: r.division_key, car: r.car, hometown: r.hometown });
+    if (!r.driver_id || m.shared) r.driver_id = m.id;
   }
   return rows;
 }
