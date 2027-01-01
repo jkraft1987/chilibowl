@@ -134,3 +134,24 @@ export const prelimYears = (fromYear: number, toYear: number) => byDriverYear<Pr
 
 /** Pool metrics (from scripts/build_metrics.py) for every driver-year in range. */
 export const metricYears = (fromYear: number, toYear: number) => byDriverYear<MetricYear>('driver_year_metrics', fromYear, toYear);
+
+/** The newest year with an entry list, and that list in car-number order with each driver's team. */
+export async function latestEntryList() {
+  const { data: last } = await db.from('driver_entries').select('year').order('year', { ascending: false }).limit(1);
+  const year = (last as { year: number }[] | null)?.[0]?.year;
+  if (!year) return { year: null, rows: [] };
+  const [entries, teams, names] = await Promise.all([
+    fetchAll<Entry>((a, b) => db.from('driver_entries').select('*').eq('year', year).order('driver_id').range(a, b)),
+    driverTeamsForYear(year),
+    fetchAll<{ id: string; display_name: string }>((a, b) => db.from('drivers').select('id, display_name').range(a, b)),
+  ]);
+  const name = new Map(names.map(d => [d.id, d.display_name]));
+  const seen = new Set<string>();
+  const rows = entries.filter(e => !seen.has(e.driver_id) && seen.add(e.driver_id)).map(e => ({
+    driver_id: e.driver_id, display_name: name.get(e.driver_id) ?? '', car_number: e.car_number, rookie: e.rookie,
+    team: teams.get(e.driver_id)?.operation_name ?? e.owner ?? null, team_id: teams.get(e.driver_id)?.operation_id ?? null,
+  }));
+  const carKey = (c: string) => { const m = c.match(/^(\d+)(.*)$/); return m ? [Number(m[1]), m[2]] as const : [9999, c] as const; };
+  rows.sort((x, y) => { const a = carKey(x.car_number), b = carKey(y.car_number); return a[0] - b[0] || a[1].localeCompare(b[1]) || x.display_name.localeCompare(y.display_name); });
+  return { year, rows };
+}

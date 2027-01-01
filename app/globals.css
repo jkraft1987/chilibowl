@@ -489,3 +489,15 @@ button.link.danger, .danger { color: var(--bad); }
 .pooltable tr.runsrow td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; }
 .pooltable tr.runsrow .none { opacity: .6; }
 .pooltable tr.mine td { background: var(--lock-bg); }
+
+/* Driver notes page */
+.dn-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.dn-only { font-size: 14px; margin-bottom: 10px; }
+.dn-table { width: 100%; }
+.dn-table td, .dn-table th { vertical-align: top; }
+.dn-team { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dn-note { min-width: 280px; width: 55%; position: relative; }
+.dn-note textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); resize: vertical; field-sizing: content; min-height: 32px; max-height: 240px; }
+.dn-note textarea:disabled { background: transparent; border-style: dashed; }
+.dn-st { position: absolute; right: 10px; top: 8px; font-size: 11px; color: var(--ink-2); pointer-events: none; }
+.dn-st.error { color: var(--bad, #c0392b); }
