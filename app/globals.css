@@ -476,3 +476,16 @@ button.link.danger, .danger { color: var(--bad); }
 .search { margin: 0 0 10px; padding: 6px 10px; width: min(320px, 100%); font: inherit; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); color: var(--ink); }
 .pickgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 16px; padding: 4px 0; }
 .pickline { display: flex; gap: 6px; font-size: 13.5px; } .pickline .num { margin-left: auto; }
+
+/* Live pool cards: one line per driver for name and numbers, one line underneath for his races */
+.livesection .racegrid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.pooltable { table-layout: auto; }
+.pooltable tr.main td { border-top: 1px solid var(--rule); padding-top: 4px; padding-bottom: 0; }
+.pooltable tr.runsrow td { border-top: 0; padding-top: 0; padding-bottom: 4px; }
+.pooltable td.who { white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.pooltable td.who .nm { display: inline; }
+.pooltable td.who .tags { margin-left: 4px; display: inline-flex; gap: 2px; vertical-align: 1px; }
+.pooltable tr.runsrow .mini { font-size: 11px; color: var(--ink-2); margin-right: 8px; white-space: nowrap; }
+.pooltable tr.runsrow td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; }
+.pooltable tr.runsrow .none { opacity: .6; }
+.pooltable tr.mine td { background: var(--lock-bg); }

@@ -133,25 +133,33 @@ export function LiveView({ picks, runs, sections, projections, cuts, shares }: {
           <thead><tr><th>Driver</th>{hasShares ? <th className="num" title="Share of pool entries that picked him in this group">Pick%</th> : null}{detailed ? <><th className="num" title="Heat passing points">Heat</th><th className="num" title="Qualifier passing points">Qual</th>
             <th className="num" title="Heat + qualifier passing points (what sets the qualifiers and the A Main locks)">Total</th></> : null}<th className="num">Pool</th></tr></thead>
           <tbody>
-            {rows.map(({ p, rs, heat, qual, sum, tags }) => (
-              <tr key={p.driver} className={tags.length ? 'mine' : undefined}>
-                <td className="who"><Link href={`/driver/${p.driver}?tab=shootout`}>{p.name}</Link>
-                  <span className="tags">{tags.map(sh => <SheetTag key={sh.id} s={sh} />)}</span>
-                  <span className="runs">{rs.map((r, i) => (
-                    <span key={i} className="mini" title={`${DIV_NAME[r.division]} ${r.label}: started ${r.start ?? '?'}, finished ${fin(r)}${pass(r) != null ? `, ${half(pass(r)!)} passing points` : ''}, ${pts(r)} pool points`}>
-                      {multi ? `${DIV_SHORT[r.division]} ` : ''}{short(r.label)} {r.start ?? '–'}→{fin(r)}</span>))}</span></td>
-                {hasShares ? <td className="num pickpct">{shares[`${section}|${p.driver}`] != null ? `${Math.round(shares[`${section}|${p.driver}`] * 100)}%` : ''}</td> : null}
-                {detailed ? (() => {
-                  const hasHeat = rs.some(r => r.type === 'heat'), hasQual = rs.some(r => r.type === 'qualifier');
-                  const cut = cuts[divs[0]];
-                  const ht = hasHeat && cut ? vsCut(heat, cut.heat, cut.heatsDone, 'Qualifier') : {};
-                  const tt = hasQual && cut && qualStarted.has(divs[0]) ? vsCut(heat + qual, cut.lock, cut.qualsDone, 'A Main lock', '') : {};
-                  const cell = (v: string, t: { className?: string; title?: string }) => <td className="num">{v ? <span className={t.className ?? 'plain'} title={t.title}>{v}</span> : ''}</td>;
-                  return <>{cell(hasHeat ? half(heat) : '', ht)}{cell(hasQual ? half(qual) : '', {})}{cell(hasHeat || hasQual ? half(heat + qual) : '', tt)}</>;
-                })() : null}
-                <td className="num ptsv">{sum}</td>
-              </tr>
-            ))}
+            {rows.map(({ p, rs, heat, qual, sum, tags }) => {
+              const cols = 2 + (hasShares ? 1 : 0) + (detailed ? 3 : 0);
+              const cls = tags.length ? 'mine' : '';
+              return (
+                <Fragment key={p.driver}>
+                  <tr className={`main ${cls}`}>
+                    <td className="who" title={p.name}><span className="nm"><Link href={`/driver/${p.driver}?tab=shootout`}>{p.name}</Link></span>
+                      {tags.length ? <span className="tags">{tags.map(sh => <SheetTag key={sh.id} s={sh} />)}</span> : null}</td>
+                    {hasShares ? <td className="num pickpct">{shares[`${section}|${p.driver}`] != null ? `${Math.round(shares[`${section}|${p.driver}`] * 100)}%` : ''}</td> : null}
+                    {detailed ? (() => {
+                      const hasHeat = rs.some(r => r.type === 'heat'), hasQual = rs.some(r => r.type === 'qualifier');
+                      const cut = cuts[divs[0]];
+                      const ht = hasHeat && cut ? vsCut(heat, cut.heat, cut.heatsDone, 'Qualifier') : {};
+                      const tt = hasQual && cut && qualStarted.has(divs[0]) ? vsCut(heat + qual, cut.lock, cut.qualsDone, 'A Main lock', '') : {};
+                      const cell = (v: string, t: { className?: string; title?: string }) => <td className="num">{v ? <span className={t.className ?? 'plain'} title={t.title}>{v}</span> : ''}</td>;
+                      return <>{cell(hasHeat ? half(heat) : '', ht)}{cell(hasQual ? half(qual) : '', {})}{cell(hasHeat || hasQual ? half(heat + qual) : '', tt)}</>;
+                    })() : null}
+                    <td className="num ptsv">{sum}</td>
+                  </tr>
+                  <tr className={`runsrow ${cls}`}>
+                    <td colSpan={cols}>{rs.length ? rs.map((r, i) => (
+                      <span key={i} className="mini" title={`${DIV_NAME[r.division]} ${r.label}: started ${r.start ?? '?'}, finished ${fin(r)}${pass(r) != null ? `, ${half(pass(r)!)} passing points` : ''}, ${pts(r)} pool points`}>
+                        {multi ? `${DIV_SHORT[r.division]} ` : ''}{short(r.label)} {r.start ?? '–'}→{fin(r)}</span>)) : <span className="mini none">no results yet</span>}</td>
+                  </tr>
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
       </div>
