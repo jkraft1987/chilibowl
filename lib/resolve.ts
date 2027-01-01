@@ -37,11 +37,10 @@ export async function makeResolver() {
     const tryNarrow = (f: (c: Cand) => boolean) => { const n = list.filter(f); if (n.length === 1) return n[0].id; if (n.length > 1) list = n; return null; };
     const full = clean(name);
     const car = clean(hint.car);
-    // the pool's car number for this division settles it; a pool driver whose listed car differs is not this result
-    const poolCarOk = (c: Cand) => { const cs = hint.division ? c.poolCars.get(hint.division) ?? c.poolCars.get('quad') : undefined; return !car || !cs || cs.has(car); };
+    // a matching pool car number settles it; otherwise pool membership for the division decides as before
     const hit = tryNarrow(c => clean(c.display) === full)
       ?? (car && hint.division ? tryNarrow(c => !!(c.poolCars.get(hint.division!)?.has(car) || c.poolCars.get('quad')?.has(car))) : null)
-      ?? (hint.division ? tryNarrow(c => (c.pool.has(hint.division!) || c.pool.has('quad')) && poolCarOk(c)) : null)
+      ?? (hint.division ? tryNarrow(c => c.pool.has(hint.division!) || c.pool.has('quad')) : null)
       ?? (hint.hometown ? tryNarrow(c => clean(c.hometown) === clean(hint.hometown)) : null)
       ?? (hint.car ? tryNarrow(c => c.cars.has(clean(hint.car))) : null);
     return { id: hit, ambiguous: !hit, shared: true };
