@@ -97,7 +97,7 @@ export function DriverNotebook({ year, rows }: { year: number; rows: Row[] }) {
     <>
       {!ready ? <p className="muted">Loading your notes…</p>
         : !db ? <p className="muted">Accounts aren&rsquo;t set up on this site yet.</p>
-        : !user ? <p className="buildbar"><Link href="/login?next=/notes/drivers">Sign in</Link> (free account) to write notes.</p>
+        : !user ? <p className="buildbar"><Link href={`/login?next=${encodeURIComponent(`/notes/drivers?year=${year}`)}`}>Sign in</Link> (free account) to write notes.</p>
         : !premium ? <p className="buildbar">{user.email} doesn&rsquo;t have access to notes yet.</p> : null}
       {error ? <p className="err" role="alert">{error}</p> : null}
       <div className="dn-tools">
