@@ -18,8 +18,8 @@ type Section = { key: string; name: string; divisions: string[] };
 const DIV_SHORT: Record<string, string> = { winged_outlaw: 'WO', nonwing_outlaw: 'NWO', winged_aclass: 'WA', stock_nonwing: 'SNW' };
 const DIV_NAME: Record<string, string> = { winged_outlaw: 'Winged Outlaw', nonwing_outlaw: 'Non-Wing Outlaw', winged_aclass: 'Winged A-Class', stock_nonwing: 'Stock Non-Wing' };
 const pts = (r: LiveRun) => runPoints({ race_type: r.type, main_letter: r.letter, status: r.status, finish_pos: r.finish, field_size: r.field } as ShootoutRun);
-const pass = (r: LiveRun) => (r.type === 'heat' || r.type === 'qualifier') && r.start != null && r.status === 'finished' ? passingPoints(r.start, r.finish) : null;
-const fin = (r: LiveRun) => r.status === 'finished' ? String(r.finish) : r.status.toUpperCase();
+const pass = (r: LiveRun) => (r.type === 'heat' || r.type === 'qualifier') && r.start != null && (r.status === 'finished' || r.status === 'dnf') && r.finish ? passingPoints(r.start, r.finish) : null;   // a DNF is scored where he was classified
+const fin = (r: LiveRun) => r.status === 'finished' ? String(r.finish) : r.status === 'dnf' && r.finish ? `${r.finish} DNF` : r.status.toUpperCase();
 const half = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 /** Colour a points total against a cutline: green clear by more than 2, yellow within 2 (bubble), red short by more than 2.
  *  Once the line is final, only an exact tie is yellow. belowClass lets the A Main lock line leave the rest uncoloured. */
